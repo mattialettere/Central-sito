@@ -84,6 +84,7 @@ PAGES = [
     },
     {
         "key": "chat",
+        "aggiornato": "2026-11-29",
         "it": {
             "path": "/chat-crittografata.html",
             "nav": "Chat crittografata",
@@ -160,6 +161,7 @@ PAGES = [
     },
     {
         "key": "faq",
+        "aggiornato": "2026-11-29",
         "it": {
             "path": "/domande-frequenti.html",
             "nav": "Domande frequenti",
@@ -181,6 +183,118 @@ PAGES = [
             "lead": "Short, verified answers based on the current version of the app. If something is unclear, write to info@getcentral.net.",
             "img": "/assets/funzioni/privacy.webp",
             "img_alt": "Central privacy: no ads, encryption and servers in Europe",
+        },
+    },
+]
+
+# Confronti con altre app di messaggistica. "parent" mette la pagina indice
+# nelle briciole di pane; "footer": False la tiene fuori dall'elenco a fondo
+# pagina (li' compare solo l'indice dei confronti); "faq": True aggiunge al
+# JSON-LD le domande dei <details>.
+CONFRONTI_PARENT = {"it": ("Confronti", "/confronti.html"), "en": ("Comparisons", "/en/compare.html")}
+PAGES += [
+    {
+        "key": "confronti",
+        "aggiornato": "2026-11-29",
+        "it": {
+            "path": "/confronti.html",
+            "nav": "Confronti",
+            "title": "Alternative a WhatsApp, Telegram e Signal: confronto con Central",
+            "desc": "Central confrontata con WhatsApp, Telegram e Signal: chat cifrata, pubblicità, numero di telefono, SOS, Viaggia sicuro e zone sicure. Dove vince e dove no.",
+            "eyebrow": "Confronti",
+            "h1": "Central, WhatsApp, Telegram e Signal: <em>il confronto onesto</em>",
+            "lead": "Tre app di messaggistica famose e una che aggiunge la sicurezza delle persone. Ecco cosa fa ciascuna, voce per voce, con i punti in cui Central vince e quelli in cui resta indietro.",
+            "img": "/assets/funzioni/chat.webp",
+            "img_alt": "Chat cifrata end-to-end di Central",
+        },
+        "en": {
+            "path": "/en/compare.html",
+            "nav": "Comparisons",
+            "title": "WhatsApp, Telegram and Signal alternatives: compared with Central",
+            "desc": "Central compared with WhatsApp, Telegram and Signal: encrypted chat, ads, phone number, SOS, Safe Trip and safe zones. Where it wins and where it doesn't.",
+            "eyebrow": "Comparisons",
+            "h1": "Central, WhatsApp, Telegram and Signal: <em>an honest comparison</em>",
+            "lead": "Three well-known messaging apps and one that adds people's safety. Here is what each one does, point by point, with where Central wins and where it falls short.",
+            "img": "/assets/funzioni/chat.webp",
+            "img_alt": "Central end-to-end encrypted chat",
+        },
+    },
+    {
+        "key": "vs-whatsapp",
+        "aggiornato": "2026-11-29", "parent": CONFRONTI_PARENT, "footer": False, "faq": True,
+        "it": {
+            "path": "/alternativa-whatsapp.html",
+            "nav": "Alternativa a WhatsApp",
+            "title": "Alternativa a WhatsApp senza pubblicità: Central a confronto",
+            "desc": "Cerchi un'alternativa a WhatsApp? Central: chat cifrata end-to-end, niente pubblicità, niente numero di telefono, più SOS e Viaggia sicuro. Confronto onesto.",
+            "eyebrow": "Central e WhatsApp",
+            "h1": "Un'alternativa a WhatsApp <em>senza pubblicità</em> e con l'SOS",
+            "lead": "WhatsApp è comodo perché lo usano tutti. Se però per la famiglia e gli amici stretti vuoi una chat cifrata senza annunci e senza dare il numero di telefono, che sappia anche avvisare qualcuno quando hai bisogno, ecco come si confronta Central.",
+            "img": "/assets/funzioni/sos.webp",
+            "img_alt": "Schermata SOS di Central con il pulsante di emergenza e i contatti",
+        },
+        "en": {
+            "path": "/en/whatsapp-alternative.html",
+            "nav": "WhatsApp alternative",
+            "title": "An ad-free WhatsApp alternative: Central compared",
+            "desc": "Looking for a WhatsApp alternative? Central: end-to-end encrypted chat, no ads, no phone number, plus SOS and Safe Trip. An honest comparison.",
+            "eyebrow": "Central vs WhatsApp",
+            "h1": "A WhatsApp alternative <em>with no ads</em> and a real SOS",
+            "lead": "WhatsApp is convenient because everyone uses it. But if, for family and close friends, you want an encrypted chat with no ads and no phone number, one that can also alert someone when you need help, here is how Central compares.",
+            "img": "/assets/funzioni/sos.webp",
+            "img_alt": "Central SOS screen with the emergency button and contacts",
+        },
+    },
+    {
+        "key": "vs-telegram",
+        "aggiornato": "2026-11-29", "parent": CONFRONTI_PARENT, "footer": False, "faq": True,
+        "it": {
+            "path": "/alternativa-telegram.html",
+            "nav": "Alternativa a Telegram",
+            "title": "Alternativa a Telegram con tutte le chat cifrate | Central",
+            "desc": "Cerchi un'alternativa a Telegram più privata? In Central tutte le chat e i gruppi sono cifrati end-to-end, senza pubblicità e senza numero di telefono.",
+            "eyebrow": "Central e Telegram",
+            "h1": "Un'alternativa a Telegram con <em>tutte le chat cifrate</em>",
+            "lead": "Su Telegram la cifratura end-to-end va attivata a mano e non c'è nei gruppi. In Central è sempre attiva, ovunque. Ecco il confronto completo, compresi i punti in cui Telegram è più avanti.",
+            "img": "/assets/funzioni/chat.webp",
+            "img_alt": "Chat cifrata end-to-end di Central con messaggi, foto e vocali",
+        },
+        "en": {
+            "path": "/en/telegram-alternative.html",
+            "nav": "Telegram alternative",
+            "title": "A Telegram alternative where every chat is encrypted | Central",
+            "desc": "Looking for a more private Telegram alternative? In Central every chat and group is end-to-end encrypted, with no ads and no phone number.",
+            "eyebrow": "Central vs Telegram",
+            "h1": "A Telegram alternative where <em>every chat is encrypted</em>",
+            "lead": "On Telegram end-to-end encryption has to be switched on by hand and doesn't exist in groups. In Central it is always on, everywhere. Here is the full comparison, including where Telegram is ahead.",
+            "img": "/assets/funzioni/chat.webp",
+            "img_alt": "Central end-to-end encrypted chat with messages, photos and voice notes",
+        },
+    },
+    {
+        "key": "vs-signal",
+        "aggiornato": "2026-11-29", "parent": CONFRONTI_PARENT, "footer": False, "faq": True,
+        "it": {
+            "path": "/alternativa-signal.html",
+            "nav": "Alternativa a Signal",
+            "title": "Alternativa a Signal con SOS e Viaggia sicuro | Central",
+            "desc": "Central e Signal a confronto: entrambe cifrate e senza pubblicità. Central aggiunge SOS, check-in, Viaggia sicuro e zone sicure, senza numero di telefono.",
+            "eyebrow": "Central e Signal",
+            "h1": "Un'alternativa a Signal che <em>pensa anche alla tua sicurezza</em>",
+            "lead": "Signal è il riferimento per la privacy dei messaggi. Central parte da una chat cifrata e aggiunge gli strumenti per chiedere aiuto e sapere che chi ami è arrivato. Ecco dove ciascuna è più forte.",
+            "img": "/assets/funzioni/viaggio.webp",
+            "img_alt": "Viaggia sicuro di Central: tragitto sulla mappa e orario di arrivo previsto",
+        },
+        "en": {
+            "path": "/en/signal-alternative.html",
+            "nav": "Signal alternative",
+            "title": "A Signal alternative with SOS and Safe Trip | Central",
+            "desc": "Central and Signal compared: both encrypted, both ad-free. Central adds SOS, check-in, Safe Trip and safe zones, with no phone number needed.",
+            "eyebrow": "Central vs Signal",
+            "h1": "A Signal alternative that <em>also keeps you safe</em>",
+            "lead": "Signal is the benchmark for message privacy. Central starts from an encrypted chat and adds the tools to ask for help and to know your loved ones got home. Here is where each one is stronger.",
+            "img": "/assets/funzioni/viaggio.webp",
+            "img_alt": "Central Safe Trip: route on the map and expected arrival time",
         },
     },
 ]
@@ -284,7 +398,9 @@ def jsonld(page: dict, lang: str, body: str) -> str:
                 {"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": SITE + t["home"]},
                 *([{"@type": "ListItem", "position": 2, "name": t["guides"], "item": SITE + t["guides_path"]}]
                   if page.get("kind") == "article" else []),
-                {"@type": "ListItem", "position": 3 if page.get("kind") == "article" else 2,
+                *([{"@type": "ListItem", "position": 2, "name": page["parent"][lang][0], "item": SITE + page["parent"][lang][1]}]
+                  if page.get("parent") else []),
+                {"@type": "ListItem", "position": 3 if (page.get("kind") == "article" or page.get("parent")) else 2,
                  "name": p["nav"], "item": url},
             ],
         },
@@ -323,7 +439,9 @@ def jsonld(page: dict, lang: str, body: str) -> str:
             "mainEntityOfPage": url,
         })
         graph[0].pop("primaryImageOfPage", None)
-    if page["key"] == "faq":
+    if page.get("faq"):
+        graph[0]["@type"] = ["WebPage", "FAQPage"]
+    if page["key"] == "faq" or page.get("faq"):
         graph[0]["mainEntity"] = [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
             for q, a in faq_items(body)
@@ -344,7 +462,7 @@ def render(page: dict, lang: str) -> str:
         for label, href in t["nav"]
     )
     guide_links = " · ".join(
-        f'<a href="{pg[lang]["path"]}">{pg[lang]["nav"]}</a>' for pg in PAGES if lang in pg
+        f'<a href="{pg[lang]["path"]}">{pg[lang]["nav"]}</a>' for pg in PAGES if lang in pg and pg.get("footer", True)
     )
     guide_links += f' · <a href="{t["guides_path"]}">{t["guides"]}</a>'
     it_path = page["it"]["path"] if "it" in page else "/"
@@ -356,7 +474,9 @@ def render(page: dict, lang: str) -> str:
     ) if bilingue else ""
     alt_locale = f'<meta property="og:locale:alternate" content="{T[other]["locale"]}">' if bilingue else ""
     crumbs_mid = (f'<a href="{t["guides_path"]}">{t["guides"]}</a> <span aria-hidden="true">›</span> '
-                  if page.get("kind") == "article" else "")
+                  if page.get("kind") == "article" else
+                  f'<a href="{page["parent"][lang][1]}">{page["parent"][lang][0]}</a> <span aria-hidden="true">›</span> '
+                  if page.get("parent") else "")
     lang_switch = (
         f'<a href="{it_path}" hreflang="it" lang="it"{" aria-current=\"true\"" if lang == "it" else ""}>IT</a>'
         f'<a href="{en_path}" hreflang="en" lang="en"{" aria-current=\"true\"" if lang == "en" else ""}>EN</a>'

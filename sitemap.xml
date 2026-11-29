@@ -5,7 +5,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://getcentral.net/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/"/>
@@ -69,7 +69,7 @@
   </url>
   <url>
     <loc>https://getcentral.net/en/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/"/>
@@ -246,7 +246,7 @@
   </url>
   <url>
     <loc>https://getcentral.net/chat-crittografata.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/chat-crittografata.html"/>
@@ -255,7 +255,7 @@
   </url>
   <url>
     <loc>https://getcentral.net/en/encrypted-chat.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/chat-crittografata.html"/>
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://getcentral.net/domande-frequenti.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/domande-frequenti.html"/>
@@ -291,7 +291,7 @@
   </url>
   <url>
     <loc>https://getcentral.net/en/faq.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/domande-frequenti.html"/>
@@ -318,7 +318,7 @@
   </url>
   <url>
     <loc>https://getcentral.net/guide/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/guide/"/>
@@ -327,7 +327,7 @@
   </url>
   <url>
     <loc>https://getcentral.net/en/guides/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/guide/"/>
@@ -459,5 +459,77 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/guide/lavoratori-isolati-sicurezza.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/guides/lone-worker-safety.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/guide/lavoratori-isolati-sicurezza.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/confronti.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/confronti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/confronti.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/en/compare.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/confronti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/confronti.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/alternativa-whatsapp.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/alternativa-whatsapp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/whatsapp-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/alternativa-whatsapp.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/en/whatsapp-alternative.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/alternativa-whatsapp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/whatsapp-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/alternativa-whatsapp.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/alternativa-telegram.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/alternativa-telegram.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/telegram-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/alternativa-telegram.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/en/telegram-alternative.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/alternativa-telegram.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/telegram-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/alternativa-telegram.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/alternativa-signal.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/alternativa-signal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/signal-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/alternativa-signal.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/en/signal-alternative.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/alternativa-signal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/signal-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/alternativa-signal.html"/>
   </url>
 </urlset>

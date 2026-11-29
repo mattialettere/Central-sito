@@ -198,3 +198,8 @@ footer .guide-links a{text-decoration:underline;text-underline-offset:3px}
 /* Link "scopri di più" dalle sezioni della home alle pagine dedicate */
 .more-link{font-weight:650;color:var(--coral-600,#D8481E);text-decoration:none;white-space:nowrap}
 .more-link:hover{text-decoration:underline}
+/* Pagine di confronto: casella del vincitore, fonti, avvertenza marchi */
+.prose td.win{background:var(--tint);color:var(--ink)}
+.prose td.win::before{content:"✓ ";color:var(--coral-700);font-weight:700}
+.prose .sources li{font-size:14.5px}
+.prose .disclaimer{font-size:13.5px;color:var(--ink-muted);margin-top:18px}

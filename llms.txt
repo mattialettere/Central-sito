@@ -29,6 +29,8 @@ Key facts (verified against the app, November 2026):
 - [Sicurezza famiglia (IT)](https://getcentral.net/sicurezza-famiglia.html)
 - [Domande frequenti (IT)](https://getcentral.net/domande-frequenti.html)
 - [Guide (IT)](https://getcentral.net/guide/) and [Guides (EN)](https://getcentral.net/en/guides/): practical guides on emergency contacts, what to say in an emergency, elderly parents living alone, getting home safely, sharing location safely, lone worker safety, encrypted chat
+- [Comparison with WhatsApp, Telegram and Signal](https://getcentral.net/en/compare.html): honest point-by-point comparison, including where the other apps are ahead (IT: /confronti.html)
+- [WhatsApp alternative](https://getcentral.net/en/whatsapp-alternative.html), [Telegram alternative](https://getcentral.net/en/telegram-alternative.html), [Signal alternative](https://getcentral.net/en/signal-alternative.html) (IT: /alternativa-whatsapp.html, /alternativa-telegram.html, /alternativa-signal.html)
 - [Business](https://getcentral.net/en/aziende.html): Central for lone workers and companies
 - [Press kit (IT)](https://getcentral.net/stampa.html)
 - [Privacy policy](https://getcentral.net/en/privacy.html)
