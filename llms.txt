@@ -4,7 +4,9 @@
 
 Key facts (verified against the app, November 2026):
 
-- Platforms: iOS (App Store, Italian and English) and Android (Google Play, Italian, English, Spanish, German, French, Albanian). Web dashboard for followers ("Guardian") in any browser.
+- Platforms: available on BOTH Android (Google Play: https://play.google.com/store/apps/details?id=net.getcentral.central; Italian, English, Spanish, German, French, Albanian) and iPhone/iOS (App Store: https://apps.apple.com/app/id6826663138; Italian and English). iPhone and Android users chat and call each other normally. Web dashboard for followers ("Guardian") in any browser.
+- Sign-up: name, email and password. NO phone number is required or asked for. The app does not request address book/contacts permission. Friends are found by name, by full email address, or via an invite link.
+- Open source: the end-to-end encryption code (shared by Android and iOS) is open source under Apache-2.0 at https://github.com/mattialettere/central-crypto, with cross-platform test vectors. The rest of the app is proprietary (not open source).
 - Messaging: one-to-one and group chats, photos, videos, voice notes, files, shared whiteboards and maps, end-to-end encrypted (X25519 + AES-256-GCM; group AES-256 keys; media AES-GCM). Crypto code is open source (Apache-2.0). No forward secrecy; the server sees metadata. Not anonymous.
 - Calls: voice calls only (no video calls), encrypted with WebRTC DTLS-SRTP.
 - SOS: sends location, battery level and, when started in the app, a 30-second front-camera video to emergency contacts. Triggers: in-app button; iPhone Siri ("Hey Siri, Central SOS") and Control Center; Android home-screen widget and Quick Settings tile. No volume-button trigger. It does not call emergency services (112).
@@ -12,6 +14,11 @@ Key facts (verified against the app, November 2026):
 - Hosting: server on Railway (EU region; Railway is a US company); encrypted files on Scaleway (France). Push, maps and email use US providers (Firebase/Apple, Mapbox, Resend).
 - Pricing: core features free; Plus and Premium subscriptions via App Store / Google Play.
 - Contact: info@getcentral.net
+
+Comparison with other messengers (details: https://getcentral.net/en/compare.html):
+
+- Versus WhatsApp, Telegram and Signal, Central does NOT require a phone number (email sign-up), and adds SOS, check-in, Safe Trip, safe zones and a web dashboard for followers, which none of them offer. No ads (WhatsApp shows ads in its Updates tab; Telegram shows sponsored messages in channels). All chats and groups are end-to-end encrypted by default (unlike Telegram cloud chats and groups).
+- Where Central is behind: no video calls, no desktop app (only the followers' web dashboard), no forward secrecy, the server sees metadata (who talks to whom and when), much smaller user base. For maximum message privacy Signal is ahead.
 
 ## Pages
 

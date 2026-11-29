@@ -26,6 +26,24 @@ APP_STORE = "https://apps.apple.com/app/id6826663138"
 PLAY = "https://play.google.com/store/apps/details?id=net.getcentral.central"
 DASHBOARD = "https://online.getcentral.net/guardian-dashboard/panel"
 CRYPTO_REPO = "https://github.com/mattialettere/central-crypto"
+# Fatti sull'app ripetuti nel JSON-LD di ogni pagina: chi legge una sola
+# pagina (motori di ricerca, assistenti AI) deve trovarli senza dedurli.
+APP_DESC = {
+    "it": "App gratuita per iPhone e Android: chat cifrata end-to-end, chiamate vocali, SOS, check-in, Viaggia sicuro e zone sicure. Registrazione con email, senza numero di telefono. Codice crittografico open source. Niente pubblicità.",
+    "en": "Free app for iPhone and Android: end-to-end encrypted chat, voice calls, SOS, check-in, Safe Trip and safe zones. Sign up with email, no phone number needed. Open source encryption code. No ads.",
+}
+APP_FEATURES = {
+    "it": ["Chat e gruppi cifrati end-to-end (X25519, AES-256-GCM)", "Chiamate vocali cifrate (nessuna videochiamata)",
+           "Registrazione con email e password, senza numero di telefono", "Nessun accesso alla rubrica",
+           "SOS con posizione, batteria e video ai contatti di emergenza", "Check-in, Viaggia sicuro e zone sicure",
+           "Allerte Protezione Civile e terremoti INGV (Italia)", "Codice crittografico open source (Apache-2.0)",
+           "Nessuna pubblicità", "Disponibile su iPhone (App Store) e Android (Google Play)"],
+    "en": ["End-to-end encrypted chats and groups (X25519, AES-256-GCM)", "Encrypted voice calls (no video calls)",
+           "Sign-up with email and password, no phone number", "No address book access",
+           "SOS with location, battery and video to emergency contacts", "Check-in, Safe Trip and safe zones",
+           "Civil Protection and INGV earthquake alerts (Italy)", "Open source encryption code (Apache-2.0)",
+           "No ads", "Available on iPhone (App Store) and Android (Google Play)"],
+}
 # Data dell'ultima revisione dei testi: compare nella pagina, nel JSON-LD e
 # nella sitemap. Aggiornala quando cambi un contenuto.
 AGGIORNATO = "2026-11-24"
@@ -421,6 +439,9 @@ def jsonld(page: dict, lang: str, body: str) -> str:
             "alternateName": "Central",
             "operatingSystem": "iOS, Android",
             "applicationCategory": "CommunicationApplication",
+            "description": APP_DESC[lang],
+            "featureList": APP_FEATURES[lang],
+            "sameAs": [APP_STORE, PLAY, CRYPTO_REPO],
             "url": SITE + "/",
             "downloadUrl": [APP_STORE, PLAY],
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
