@@ -1,0 +1,73 @@
+    <div class="answer">
+      <p><strong>In short:</strong> Signal remains the benchmark for message privacy, and we say so openly. Central is an alternative when, on top of an end-to-end encrypted chat, you need personal safety tools: SOS, "I'm OK" check-in, Safe Trip, safe zones and location shared only for a journey. Central also doesn't ask for a phone number. Many people use both apps.</p>
+    </div>
+
+    <h2>Central vs Signal</h2>
+    <p>A ✓ marks the app that is ahead on that point. Information about Signal comes from its official pages, listed at the bottom, and is current as of the date above.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Point</th><th scope="col">Central</th><th scope="col">Signal</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sign-up</th><td class="win">With an email, no phone number</td><td>Phone number required (it can be hidden behind a username)</td></tr>
+        <tr><th scope="row">SOS to emergency contacts</th><td class="win">Location, battery and a 30-second video; also via Siri, Control Center and Android widget</td><td>No SOS feature</td></tr>
+        <tr><th scope="row">"I'm OK" check-in</th><td class="win">Automatic alert to your followers if you don't confirm</td><td>Not available</td></tr>
+        <tr><th scope="row">Location during a journey</th><td class="win">Safe Trip: encrypted location and an alarm if you don't arrive on time</td><td>No live location sharing</td></tr>
+        <tr><th scope="row">Safe zones</th><td class="win">Alert when you leave or return to an agreed area</td><td>Not available</td></tr>
+        <tr><th scope="row">Weather and earthquake alerts (Italy)</th><td class="win">Civil Protection and INGV, free</td><td>Not available</td></tr>
+        <tr><th scope="row">Web dashboard for followers</th><td class="win">Alerts, check-ins, trips and zones on a computer, for families and companies</td><td>Not available</td></tr>
+        <tr><th scope="row">Shared whiteboards and maps in chat</th><td class="win">Yes, in real time</td><td>Not available</td></tr>
+        <tr><th scope="row">Social space with people you know</th><td class="win">Photo gallery, communities and Central City</td><td>Stories</td></tr>
+        <tr><th scope="row">Who makes it</th><td class="win">Independent Italian developer; server in Railway's EU region (Railway is a US company)</td><td>Signal Technology Foundation, a US non-profit</td></tr>
+        <tr><th scope="row">Ads</th><td>None</td><td>None</td></tr>
+        <tr><th scope="row">End-to-end encryption always on</th><td>Yes, chats, groups and calls</td><td>Yes, chats, groups and calls</td></tr>
+        <tr><th scope="row">Safety number with QR code</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Forward secrecy</th><td>No</td><td class="win">Yes, Signal protocol</td></tr>
+        <tr><th scope="row">Metadata protection</th><td>The server sees who talks to whom and when</td><td class="win">The server keeps very little data (sealed sender)</td></tr>
+        <tr><th scope="row">Open source code</th><td>Encryption code only</td><td class="win">Apps and server</td></tr>
+        <tr><th scope="row">Video calls and desktop apps</th><td>No, voice calls and web dashboard only</td><td class="win">Yes</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Where Central wins</h2>
+    <h3>Keeping people safe, not just messages</h3>
+    <p>Signal protects what you write extremely well. Central also looks out for you: if something goes wrong, the people you trust find out.</p>
+    <ul>
+      <li><strong>SOS</strong>: location, battery and a 30-second video to your emergency contacts, end-to-end encrypted. On iPhone it also starts with "Hey Siri, Central SOS". <a href="/en/sos-emergency-app.html">How the SOS works</a>.</li>
+      <li><strong>"I'm OK" check-in</strong>: if you don't confirm in time, your followers are alerted, even if your phone is off.</li>
+      <li><strong>Safe Trip</strong>: up to 5 people follow your journey and get an alarm if you don't arrive. Locations are encrypted and deleted from the server 24 hours later.</li>
+      <li><strong>Safe zones</strong>: leave and return alerts for home, school or work, only if you both agree.</li>
+      <li><strong>Alerts in Italy</strong>: Civil Protection orange and red weather alerts and INGV earthquakes near you.</li>
+    </ul>
+    <h3>No phone number</h3>
+    <p>Signal lets you hide your number behind a username, but you still need one to register. Central uses an email.</p>
+    <h3>Built for families and small groups</h3>
+    <p>The <a href="https://online.getcentral.net/guardian-dashboard/panel">web dashboard</a> lets a family member, or a company with <a href="/en/aziende.html">lone workers</a>, follow alerts, check-ins and trips from a computer. Shared whiteboards and maps help you get organised, and Central City is a small game space with your friends' homes.</p>
+
+    <h2>Where Signal wins</h2>
+    <p>On privacy and encryption Signal is ahead, and pretending otherwise would make no sense:</p>
+    <ul>
+      <li><strong>Forward secrecy</strong>: the Signal protocol changes keys with every message. Central uses static X25519 keys: if someone obtained a phone's private key, they could also read past messages they had stored.</li>
+      <li><strong>Metadata</strong>: Signal is designed to know as little as possible about who talks to whom. Central's server sees this metadata, because it needs it to deliver messages and alerts.</li>
+      <li><strong>Fully open source</strong>: Signal publishes its apps and server. Central publishes its <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">encryption code</a>, not the rest of the app.</li>
+      <li><strong>Video calls and desktop apps</strong>: Central only has voice calls.</li>
+    </ul>
+    <p>All the details, limits included, are on the <a href="/en/encrypted-chat.html">encrypted chat</a> page.</p>
+
+    <h2>Who Central is for</h2>
+    <p>If what you need most is maximum message privacy, use Signal. If you want an encrypted chat with family and close friends and, in the same app, the tools to ask for help and to know they got home, try Central. The two apps live happily on the same phone.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Is Central a Signal alternative?</summary><p>For pure messaging Signal is ahead, especially on forward secrecy and metadata. Central is an alternative if you also need SOS, check-in, Safe Trip and safe zones, and if you don't want to sign up with a phone number.</p></details>
+      <details><summary>Does Central use the Signal protocol?</summary><p>No. Central uses X25519 for key exchange and AES-256-GCM to encrypt messages, without forward secrecy. The code is public at github.com/mattialettere/central-crypto.</p></details>
+      <details><summary>Does Signal have an SOS feature?</summary><p>No, Signal has no SOS, check-in or arrival alerts. Central does, and the essential features are free.</p></details>
+    </div>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Signal, <a href="https://signal.org/docs/" target="_blank" rel="noopener">protocol documentation</a>, <a href="https://signal.org/blog/phone-number-privacy-usernames/" target="_blank" rel="noopener">phone numbers and usernames</a> and <a href="https://signal.org/blog/sealed-sender/" target="_blank" rel="noopener">sealed sender</a>.</li>
+      <li>Central, <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">open source encryption code</a> and <a href="/en/privacy.html">privacy policy</a>.</li>
+    </ul>
+    <p class="disclaimer">Signal is a trademark of Signal Technology Foundation. Central is not affiliated with or endorsed by Signal. The name is used only to describe the comparison. If you spot something out of date, write to <a href="mailto:info@getcentral.net">info@getcentral.net</a> and we will fix it.</p>
+    <p class="see-also">More comparisons: <a href="/en/whatsapp-alternative.html">Central vs WhatsApp</a> · <a href="/en/telegram-alternative.html">Central vs Telegram</a> · <a href="/en/compare.html">all comparisons</a></p>
