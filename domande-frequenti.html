@@ -151,6 +151,22 @@
     },
     {
      "@type": "Question",
+     "name": "Serve il numero di telefono per usare Central?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Ti registri con nome, email e password: il numero di telefono non viene chiesto e Central non accede alla rubrica. Trovi gli amici per nome, con il loro indirizzo email completo o con un link di invito."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Central è open source?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In parte. Il codice crittografico, uguale su Android e iPhone, è pubblico con licenza Apache-2.0 su github.com/mattialettere/central-crypto, con vettori di test che chiunque può eseguire. Il resto dell'app non è open source."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Central è anonima?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -304,6 +320,24 @@
    "alternateName": "Central",
    "operatingSystem": "iOS, Android",
    "applicationCategory": "CommunicationApplication",
+   "description": "App gratuita per iPhone e Android: chat cifrata end-to-end, chiamate vocali, SOS, check-in, Viaggia sicuro e zone sicure. Registrazione con email, senza numero di telefono. Codice crittografico open source. Niente pubblicità.",
+   "featureList": [
+    "Chat e gruppi cifrati end-to-end (X25519, AES-256-GCM)",
+    "Chiamate vocali cifrate (nessuna videochiamata)",
+    "Registrazione con email e password, senza numero di telefono",
+    "Nessun accesso alla rubrica",
+    "SOS con posizione, batteria e video ai contatti di emergenza",
+    "Check-in, Viaggia sicuro e zone sicure",
+    "Allerte Protezione Civile e terremoti INGV (Italia)",
+    "Codice crittografico open source (Apache-2.0)",
+    "Nessuna pubblicità",
+    "Disponibile su iPhone (App Store) e Android (Google Play)"
+   ],
+   "sameAs": [
+    "https://apps.apple.com/app/id6826663138",
+    "https://play.google.com/store/apps/details?id=net.getcentral.central",
+    "https://github.com/mattialettere/central-crypto"
+   ],
    "url": "https://getcentral.net/",
    "downloadUrl": [
     "https://apps.apple.com/app/id6826663138",
@@ -384,6 +418,8 @@
       <details><summary>Central offre chat private?</summary><p>Sì. Chat a due e di gruppo, con messaggi, foto, video, vocali, file e lavagne cifrati end-to-end: solo i partecipanti possono leggerli, nemmeno Central.</p></details>
       <details><summary>Come funziona la crittografia di Central?</summary><p>Ogni account ha una coppia di chiavi X25519 generata sul telefono; i messaggi sono cifrati con AES-256-GCM, i gruppi con una chiave AES-256 condivisa tra i membri, i file con AES-GCM. Il codice crittografico è open source (github.com/mattialettere/central-crypto). Il server vede i metadati (chi scrive a chi e quando) e il sistema non offre forward secrecy.</p></details>
       <details><summary>Le chiamate sono cifrate?</summary><p>Sì. L'audio viaggia cifrato tra i due telefoni con DTLS-SRTP, lo standard di WebRTC, anche quando passa da un server di inoltro. Central offre solo chiamate vocali, non videochiamate.</p></details>
+      <details><summary>Serve il numero di telefono per usare Central?</summary><p>No. Ti registri con nome, email e password: il numero di telefono non viene chiesto e Central non accede alla rubrica. Trovi gli amici per nome, con il loro indirizzo email completo o con un link di invito.</p></details>
+      <details><summary>Central è open source?</summary><p>In parte. Il codice crittografico, uguale su Android e iPhone, è pubblico con licenza Apache-2.0 su <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a>, con vettori di test che chiunque può eseguire. Il resto dell'app non è open source.</p></details>
       <details><summary>Central è anonima?</summary><p>No. Serve un account e il server sa con chi sei in contatto. La cifratura protegge il contenuto dei messaggi, non l'identità.</p></details>
       <details><summary>Come vengono gestiti i dati personali?</summary><p>Il server gira su Railway nella regione europea (Railway è un'azienda statunitense); foto, video e file cifrati sono su Scaleway in Francia. Notifiche push, mappe ed email usano fornitori statunitensi (Google Firebase, Apple, Mapbox, Resend). Le posizioni dei viaggi vengono cancellate 24 ore dopo la fine del viaggio, quelle delle zone sicure dopo 3 giorni. Puoi esportare i dati o cancellare l'account dall'app e dal pannello web. Dettagli nell'informativa privacy.</p></details>
       <details><summary>Central mostra pubblicità?</summary><p>No. Central si sostiene con gli abbonamenti Plus e Premium e con i piani per le aziende.</p></details>

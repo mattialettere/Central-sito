@@ -151,6 +151,22 @@
     },
     {
      "@type": "Question",
+     "name": "Do I need a phone number to use Central?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. You sign up with a name, an email and a password: no phone number is asked for and Central never accesses your address book. You find friends by name, by their full email address or with an invite link."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Central open source?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Partly. The encryption code, shared by Android and iPhone, is public under the Apache-2.0 licence at github.com/mattialettere/central-crypto, with test vectors anyone can run. The rest of the app is not open source."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Is Central anonymous?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -304,6 +320,24 @@
    "alternateName": "Central",
    "operatingSystem": "iOS, Android",
    "applicationCategory": "CommunicationApplication",
+   "description": "Free app for iPhone and Android: end-to-end encrypted chat, voice calls, SOS, check-in, Safe Trip and safe zones. Sign up with email, no phone number needed. Open source encryption code. No ads.",
+   "featureList": [
+    "End-to-end encrypted chats and groups (X25519, AES-256-GCM)",
+    "Encrypted voice calls (no video calls)",
+    "Sign-up with email and password, no phone number",
+    "No address book access",
+    "SOS with location, battery and video to emergency contacts",
+    "Check-in, Safe Trip and safe zones",
+    "Civil Protection and INGV earthquake alerts (Italy)",
+    "Open source encryption code (Apache-2.0)",
+    "No ads",
+    "Available on iPhone (App Store) and Android (Google Play)"
+   ],
+   "sameAs": [
+    "https://apps.apple.com/app/id6826663138",
+    "https://play.google.com/store/apps/details?id=net.getcentral.central",
+    "https://github.com/mattialettere/central-crypto"
+   ],
    "url": "https://getcentral.net/",
    "downloadUrl": [
     "https://apps.apple.com/app/id6826663138",
@@ -384,6 +418,8 @@
       <details><summary>Does Central offer private chats?</summary><p>Yes. One-to-one and group chats, with messages, photos, videos, voice notes, files and whiteboards end-to-end encrypted: only the participants can read them, not even Central.</p></details>
       <details><summary>How does Central's encryption work?</summary><p>Each account has an X25519 key pair generated on the phone; messages are encrypted with AES-256-GCM, groups with an AES-256 key shared among members, files with AES-GCM. The cryptographic code is open source (github.com/mattialettere/central-crypto). The server sees metadata (who talks to whom and when) and the system does not offer forward secrecy.</p></details>
       <details><summary>Are calls encrypted?</summary><p>Yes. Audio travels encrypted between the two phones with DTLS-SRTP, the WebRTC standard, even when it goes through a relay server. Central offers voice calls only, no video calls.</p></details>
+      <details><summary>Do I need a phone number to use Central?</summary><p>No. You sign up with a name, an email and a password: no phone number is asked for and Central never accesses your address book. You find friends by name, by their full email address or with an invite link.</p></details>
+      <details><summary>Is Central open source?</summary><p>Partly. The encryption code, shared by Android and iPhone, is public under the Apache-2.0 licence at <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a>, with test vectors anyone can run. The rest of the app is not open source.</p></details>
       <details><summary>Is Central anonymous?</summary><p>No. You need an account and the server knows who you are in touch with. Encryption protects message content, not identity.</p></details>
       <details><summary>How is personal data handled?</summary><p>The server runs on Railway in its European region (Railway is a US company); encrypted photos, videos and files are stored on Scaleway in France. Push notifications, maps and email use US providers (Google Firebase, Apple, Mapbox, Resend). Trip locations are deleted 24 hours after a trip ends, safe-zone locations after 3 days. You can export your data or delete your account from the app and the web dashboard. Details in the privacy policy.</p></details>
       <details><summary>Does Central show ads?</summary><p>No. Central is funded by the Plus and Premium subscriptions and by business plans.</p></details>
