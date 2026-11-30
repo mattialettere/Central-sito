@@ -32,6 +32,11 @@
 
     <h2>Open and verifiable code</h2>
     <p>Central's cryptographic code is published under the Apache-2.0 licence in the <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">central-crypto</a> repository, with test vectors shared between Android and iPhone. Anyone can check that both apps encrypt the same way. The rest of the app is not open source.</p>
+    <ul>
+      <li><a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL.md" target="_blank" rel="noopener">Protocol description</a>, with its known limitations.</li>
+      <li><a href="https://github.com/mattialettere/central-crypto/blob/main/testvectors/e2e-vectors.json" target="_blank" rel="noopener">Test vectors</a>: the same test data used by the Android and iPhone tests.</li>
+    </ul>
+    <p><strong>External audit:</strong> Central's encryption has not yet been reviewed by an independent audit. The public code is there so that anyone can check it in the meantime; if you find a problem, write to <a href="mailto:info@getcentral.net">info@getcentral.net</a>.</p>
 
     <h2>Where the data lives</h2>
     <p>Central's server runs on Railway in its European region; Railway is a US company. Encrypted photos, videos and files are stored by Scaleway in France. Some technical services come from US providers: push notifications (Google Firebase and Apple), maps (Mapbox) and email (Resend). The full list is in the <a href="/en/privacy.html">privacy policy</a>.</p>
