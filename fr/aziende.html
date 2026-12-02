@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central pour les entreprises – Sécurité des travailleurs isolés</title>
-<meta name="description" content="SOS, check-in, Trajet sécurisé et tableau de bord web pour les travailleurs isolés (PTI). Dès 6 € par mois et par personne, essai gratuit de 30 jours.">
+<meta name="description" content="SOS, check-in, Trajet sécurisé et tableau de bord web pour les travailleurs isolés (PTI). Forfaits dès 29,99 € par mois pour 5 agents, à acheter dans l’app sur Android et iPhone.">
 <link rel="canonical" href="https://getcentral.net/fr/aziende.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#EA5B2E">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://getcentral.net/fr/aziende.html">
 <meta property="og:title" content="Central pour les entreprises – Sécurité des travailleurs isolés">
-<meta property="og:description" content="Central pour les entreprises : SOS, check-in, Trajet sécurisé et tableau de bord web pour les travailleurs isolés ou en déplacement. À partir de 6 € par mois et par personne, essai gratuit de 30 jours.">
+<meta property="og:description" content="Central pour les entreprises : SOS, check-in, Trajet sécurisé et tableau de bord web pour les travailleurs isolés ou en déplacement. Forfaits dès 29,99 € par mois pour 5 agents, à acheter dans l’app sur Android et iPhone.">
 <meta property="og:image" content="https://getcentral.net/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/assets/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(/assets/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/assets/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/assets/fonts/inter-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(/assets/fonts/fredoka-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Fredoka';font-weight:700;font-display:swap;src:url(/assets/fonts/fredoka-latin-700-normal.woff2) format('woff2')}</style>
@@ -187,6 +187,16 @@
     .plan, .panel, .calc{padding:22px 18px;}
   }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} .btn-primary:hover,.btn-ghost:hover,.nav-cta:hover{transform:none;} }
+
+  /* pacchetti in-app */
+  .packs{margin-top:28px; overflow-x:auto;}
+  .packs table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--card-border); border-radius:16px; overflow:hidden; font-size:15px;}
+  .packs th,.packs td{padding:12px 14px; text-align:left; border-bottom:1px solid var(--card-border); white-space:nowrap;}
+  .packs thead th{font-size:13px; color:var(--ink-soft); font-weight:600; background:#FBF4EC;}
+  .packs tbody tr:last-child td{border-bottom:none;}
+  .packs td.na{color:var(--ink-muted);}
+  .packs-note{margin-top:12px; font-size:13px; color:var(--ink-muted);}
+  .store-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -213,7 +223,7 @@
     <div class="nav-actions">
       <div class="lang-switch" role="navigation" aria-label="Langue · Language"><a href="/aziende.html" hreflang="it" lang="it">IT</a><a href="/en/aziende.html" hreflang="en" lang="en">EN</a><a href="/fr/aziende.html" hreflang="fr" lang="fr" aria-current="true">FR</a></div>
       <a class="nav-cta-alt" href="/fr/">Retour au site</a>
-      <a class="nav-cta" href="#contatti">Essai gratuit</a>
+      <a class="nav-cta" href="#inizia">Télécharger l’app</a>
     </div>
   </div>
 </header>
@@ -225,10 +235,10 @@
       <h1>Travailler seul, <em>sans jamais être seul</em>.</h1>
       <p class="lead">Postes de nuit dans des bureaux vides, interventions d’astreinte, visites à domicile, rondes et gardiennage. Avec Central, chaque agent a un SOS en poche et le coordinateur sait tout de suite quand quelque chose ne va pas, sur son téléphone ou depuis le tableau de bord web.</p>
       <div class="actions">
-        <a class="btn-primary" href="#contatti">Demander 30 jours gratuits</a>
+        <a class="btn-primary" href="#inizia">Comment l’activer</a>
         <a class="btn-ghost" href="#prezzi">Voir les tarifs</a>
       </div>
-      <p class="hero-note">À partir de 6 € par mois et par personne · HT · coordinateurs gratuits</p>
+      <p class="hero-note">Dès 29,99 € par mois pour 5 agents · coordinateurs inclus · achat dans l’app, sur Android et iPhone</p>
     </div>
     <div class="alert-card" aria-label="Exemple d’alertes dans le tableau de bord">
       <div class="ttl">Tableau de bord coordinateur · exemple</div>
@@ -263,11 +273,11 @@
     </div>
     <div class="features">
       <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h3>SOS en un geste</h3><p>Depuis l’app, le widget ou la tuile d’accès rapide, même écran verrouillé. Envoie la position et une courte vidéo aux personnes choisies.</p><span class="plan-tag">Essentiel et Complet</span></div>
-      <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Check-in à heure fixe</h3><p>On convient d’une heure, par exemple la fin du poste. Si l’agent ne confirme pas dans le délai prévu, le coordinateur reçoit une alerte.</p><span class="plan-tag">Essentiel et Complet</span></div>
+      <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Check-in à heure fixe</h3><p>On convient d’une heure, par exemple la fin du poste. Si l’agent ne confirme pas dans le délai prévu, le coordinateur reçoit une alerte.</p><span class="plan-tag">Essentiel et Complet · par intervalles dans Complet</span></div>
       <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Messagerie de service chiffrée</h3><p>Messages, groupes et appels chiffrés de bout en bout, à la place des groupes WhatsApp. Adaptée aussi aux informations sensibles sur les clients et les personnes accompagnées.</p><span class="plan-tag">Essentiel et Complet</span></div>
-      <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div><h3>Trajet sécurisé</h3><p>L’agent lance le trajet vers l’intervention. S’il n’arrive pas à l’heure prévue, le coordinateur reçoit une alerte avec la dernière position.</p><span class="plan-tag full">Complet</span></div>
-      <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/></svg></div><h3>Périmètres de sécurité</h3><p>Une zone convenue, comme un chantier ou les locaux d’un client. Le coordinateur est prévenu à la sortie et au retour.</p><span class="plan-tag full">Complet</span></div>
-      <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Tableau de bord web</h3><p>Alertes, check-in, carte et historique sur un seul écran, depuis l’ordinateur. L’historique s’exporte en CSV pour les contrôles et les assurances.</p><span class="plan-tag">Essentiel · Complet avec carte et CSV</span></div>
+      <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div><h3>Trajet sécurisé</h3><p>L’agent lance le trajet vers l’intervention. S’il n’arrive pas à l’heure prévue, le coordinateur reçoit une alerte avec la dernière position.</p><span class="plan-tag">Essentiel et Complet</span></div>
+      <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/></svg></div><h3>Périmètres de sécurité</h3><p>Une zone convenue, comme un chantier ou les locaux d’un client. Le coordinateur est prévenu à la sortie et au retour.</p><span class="plan-tag">Essentiel : 3 zones par personne · Complet : sans limite</span></div>
+      <div class="feature"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Tableau de bord web</h3><p>Alertes, check-in, carte et historique sur un seul écran, depuis l’ordinateur. L’historique s’exporte en CSV pour les contrôles et les assurances.</p><span class="plan-tag">Essentiel et Complet · rapport mensuel dans Complet</span></div>
     </div>
   </div>
 </section>
@@ -275,75 +285,60 @@
 <section id="prezzi">
   <div class="wrap">
     <div class="section-head">
-      <h2>Des tarifs simples, par personne</h2>
-      <p>Vous ne payez que pour les personnes qui travaillent seules. Les coordinateurs et responsables qui reçoivent les alertes et utilisent le tableau de bord ne paient pas.</p>
+      <h2>Des forfaits simples, achetés dans l’app</h2>
+      <p>Seuls les agents sont payants, par forfaits de 5, 10 ou 25. Les coordinateurs qui reçoivent les alertes sont inclus. L’achat se fait dans Central, avec Google Play sur Android ou l’App Store sur iPhone.</p>
     </div>
 
     <div class="plans">
       <div class="plan">
         <h3>Essentiel</h3>
-        <p class="for">Pour protéger les travailleurs isolés, avec SOS et check-in.</p>
-        <div class="price"><span class="n">6 €</span><span class="u">par mois et par personne</span></div>
-        <div class="vat">HT</div>
+        <p class="for">Pour protéger les travailleurs isolés : SOS, check-in, Trajet sécurisé et tableau de bord.</p>
+        <div class="price"><span class="u">dès</span><span class="n">29,99 €</span><span class="u">par mois, 5 agents</span></div>
         <ul>
-          <li>SOS avec position et vidéo</li>
-          <li>Check-in à heure fixe avec alerte au coordinateur</li>
-          <li>Messagerie, groupes et appels chiffrés</li>
-          <li>Tableau de bord web avec alertes</li>
-          <li>Coordinateurs illimités et gratuits</li>
+          <li>SOS envoyé automatiquement aux coordinateurs de l’entreprise</li>
+          <li>Check-in quotidien ou hebdomadaire, avec alerte s’il manque</li>
+          <li>Trajet sécurisé avec position en direct jusqu’à l’arrivée</li>
+          <li>Périmètres de sécurité : jusqu’à 3 zones par personne</li>
+          <li>Tableau de bord web avec carte en direct, alertes et prise en charge</li>
+          <li>Historique des événements sur 30 jours, imprimable et exportable</li>
+          <li>2 coordinateurs inclus</li>
         </ul>
-        <a class="btn-ghost" href="#contatti">Demander l’essai</a>
+        <a class="btn-ghost" href="#inizia">Comment l’activer</a>
       </div>
       <div class="plan featured">
-        <span class="badge">Le plus choisi</span>
         <h3>Complet</h3>
-        <p class="for">Pour ceux qui se déplacent entre clients, chantiers et interventions.</p>
-        <div class="price"><span class="n">9 €</span><span class="u">par mois et par personne</span></div>
-        <div class="vat">HT</div>
+        <p class="for">Pour les équipes avec des postes, des sites et un responsable sécurité.</p>
+        <div class="price"><span class="u">dès</span><span class="n">49,99 €</span><span class="u">par mois, 5 agents</span></div>
         <ul>
-          <li class="inh">Tout ce que comprend le forfait Essentiel, plus :</li>
-          <li>Trajet sécurisé pour les déplacements</li>
-          <li>Périmètres de sécurité</li>
-          <li>Carte en temps réel dans le tableau de bord</li>
-          <li>Historique de 12 mois et export CSV</li>
+          <li class="inh">Tout l’Essentiel, plus :</li>
+          <li>Check-in par intervalles pendant le poste</li>
+          <li>Escalade : une alerte non prise en charge passe au coordinateur de réserve et aux responsables</li>
+          <li>Rapport mensuel automatique pour le responsable sécurité, l’assureur ou l’inspection</li>
+          <li>Zones d’entreprise et services</li>
+          <li>Périmètres, contacts et historique sans limite</li>
+          <li>5 coordinateurs inclus</li>
         </ul>
-        <a class="btn-primary" href="#contatti">Demander l’essai</a>
+        <a class="btn-primary" href="#inizia">Comment l’activer</a>
       </div>
     </div>
+
+    <div class="packs">
+      <table>
+        <thead><tr><th>Agents</th><th>Essentiel mensuel</th><th>Essentiel annuel</th><th>Complet mensuel</th><th>Complet annuel</th></tr></thead>
+        <tbody>
+          <tr><td><b>5</b></td><td>29,99 €</td><td>299,99 €</td><td>49,99 €</td><td>499,99 €</td></tr>
+          <tr><td><b>10</b></td><td>54,99 €</td><td>549,99 €</td><td>89,99 €</td><td>899,99 €</td></tr>
+          <tr><td><b>25</b></td><td>124,99 €</td><td class="na">mensuel seulement</td><td>199,99 €</td><td class="na">mensuel seulement</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="packs-note">Prix sur l’App Store et Google Play en Italie, TVA incluse. Dans les autres pays, le store affiche le prix en monnaie locale. Sur iPhone, Central n’est pas encore disponible sur l’App Store en France.</p>
 
     <div class="terms">
-      <div class="term"><b>30 jours gratuits</b><span>Essai complet, sans engagement et sans carte bancaire.</span></div>
-      <div class="term"><b>−10 % dès 25 personnes</b><span>et −20 % dès 100 personnes.</span></div>
-      <div class="term"><b>2 mois offerts</b><span>avec le paiement annuel : 12 mois au prix de 10.</span></div>
-      <div class="term"><b>Minimum 49 € par mois</b><span>par compte, HT.</span></div>
-    </div>
-
-    <div class="calc" aria-labelledby="calc-title">
-      <div>
-        <h3 id="calc-title">Combien ça vous coûte</h3>
-        <div class="field">
-          <label for="persone">Personnes qui travaillent seules</label>
-          <div class="num"><input id="persone" type="number" min="1" max="5000" value="20" inputmode="numeric"><span>personnes</span></div>
-        </div>
-        <div class="field">
-          <label id="lbl-piano">Forfait</label>
-          <div class="seg" role="group" aria-labelledby="lbl-piano">
-            <button type="button" data-piano="6" aria-pressed="false">Essentiel</button>
-            <button type="button" data-piano="9" aria-pressed="true">Complet</button>
-          </div>
-        </div>
-        <div class="field">
-          <label id="lbl-fatt">Facturation</label>
-          <div class="seg" role="group" aria-labelledby="lbl-fatt">
-            <button type="button" data-fatt="mese" aria-pressed="true">Mensuelle</button>
-            <button type="button" data-fatt="anno" aria-pressed="false">Annuelle</button>
-          </div>
-        </div>
-      </div>
-      <div class="result" aria-live="polite">
-        <div class="big" id="tot">180 € <small>par mois</small></div>
-        <div class="lines" id="righe"></div>
-      </div>
+      <div class="term"><b>Annuel : 2 mois offerts</b><span>12 mois au prix de 10, pour les forfaits de 5 et 10 agents.</span></div>
+      <div class="term"><b>Résiliable à tout moment</b><span>depuis les réglages d’abonnement de Google Play ou de l’App Store.</span></div>
+      <div class="term"><b>Changement de forfait dans l’app</b><span>plus d’agents ou Complet, sans perdre personnes ni données.</span></div>
+      <div class="term"><b>Plus de 25 agents ?</b><span>écrivez-nous à info@getcentral.net.</span></div>
     </div>
   </div>
 </section>
@@ -351,15 +346,14 @@
 <section>
   <div class="wrap twin">
     <div class="panel">
-      <h3>Comment se déroule l’essai</h3>
-      <p>Trente jours avec toutes les fonctions du forfait Complet, pour le nombre de personnes que vous souhaitez.</p>
+      <h3>Comment l’activer</h3>
+      <p>Quelques minutes, depuis le téléphone de la personne qui gère l’équipe.</p>
       <ol class="steps">
-        <li>Vous nous écrivez et nous fixons un appel de 20 minutes.</li>
-        <li>Nous configurons ensemble les coordinateurs, les horaires de check-in et les personnes à prévenir.</li>
-        <li>Les agents téléchargent Central sur l’App Store ou Google Play et acceptent l’invitation.</li>
-        <li>Au bout des 30 jours, c’est vous qui décidez. Si vous ne continuez pas, vous ne payez rien.</li>
+        <li>Téléchargez Central sur Google Play ou l’App Store et créez le compte avec l’adresse e-mail professionnelle.</li>
+        <li>Dans Profil › Abonnement › Central pour les entreprises, choisissez Essentiel ou Complet, le nombre d’agents et mensuel ou annuel.</li>
+        <li>Payez avec le compte Google ou Apple : la personne qui achète devient gestionnaire de l’entreprise.</li>
+        <li>Depuis « Mon entreprise », ajoutez les collègues par e-mail : le plan s’active pour chacun, sur Android ou iPhone, même s’ils s’inscrivent plus tard.</li>
       </ol>
-      <p style="margin-top:16px"><b>Premiers clients :</b> pour les entreprises qui démarrent avec nous maintenant, 30 % de remise garantie pendant les 12 premiers mois.</p>
     </div>
     <div class="panel">
       <h3>Vos données restent les vôtres</h3>
@@ -383,23 +377,28 @@
       <details><summary>Est-ce que ça fonctionne sur iPhone et Android ?</summary><p>Oui. Central est disponible sur l’App Store pour iPhone et sur Google Play pour Android, et une même équipe peut mêler les deux. Sur iPhone, l’app n’est pas encore proposée sur l’App Store en France : elle y arrive bientôt. Elle est déjà disponible en Belgique, en Suisse, au Canada et dans les autres pays. Le tableau de bord web pour les coordinateurs fonctionne depuis n’importe quel ordinateur.</p></details>
       <details><summary>Est-ce un système de surveillance à distance des salariés ?</summary><p>Non. Central ne suit pas les déplacements en continu : la position n’est envoyée qu’avec un SOS, un trajet lancé par l’agent ou à la sortie d’un périmètre convenu. La personne suivie le voit toujours dans son profil. Chaque entreprise reste toutefois responsable des obligations liées aux outils fournis aux salariés, comme l’art. 4 du Statut des travailleurs italien (Statuto dei Lavoratori) et l’information sur la protection des données : nous vous conseillons de les examiner avec votre conseil avant le lancement.</p></details>
       <details><summary>Faut-il un téléphone professionnel ?</summary><p>Non. Central fonctionne aussi bien sur le téléphone professionnel que sur le téléphone personnel de l’agent, avec un compte dédié.</p></details>
-      <details><summary>Comment se fait le paiement ?</summary><p>Sur facture, mensuelle ou annuelle. Les tarifs s’entendent par personne active et par mois, HT, avec un minimum de 49 € par mois et par compte. Vous pouvez ajouter ou retirer une personne à tout moment.</p></details>
-      <details><summary>Y a-t-il un engagement ou des frais de mise en service ?</summary><p>Aucuns frais de mise en service. L’abonnement mensuel se résilie quand vous le souhaitez ; l’abonnement annuel vaut pour 12 mois.</p></details>
+      <details><summary>Comment payer ?</summary><p>Dans l’app, avec un abonnement Google Play sur Android ou App Store sur iPhone, mensuel ou annuel. Le prix est par forfait d’agents, pas par personne, et les coordinateurs sont inclus. Le reçu est envoyé par le store.</p></details>
+      <details><summary>Y a-t-il un engagement ou des frais d’activation ?</summary><p>Aucuns frais d’activation. L’abonnement se résilie à tout moment depuis les réglages du store et reste actif jusqu’à la fin de la période payée ; on peut passer à un forfait plus grand ou plus petit depuis l’app.</p></details>
     </div>
   </div>
 </section>
 
-<section id="contatti">
+<section id="inizia">
+  <span id="contatti"></span>
   <div class="wrap">
     <div class="contact">
       <div>
-        <h2>Essayons ensemble pendant 30 jours</h2>
-        <p>Dites-nous combien de personnes travaillent seules et dans quel secteur. Nous vous répondons pour fixer un appel et activer l’essai.</p>
+        <h2>Activation dans l’app, en quelques minutes</h2>
+        <p>Téléchargez Central sur le téléphone de la personne qui gère l’équipe et ouvrez Profil › Abonnement › Central pour les entreprises. Des questions avant de commencer ? Écrivez-nous.</p>
+        <div class="store-row">
+          <a class="btn-white" href="https://apps.apple.com/app/id6826663138" target="_blank" rel="noopener">Télécharger dans l’App Store</a>
+          <a class="btn-white" href="https://play.google.com/store/apps/details?id=net.getcentral.central" target="_blank" rel="noopener">Disponible sur Google Play</a>
+        </div>
+        <p style="margin-top:10px; font-size:13px; opacity:.85">Sur iPhone, Central n’est pas encore disponible sur l’App Store en France.</p>
       </div>
       <div class="box">
         <div class="lbl">Écrivez-nous à</div>
-        <a class="mail" href="mailto:info@getcentral.net?subject=Essai%20gratuit%20Central%20pour%20les%20entreprises">info@getcentral.net</a>
-        <a class="btn-white" href="mailto:info@getcentral.net?subject=Essai%20gratuit%20Central%20pour%20les%20entreprises&amp;body=Entreprise%20%3A%0ASecteur%20%3A%0APersonnes%20travaillant%20seules%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0A">Demander l’essai gratuit</a>
+        <a class="mail" href="mailto:info@getcentral.net?subject=Questions%20sur%20Central%20pour%20les%20entreprises">info@getcentral.net</a>
       </div>
     </div>
   </div>
@@ -421,51 +420,6 @@
   </div>
 </footer>
 
-<script>
-  (function(){
-    var input = document.getElementById('persone');
-    var tot = document.getElementById('tot');
-    var righe = document.getElementById('righe');
-    var prezzo = 9, fatt = 'mese';
-    var MINIMO = 49;
-    var eur = function(v){ return v.toLocaleString('fr-FR',{minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
-
-    function calcola(){
-      var n = Math.max(1, Math.min(5000, parseInt(input.value, 10) || 1));
-      var sconto = n >= 100 ? 0.20 : (n >= 25 ? 0.10 : 0);
-      var lordo = n * prezzo;
-      var mese = Math.round(lordo * (1 - sconto) * 100) / 100;
-      var minimo = mese < MINIMO;
-      if (minimo) mese = MINIMO;
-      var linee = [];
-      linee.push(n + (n === 1 ? ' personne' : ' personnes') + ' × ' + eur(prezzo) + ' = ' + eur(lordo) + ' par mois');
-      if (sconto) linee.push('Remise sur volume −' + Math.round(sconto * 100) + ' %');
-      if (minimo) linee.push('Le minimum de ' + eur(MINIMO) + ' par mois s’applique');
-      if (fatt === 'anno'){
-        var anno = Math.round(mese * 10 * 100) / 100;
-        tot.innerHTML = eur(anno) + ' <small>par an</small>';
-        linee.push('12 mois au prix de 10 (' + eur(Math.round(anno / 12 * 100) / 100) + ' par mois)');
-      } else {
-        tot.innerHTML = eur(mese) + ' <small>par mois</small>';
-      }
-      linee.push('HT · les 30 premiers jours sont gratuits');
-      righe.innerHTML = linee.map(function(l){ return '<span>' + l + '</span>'; }).join('');
-    }
-
-    function seg(attr, cb){
-      document.querySelectorAll('[data-' + attr + ']').forEach(function(b){
-        b.addEventListener('click', function(){
-          document.querySelectorAll('[data-' + attr + ']').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          cb(b.getAttribute('data-' + attr)); calcola();
-        });
-      });
-    }
-    seg('piano', function(v){ prezzo = +v; });
-    seg('fatt', function(v){ fatt = v; });
-    input.addEventListener('input', calcola);
-    calcola();
-  })();
-</script>
 <script>
 /* Contatore visite di Central: niente cookie, nessun servizio esterno. */
 (function(){try{if(navigator.doNotTrack==="1"||window.doNotTrack==="1")return;var q=new URLSearchParams(location.search);var d=JSON.stringify({path:location.pathname,referrer:document.referrer,utm_source:q.get("utm_source"),utm_campaign:q.get("utm_campaign")});var u="https://api.getcentral.net/site/hit";if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else{fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"});}}catch(e){}})();
