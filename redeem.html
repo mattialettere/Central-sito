@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redeem a gift code · Central</title>
+<meta name="description" content="Redeem a Central gift code: sign in with your account and unlock your Plus days.">
+<!-- Pagina di servizio: niente risultati di ricerca, niente referrer verso altri siti. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://getcentral.net/redeem">
+<meta name="theme-color" content="#EA5B2E">
+<link rel="preload" href="/assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/lang.css">
+<style>
+.rd{max-width:460px;margin:0 auto}
+.rd-card{background:#fff;border:1px solid #F0E1D8;border-radius:22px;padding:24px;box-shadow:0 12px 34px -14px rgba(43,33,29,.18);margin-top:26px}
+.rd-card label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.rd-card label:first-child{margin-top:0}
+.rd-card input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #E5D3C8;border-radius:12px;background:#fff;color:inherit}
+.rd-card input#code{text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.rd-card button{width:100%;justify-content:center;margin-top:20px;cursor:pointer;font:inherit;font-weight:700}
+.rd-card button:disabled{opacity:.6;cursor:default}
+.rd-out:empty{display:none}
+.rd-out{padding:14px;border-radius:12px;margin-top:16px;line-height:1.45}
+.rd-out.ok{background:#EAF7EE;border:1px solid #BFE3CA}
+.rd-out.err{background:#FDECEA;border:1px solid #F5C2BC}
+.rd-note{color:#6D5C54;font-size:15px;margin-top:14px;line-height:1.5}
+.rd-stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rd-stores a{color:#D8481E;font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenuto">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Central"><img src="/assets/central-logo.png" alt="" width="34" height="34" class="mark-img"><span class="brand-font">Central</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/en/features.html">Features</a>
+      <a href="/en/family-safety.html">Safety</a>
+      <a href="/en/faq.html">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-cta-alt" href="/riscatta" lang="it">Italiano</a>
+      <a class="nav-cta" href="/en/">Back to site</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenuto">
+<section>
+  <div class="wrap">
+    <div class="rd">
+      <div class="eyebrow">Gift code</div>
+      <h1>Redeem a gift code</h1>
+      <p class="lead">Sign in with the Central account you use in the app and enter the code. Your Plus days show up right away on all your phones.</p>
+      <form class="rd-card" id="f" novalidate>
+        <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+        <label for="code">Code</label><input id="code" name="code" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <button class="btn-primary" id="go" type="submit">Redeem</button>
+        <div class="rd-out" id="out" role="status" aria-live="polite"></div>
+      </form>
+      <p class="rd-note">Free, no payment. Once per account. If you already have Plus, the days are added to what you have.</p>
+      <p class="rd-note">Your password goes straight to Central's servers over an encrypted connection and is not stored by this page.</p>
+      <p class="rd-note">No account yet? Download Central, sign up and type the code in the “Invite code” field: same gift.</p>
+      <p class="rd-stores"><a href="https://apps.apple.com/app/id6826663138" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=net.getcentral.central" target="_blank" rel="noopener">Google Play</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/en/"><img src="/assets/central-logo.png" alt="" width="26" height="26" class="mark-img mark-img-sm"><span class="brand-font">Central</span></a>
+    <nav class="links" aria-label="Footer">
+      <a href="/en/features.html">Features</a>
+      <a href="/en/family-safety.html">Safety</a>
+      <a href="/en/faq.html">FAQ</a>
+      <a href="/en/privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script>
+/* Riscatto del codice: la richiesta va solo a api.getcentral.net, senza cookie. */
+(function(){
+var T={"ok": "Done!", "until": "Active until", "err": "Something went wrong, please try again.", "busy": "One moment…", "go": "Redeem"};
+var API="https://api.getcentral.net/billing/codes/redeem-web";
+var f=document.getElementById("f"),out=document.getElementById("out"),go=document.getElementById("go");
+var em=document.getElementById("email"),pw=document.getElementById("password"),cd=document.getElementById("code");
+try{var q=new URLSearchParams(location.search).get("code")||new URLSearchParams(location.search).get("codice");if(q)cd.value=q.replace(/[^A-Za-z0-9-]/g,"").toUpperCase().slice(0,16);}catch(e){}
+f.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return;}
+  go.disabled=true;go.textContent=T.busy;out.className="rd-out";out.textContent="";
+  fetch(API,{method:"POST",mode:"cors",credentials:"omit",referrerPolicy:"no-referrer",
+    headers:{"Content-Type":"application/json","X-Central-Lang":document.documentElement.lang},
+    body:JSON.stringify({email:em.value.trim(),password:pw.value,code:cd.value.trim()})})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return [r,j];});})
+  .then(function(a){var r=a[0],j=a[1];
+    if(r.ok){out.className="rd-out ok";
+      var d=j.expires_at?new Date(j.expires_at).toLocaleDateString(document.documentElement.lang,{day:"numeric",month:"long",year:"numeric"}):"";
+      out.textContent=T.ok+" "+(j.message||"")+(d?" "+T.until+" "+d+".":"");pw.value="";}
+    else{var x=j.detail;out.className="rd-out err";out.textContent=(x&&(x.message||(typeof x==="string"?x:"")))||T.err;}})
+  .catch(function(){out.className="rd-out err";out.textContent=T.err;})
+  .then(function(){go.disabled=false;go.textContent=T.go;});
+});
+})();
+</script>
+<script src="/assets/menu.js?v=3" defer></script>
+</body>
+</html>
