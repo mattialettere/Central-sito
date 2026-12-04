@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@emailjs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.getcentral.net https://api.emailjs.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Security Whitepaper 1.0 : cryptographie, menaces et limites</title>
+<meta name="description" content="Architecture cryptographique, modèle de menaces, protections en place, limites connues et programme d’amélioration de Central, app de messagerie et de sécurité.">
+<link rel="canonical" href="https://getcentral.net/fr/livre-blanc-securite.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#EA5B2E">
+<link rel="alternate" hreflang="it" href="https://getcentral.net/whitepaper-sicurezza.html">
+<link rel="alternate" hreflang="en" href="https://getcentral.net/en/security-whitepaper.html">
+<link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/livre-blanc-securite.html">
+<link rel="alternate" hreflang="x-default" href="https://getcentral.net/whitepaper-sicurezza.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Central">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://getcentral.net/fr/livre-blanc-securite.html">
+<meta property="og:title" content="Central Security Whitepaper 1.0 : cryptographie, menaces et limites">
+<meta property="og:description" content="Architecture cryptographique, modèle de menaces, protections en place, limites connues et programme d’amélioration de Central, app de messagerie et de sécurité.">
+<meta property="og:image" content="https://getcentral.net/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:modified_time" content="2026-12-04">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/lang.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/pdf" href="/assets/docs/central-security-whitepaper-1.0-fr.pdf">
+<style>
+.wp-meta td,.wp-meta th{font-size:15px}
+@media print{
+  @page{size:A4;margin:16mm 15mm 18mm}
+  body{background:#fff!important;font-size:11pt}
+  .skip,.site-nav,footer,#scarica,.hero-visual,.hero .actions,.see-also{display:none!important}
+  .hero{padding:0!important;background:none!important}
+  .hero .wrap{display:block!important}
+  .guide-hero h1{font-size:26pt!important}
+  .prose>*{max-width:none!important}
+  .prose p,.prose li{font-size:10.5pt!important;color:#2A1F16!important}
+  .prose h2{font-size:17pt!important;margin-top:22pt!important;break-after:avoid}
+  .prose h3{break-after:avoid}
+  .table-wrap{overflow:visible!important;break-inside:auto}
+  .prose table{min-width:0!important;font-size:9.5pt!important}
+  .prose tr{break-inside:avoid}
+  .prose a{color:#2A1F16!important}
+  .answer,.prose ol{break-inside:avoid}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://getcentral.net/fr/livre-blanc-securite.html#article",
+   "url": "https://getcentral.net/fr/livre-blanc-securite.html",
+   "headline": "Central Security Whitepaper 1.0 : cryptographie, menaces et limites",
+   "description": "Architecture cryptographique, modèle de menaces, protections en place, limites connues et programme d’amélioration de Central, app de messagerie et de sécurité.",
+   "inLanguage": "fr-FR",
+   "version": "1.0",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "author": {"@id": "https://getcentral.net/#org"},
+   "publisher": {"@id": "https://getcentral.net/#org"},
+   "about": {"@id": "https://getcentral.net/#app"},
+   "encoding": {"@type": "MediaObject", "contentUrl": "https://getcentral.net/assets/docs/central-security-whitepaper-1.0-fr.pdf", "encodingFormat": "application/pdf"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://getcentral.net/fr/"},
+    {"@type": "ListItem", "position": 2, "name": "Sécurité", "item": "https://getcentral.net/fr/securite.html"},
+    {"@type": "ListItem", "position": 3, "name": "Livre blanc sécurité", "item": "https://getcentral.net/fr/livre-blanc-securite.html"}
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://getcentral.net/#org",
+   "name": "Central",
+   "url": "https://getcentral.net/",
+   "logo": "https://getcentral.net/assets/favicon-512.png",
+   "email": "info@getcentral.net"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Aller au contenu</a>
+<header class="site-nav site-nav-wide">
+  <div class="wrap">
+    <a class="brand" href="/fr/" aria-label="Central, page d’accueil"><img src="/assets/central-logo.png" alt="" width="34" height="34" class="mark-img"><span class="brand-font">Central</span></a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="/fr/#funzioni">Fonctions</a>
+      <a href="/fr/#sicurezza">Sécurité</a>
+      <a href="/fr/#city">Central City</a>
+      <a href="/fr/aziende.html">Entreprises</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="navigation" aria-label="Langue · Language"><a href="/whitepaper-sicurezza.html" hreflang="it" lang="it">IT</a><a href="/en/security-whitepaper.html" hreflang="en" lang="en">EN</a><a href="/fr/livre-blanc-securite.html" hreflang="fr" lang="fr" aria-current="true">FR</a></div>
+      <a class="nav-report" href="/fr/segnala.html">Signaler</a>
+      <a class="nav-cta-alt nav-login" aria-label="Inscription / Connexion" href="https://online.getcentral.net/guardian-dashboard/panel"><span class="desktop-label">Dashboard Login</span><span class="mobile-label">Inscription<br>Connexion</span></a>
+      <a class="nav-cta" href="#scarica">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenuto">
+<section class="hero guide-hero">
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/fr/">Accueil</a> <span aria-hidden="true">›</span> <a href="/fr/securite.html">Sécurité</a> <span aria-hidden="true">›</span> <span aria-current="page">Livre blanc sécurité</span></nav>
+      <div class="eyebrow">Livre blanc sécurité · version 1.0</div>
+      <h1>Comment Central protège <em>messages, positions et comptes</em></h1>
+      <p class="lead">Le document technique pour partenaires, fabricants d’appareils, investisseurs et utilisateurs soucieux de leur vie privée : ce qui est chiffré et comment, contre qui nous nous défendons, ce qui manque encore et la suite.</p>
+      <div class="actions" style="margin-top:24px">
+        <a class="btn-primary" href="/assets/docs/central-security-whitepaper-1.0-fr.pdf" download>Télécharger le PDF</a>
+        <a class="btn-ghost" href="/fr/securite.html">Politique de signalement</a>
+      </div>
+      <p class="updated">Version 1.0 · publiée le <time datetime="2026-12-04">4 décembre 2026</time></p>
+    </div>
+    <div class="hero-visual">
+      <img src="/assets/funzioni/privacy.webp" width="480" height="960" alt="Réglages de confidentialité de Central" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="guide">
+  <div class="wrap prose">
+    <div class="answer">
+      <p><strong>En bref.</strong> Central est une app de messagerie et de sécurité personnelle pour Android et iPhone. Messages, groupes, fichiers, alertes SOS et positions des trajets sont chiffrés de bout en bout sur le téléphone avec X25519 et AES-256-GCM ; le serveur ne conserve que des données chiffrées et les métadonnées nécessaires pour les acheminer. Le code cryptographique est public et vérifié par quatre implémentations indépendantes. Un nouveau protocole avec confidentialité persistante (X3DH et Double Ratchet) est prêt et en essai contrôlé. Central n’a ni certification ni audit externe : ce document dit ce qui existe aujourd’hui dans le code, ce qui manque, et ce que nous prévoyons de faire.</p>
+    </div>
+
+    <div class="table-wrap wp-meta">
+    <table>
+      <tbody>
+        <tr><th scope="row">Document</th><td>Central Security Whitepaper</td></tr>
+        <tr><th scope="row">Version</th><td>1.0</td></tr>
+        <tr><th scope="row">Date</th><td>4 décembre 2026</td></tr>
+        <tr><th scope="row">Concerne</th><td>App Central 1.9.2 (Android et iPhone), serveur api.getcentral.net, tableau de bord web online.getcentral.net, site getcentral.net</td></tr>
+        <tr><th scope="row">Code public</th><td><a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a> (Apache-2.0)</td></tr>
+        <tr><th scope="row">Contact sécurité</th><td><a href="mailto:info@getcentral.net?subject=S%C3%A9curit%C3%A9">info@getcentral.net</a>, objet « Sécurité »</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="indice">Sommaire</h2>
+    <ol>
+      <li><a href="#architettura">Architecture du système</a></li>
+      <li><a href="#crittografia">Architecture cryptographique</a></li>
+      <li><a href="#server-vede">Ce que voit le serveur</a></li>
+      <li><a href="#minacce">Modèle de menaces</a></li>
+      <li><a href="#protezioni">Protections en place</a></li>
+      <li><a href="#limiti">Limites connues</a></li>
+      <li><a href="#miglioramento">Programme d’amélioration</a></li>
+      <li><a href="#segnalazioni">Signalements et contact</a></li>
+    </ol>
+
+    <h2 id="architettura">1. Architecture du système</h2>
+    <p>Central comporte quatre parties. Le chiffrement a lieu uniquement dans les apps et dans le tableau de bord web : le serveur reçoit et achemine des données déjà chiffrées.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Composant</th><th scope="col">Technologie</th><th scope="col">Où il fonctionne</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Apps Android et iPhone</th><td>Kotlin Multiplatform : le même code de protocole sur les deux, au-dessus de primitives natives (Tink sur Android, CryptoKit sur iPhone)</td><td>Sur le téléphone de l’utilisateur</td></tr>
+        <tr><th scope="row">Serveur (API et temps réel)</th><td>Python (FastAPI), PostgreSQL, WebSocket</td><td>Railway, région UE</td></tr>
+        <tr><th scope="row">Stockage des fichiers</th><td>Stockage objet compatible S3 ; ne contient que des fichiers chiffrés, sauf les images publiques comme les avatars</td><td>Scaleway, Paris (France)</td></tr>
+        <tr><th scope="row">Tableau de bord web pour contacts de confiance et entreprises</th><td>Page web utilisant WebCrypto, même format chiffré que les apps</td><td>Dans le navigateur de l’utilisateur, servie par le serveur</td></tr>
+        <tr><th scope="row">Site getcentral.net</th><td>Pages statiques</td><td>GitHub Pages</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Services externes : Google Firebase et Apple Push Notification service pour les notifications (qui ne contiennent jamais le texte des messages, seulement un avis générique et le nom de l’expéditeur), Metered pour les serveurs TURN des appels, Resend pour les e-mails, Mapbox pour les cartes. La liste complète figure dans la <a href="/fr/privacy.html">politique de confidentialité</a>.</p>
+
+    <h2 id="crittografia">2. Architecture cryptographique</h2>
+    <p>La spécification complète est publique dans <a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL.md" target="_blank" rel="noopener">PROTOCOL.md</a>. En voici le résumé.</p>
+
+    <h3>2.1 Protocole actuel (v1), actif pour tous</h3>
+    <ul>
+      <li><strong>Identité :</strong> chaque compte a une paire de clés X25519 générée sur le téléphone. La clé privée reste dans le Keystore d’Android ou le Trousseau de l’iPhone (sur cet appareil uniquement, exclue des sauvegardes iCloud). Seule la clé publique va au serveur.</li>
+      <li><strong>Conversations à deux :</strong> clé de la conversation = SHA-256 du secret X25519 entre les deux utilisateurs. Chaque message est chiffré en AES-256-GCM, IV aléatoire de 96 bits, tag de 128 bits.</li>
+      <li><strong>Groupes :</strong> clé AES-256 aléatoire et versionnée, remise à chaque membre chiffrée avec la clé de paire. Quand quelqu’un part, une nouvelle version de la clé est publiée.</li>
+      <li><strong>Fichiers</strong> (photos, vidéos, messages vocaux, documents) : une clé par fichier dérivée par HKDF-SHA256 avec un sel aléatoire ; AES-256-GCM avec l’en-tête du fichier comme donnée authentifiée. Le serveur ne reçoit que le fichier chiffré.</li>
+      <li><strong>SOS :</strong> position, batterie et clé de la vidéo d’urgence sont chiffrées séparément pour chaque contact d’urgence.</li>
+      <li><strong>Sauvegarde des clés (facultative) :</strong> la clé privée chiffrée avec une clé dérivée de la phrase secrète (PBKDF2-HMAC-SHA256, 210 000 itérations, sel aléatoire). Phrases secrètes d’au moins 12 caractères, avec un générateur de phrases sûres dans l’app (environ 99 bits).</li>
+      <li><strong>Code de sécurité :</strong> 60 chiffres ou un QR code par conversation à deux, calculés comme l’empreinte numérique de Signal. Si la clé d’un contact vérifié change, la conversation le signale jusqu’à une nouvelle vérification.</li>
+    </ul>
+
+    <h3>2.2 Protocole avec confidentialité persistante (v2), en essai contrôlé</h3>
+    <p>Le v2 est écrit, testé et activé sur le serveur pour des comptes de test uniquement. Il s’active depuis le serveur, sans mise à jour de l’app.</p>
+    <ul>
+      <li><strong>X3DH</strong> pour ouvrir la session : une prékey signée par appareil (Ed25519, renouvelée tous les 7 jours, l’ancienne supprimée après 30) et 100 prékeys à usage unique à la fois.</li>
+      <li><strong>Double Ratchet :</strong> une clé différente pour chaque message, supprimée après usage. Voler aujourd’hui les clés d’un téléphone ne révèle pas les messages v2 passés.</li>
+      <li><strong>Données associées :</strong> chaque message v2 est lié cryptographiquement à sa session et à son en-tête (AES-256-GCM avec AAD).</li>
+      <li><strong>Couvre :</strong> texte et pièces jointes des conversations à deux, avec transfert de l’historique vers un nouvel appareil grâce à un code d’approbation.</li>
+      <li><strong>Compatibilité :</strong> utilisé seulement si tous les appareils concernés le prennent en charge ; sinon le message part en v1. Les messages v1 restent toujours lisibles.</li>
+      <li><strong>Pourquoi pas libsignal :</strong> sa licence (AGPL-3.0) n’est pas compatible avec une app propriétaire. Le v2 suit les spécifications publiques de Signal et c’est notre propre implémentation.</li>
+    </ul>
+
+    <h3>2.3 Primitives et vérification</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Usage</th><th scope="col">Primitive</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Accord de clés</th><td>X25519 (RFC 7748)</td></tr>
+        <tr><th scope="row">Chiffrement</th><td>AES-256-GCM</td></tr>
+        <tr><th scope="row">Dérivation</th><td>HKDF-SHA256 (RFC 5869), SHA-256, PBKDF2-HMAC-SHA256</td></tr>
+        <tr><th scope="row">Signature (v2)</th><td>Ed25519 (RFC 8032)</td></tr>
+        <tr><th scope="row">Code de sécurité</th><td>SHA-512 itéré (5 200 fois)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Nous n’écrivons pas les primitives nous-mêmes : elles viennent de Tink et de la bibliothèque standard Java sur Android, de CryptoKit et CommonCrypto sur iPhone. Des vecteurs de test partagés fixent chaque étape octet par octet et sont vérifiés par quatre implémentations sans code commun : Tink, javax.crypto, CryptoKit (sur le simulateur iOS, en intégration continue) et un générateur indépendant en Python avec OpenSSL. Les tests vérifient aussi que les données altérées sont rejetées.</p>
+
+    <h2 id="server-vede">3. Ce que voit le serveur</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Donnée</th><th scope="col">Le serveur voit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Messages des conversations et groupes, clés de groupe</th><td>Uniquement du texte chiffré</td></tr>
+        <tr><th scope="row">Photos, vidéos, messages vocaux, fichiers</th><td>Uniquement des fichiers chiffrés</td></tr>
+        <tr><th scope="row">Alertes SOS (position, batterie, clé de la vidéo)</th><td>Uniquement du texte chiffré, séparé pour chaque contact</td></tr>
+        <tr><th scope="row">Positions et destination des trajets, tableaux</th><td>Uniquement du texte chiffré</td></tr>
+        <tr><th scope="row">Clés privées</th><td>Jamais ; seulement la sauvegarde facultative chiffrée par la phrase secrète</td></tr>
+        <tr><th scope="row">Clés publiques</th><td>Oui</td></tr>
+        <tr><th scope="row">Métadonnées : qui parle à qui, quand, tailles, membres des groupes</th><td>Oui</td></tr>
+        <tr><th scope="row">Zones sûres : périmètres et événements d’entrée et de sortie</th><td>Oui, en clair, pour les montrer aux contacts de confiance et aux entreprises dans le tableau de bord (événements supprimés après 3 jours)</td></tr>
+        <tr><th scope="row">SOS par e-mail à des personnes sans l’app</th><td>Oui : la position est dans le lien, valable 24 heures ou jusqu’à la clôture du SOS</td></tr>
+        <tr><th scope="row">Données du compte (e-mail, nom, contacts)</th><td>Oui</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="minacce">4. Modèle de menaces</h2>
+    <p>Ce que nous protégeons : le contenu des conversations, les positions et les alertes SOS, les clés des utilisateurs, l’accès aux comptes. Pour chaque adversaire, nous indiquons ce qui l’arrête et ce qui reste possible.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Adversaire</th><th scope="col">Ce qui l’arrête</th><th scope="col">Ce qui reste possible</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Écoute du réseau</th><td>TLS sur toutes les connexions, plus le chiffrement de bout en bout</td><td>Voir qu’un appareil utilise Central</td></tr>
+        <tr><th scope="row">Compromission du serveur ou employé malveillant</th><td>Le serveur n’a que des données chiffrées et des clés publiques ; un changement de clé affiche un avis dans la conversation ; le code de sécurité révèle une clé remplacée</td><td>Lire les métadonnées et les zones sûres ; remplacer une clé publique auprès de qui n’a pas vérifié le contact ; en v1, rejouer ou réordonner des messages chiffrés</td></tr>
+        <tr><th scope="row">Vol d’un jeton de session</th><td>Jetons de renouvellement tournants et liés à l’appareil ; révocation des appareils ; les opérations sur les clés exigent le mot de passe ; un changement de mot de passe ferme toutes les sessions</td><td>Utiliser le compte jusqu’à la révocation de la session, sans lire les messages passés ni changer les clés</td></tr>
+        <tr><th scope="row">Essais de mots de passe en masse</th><td>bcrypt ; limites par IP et par e-mail sur la connexion, les codes et les envois ; codes à usage unique avec expiration et tentatives limitées</td><td>Essais lents sur des mots de passe faibles</td></tr>
+        <tr><th scope="row">Obtention de la sauvegarde des clés</th><td>PBKDF2 avec 210 000 itérations ; phrases secrètes d’au moins 12 caractères ; le téléchargement exige une connexion récente</td><td>Attaque hors ligne d’une phrase secrète faible</td></tr>
+        <tr><th scope="row">Utilisateur malveillant (harceleur)</th><td>Blocages appliqués par le serveur ; nouvelles conversations seulement avec des amis ; e-mails des autres jamais affichés ; présence visible seulement des amis ; signalements et sanctions</td><td>Créer un nouveau compte</td></tr>
+        <tr><th scope="row">Une autre app sur le téléphone</th><td>Composants Android non exportés ; widgets protégés par une clé ; partages acceptés seulement depuis des sources sûres</td><td>Rien de connu au-delà des autorisations accordées par l’utilisateur</td></tr>
+        <tr><th scope="row">Un site qui attaque le tableau de bord web</th><td>CSP avec nonce, session dans un cookie HttpOnly, CORS restreint, URL des médias validées</td><td>Rien de connu</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><strong>Hors du modèle :</strong> téléphones compromis, rootés ou jailbreakés ; une personne qui tient le téléphone déverrouillé ; attaques contre les systèmes d’Apple, de Google ou des hébergeurs ; un adversaire disposant de pouvoirs légaux sur l’hébergeur, qui ne verrait de toute façon que ce que voit le serveur.</p>
+
+    <h2 id="protezioni">5. Protections en place</h2>
+    <h3>Compte et accès</h3>
+    <ul>
+      <li>Mots de passe enregistrés uniquement sous forme de hachage bcrypt (coût 12).</li>
+      <li>Vérification de l’e-mail par code à 6 chiffres (15 minutes, 5 tentatives) ; réinitialisation du mot de passe par code (10 minutes, 5 tentatives).</li>
+      <li>Codes issus d’un générateur cryptographique et comparés en temps constant.</li>
+      <li>Réinitialisation et renvoi répondent toujours de la même façon, sans révéler si un e-mail est inscrit.</li>
+      <li>Limites de fréquence sur l’inscription, la connexion (par IP et par e-mail), les codes et les envois d’e-mails.</li>
+      <li>Jetons JWT signés avec une clé secrète obligatoire : sans elle, le serveur ne démarre pas.</li>
+      <li>Jetons d’accès et de renouvellement distincts ; le renouvellement tourne à chaque usage et est lié à l’appareil.</li>
+      <li>Un changement ou une réinitialisation du mot de passe ferme toutes les sessions ; le changement exige le mot de passe actuel.</li>
+      <li>Liste des appareils connectés, avec révocation d’un seul ou de tous les autres, effective aussi sur les connexions en temps réel.</li>
+      <li>Remplacer les clés ou télécharger leur sauvegarde exige le mot de passe ou une connexion de moins de 15 minutes ; le déverrouillage de la sauvegarde permet 5 tentatives toutes les 15 minutes.</li>
+      <li>Tableau de bord web : session dans un cookie HttpOnly, illisible par les scripts.</li>
+    </ul>
+    <h3>App</h3>
+    <ul>
+      <li>Base de données locale chiffrée sur Android (SQLCipher) ; session chiffrée avec le Keystore (Android) ou conservée dans le Trousseau, sur cet appareil uniquement (iPhone).</li>
+      <li>Sauvegarde automatique d’Android désactivée : les conversations ne finissent pas dans les sauvegardes cloud du téléphone.</li>
+      <li>Code de production obfusqué (R8) sur Android ; composants internes non exposés aux autres apps.</li>
+      <li>Code PIN facultatif par conversation ; messages éphémères réellement supprimés du serveur et du téléphone.</li>
+      <li>Appels vocaux WebRTC chiffrés de téléphone à téléphone (DTLS-SRTP), identifiants TURN temporaires.</li>
+      <li>Notifications push sans contenu des messages.</li>
+      <li>Statistiques d’usage anonymes, désactivables dans les Réglages ; suivi des plantages (Crashlytics).</li>
+    </ul>
+    <h3>Serveur</h3>
+    <ul>
+      <li>Le serveur ne reçoit jamais de clés privées ni de contenus de bout en bout en clair.</li>
+      <li>CORS limité aux origines autorisées ; en-têtes de sécurité sur chaque réponse (nosniff, Referrer-Policy, CSP sur les pages HTML).</li>
+      <li>Adresse IP du client prise auprès du proxy de confiance, pas dans des en-têtes écrits par le client.</li>
+      <li>Envois limités aux types autorisés (les autres seulement s’ils sont chiffrés) et à 200 par heure et par utilisateur ; URL des médias acceptées seulement si elles pointent vers le stockage de Central.</li>
+      <li>Jetons retirés des journaux du serveur.</li>
+      <li>Blocages entre utilisateurs appliqués par le serveur sur les conversations, les messages et les appels.</li>
+      <li>Achats Apple vérifiés par la signature et la chaîne de certificats jusqu’à la racine Apple ; achats Google Play vérifiés par l’API officielle.</li>
+      <li>Suppression automatique : positions des trajets sous 24 heures (7 jours si le trajet est en retard), événements des zones sûres après 3 jours.</li>
+      <li>Secrets uniquement dans des variables d’environnement, aucune clé dans le code.</li>
+    </ul>
+    <h3>Site getcentral.net</h3>
+    <ul>
+      <li>Pages statiques, servies uniquement en HTTPS, sans cookie ni traceur tiers.</li>
+      <li>Content-Security-Policy et Referrer-Policy sur chaque page.</li>
+      <li>Statistiques internes sans cookie et sans enregistrer l’adresse IP ; « Do Not Track » respecté.</li>
+      <li>Formulaire de contact avec champ piège, temps minimal de saisie et limites par IP et par e-mail.</li>
+      <li><a href="/.well-known/security.txt">security.txt</a> (RFC 9116) et <a href="/fr/securite.html">politique de signalement</a>.</li>
+    </ul>
+    <h3>Processus</h3>
+    <ul>
+      <li>Interrupteurs côté serveur pour désactiver chaque nouvelle fonction cryptographique ou de communication et revenir à la version précédente sans mise à jour de l’app.</li>
+      <li>Chaque modification doit rester compatible avec les versions de l’app déjà installées.</li>
+      <li>Plus de 500 tests automatiques côté serveur, et vecteurs de test cryptographiques exécutés dans l’intégration continue Android et iPhone.</li>
+      <li>Deux revues de sécurité internes du code (10 et 25 novembre 2026), avec correction des problèmes graves.</li>
+      <li>Dépendances du serveur contrôlées avec pip-audit.</li>
+    </ul>
+
+    <h2 id="limiti">6. Limites connues</h2>
+    <ul>
+      <li><strong>Aucune vérification externe :</strong> pas de certification SOC 2 ou ISO/IEC 27001, pas de test d’intrusion, pas d’audit indépendant de la cryptographie. Les revues réalisées sont internes.</li>
+      <li><strong>Confidentialité persistante pas encore pour tous :</strong> le v1, utilisé aujourd’hui, a des clés à long terme ; qui volerait une clé privée pourrait lire l’historique v1 conservé sur le serveur.</li>
+      <li><strong>Messages v1 sans données associées :</strong> le serveur pourrait rejouer ou réordonner des messages chiffrés qu’il possède déjà.</li>
+      <li><strong>Vérification des clés facultative :</strong> qui ne compare pas le code de sécurité fait confiance au serveur pour les clés publiques.</li>
+      <li><strong>Métadonnées et zones sûres</strong> visibles par le serveur.</li>
+      <li><strong>Sauvegarde aussi solide que la phrase secrète :</strong> PBKDF2 n’est pas résistant en mémoire comme Argon2.</li>
+      <li><strong>Pas de compilation reproductible :</strong> on ne peut pas encore prouver que l’app publiée est compilée exactement à partir du code public.</li>
+      <li><strong>Pas d’authentification à deux facteurs</strong> pour les comptes.</li>
+      <li><strong>Hébergement :</strong> le serveur est dans la région UE, mais Railway est une société américaine ; notifications, cartes et e-mails passent aussi par des fournisseurs américains.</li>
+      <li><strong>En-têtes HTTP du site</strong> (HSTS, protection contre l’intégration dans un cadre) : pas encore actifs, car GitHub Pages ne les permet pas ; ils arriveront avec un proxy devant le site.</li>
+      <li><strong>Développeur indépendant :</strong> Central est développée par une seule personne, avec l’aide d’outils d’intelligence artificielle.</li>
+    </ul>
+
+    <h2 id="miglioramento">7. Programme d’amélioration</h2>
+    <p>Par ordre de priorité. Le calendrier dépend des ressources disponibles : nous mettrons ce document à jour à chaque étape.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Chantier</th><th scope="col">État</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Confidentialité persistante v2 pour toutes les conversations à deux</th><td>En essai avec des comptes de test</td></tr>
+        <tr><th scope="row">Confidentialité persistante dans les groupes et le tableau de bord web</th><td>Conçu, à développer</td></tr>
+        <tr><th scope="row">Publier le code v2 dans le dépôt central-crypto</th><td>Prévu</td></tr>
+        <tr><th scope="row">HSTS et en-têtes HTTP sur le site via un proxy</th><td>Configuration prête, à activer</td></tr>
+        <tr><th scope="row">Authentification à deux facteurs</th><td>Prévu</td></tr>
+        <tr><th scope="row">Sauvegarde des clés avec Argon2id, en migrant les sauvegardes existantes</th><td>Prévu</td></tr>
+        <tr><th scope="row">Audit indépendant de la cryptographie</th><td>Quand les ressources le permettront ; nous cherchons un financement dédié</td></tr>
+        <tr><th scope="row">Compilation reproductible</th><td>À l’étude</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="segnalazioni">8. Signalements et contact</h2>
+    <p>Si vous trouvez un problème de sécurité, écrivez à <a href="mailto:info@getcentral.net?subject=S%C3%A9curit%C3%A9">info@getcentral.net</a> avec l’objet « Sécurité ». Nous répondons sous 7 jours et visons une correction sous 90 jours. Règles, périmètre et remerciements figurent dans la <a href="/fr/securite.html#signalement">politique de signalement</a>. Partenaires technologiques et questions sur ce document : même adresse.</p>
+    <h3>Historique du document</h3>
+    <ul>
+      <li><strong>1.0</strong>, 4 décembre 2026 : première publication.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="scarica" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Téléchargez Central, c’est gratuit</h2>
+        <p>Sur l’App Store pour iPhone et sur Google Play pour Android. Les fonctions de sécurité essentielles sont gratuites.</p>
+      </div>
+      <div class="actions">
+        <a class="btn-white" href="https://apps.apple.com/app/id6826663138" target="_blank" rel="noopener">Télécharger sur l’App Store</a>
+        <a class="btn-white" href="https://play.google.com/store/apps/details?id=net.getcentral.central" target="_blank" rel="noopener">Disponible sur Google Play</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/fr/"><img src="/assets/central-logo.png" alt="" width="26" height="26" class="mark-img mark-img-sm"><span class="brand-font">Central</span></a>
+    <div class="tag-line">You are Central. · <a href="mailto:info@getcentral.net">info@getcentral.net</a></div>
+    <nav class="links" aria-label="Pied de page">
+      <a href="/fr/aziende.html">Entreprises</a>
+      <a href="https://online.getcentral.net/guardian-dashboard/panel">Tableau de bord</a>
+      <a href="/fr/privacy.html">Confidentialité</a>
+      <a href="/fr/securite.html">Sécurité</a>
+      <a href="https://apps.apple.com/app/id6826663138" target="_blank" rel="noopener">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=net.getcentral.central" target="_blank" rel="noopener">Google Play</a>
+    </nav>
+  </div>
+</footer>
+<script>
+/* Contatore visite di Central: niente cookie, nessun servizio esterno. */
+(function(){try{if(navigator.doNotTrack==="1"||window.doNotTrack==="1")return;var b="https://api.getcentral.net/site/";function s(u,o){var d=JSON.stringify(o);if(navigator.sendBeacon){navigator.sendBeacon(b+u,new Blob([d],{type:"text/plain"}));}else{fetch(b+u,{method:"POST",body:d,keepalive:true,mode:"no-cors"});}}var q=new URLSearchParams(location.search);s("hit",{path:location.pathname,referrer:document.referrer,utm_source:q.get("utm_source"),utm_campaign:q.get("utm_campaign")});document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.href,k=h.indexOf("apps.apple.com/")>=0&&h.indexOf("id6826663138")>=0?"ios":h.indexOf("play.google.com/")>=0&&h.indexOf("net.getcentral.central")>=0?"android":"";if(k)s("event",{event:"store",store:k,path:location.pathname});},true);}catch(e){}})();
+</script>
+<script src="/assets/menu.js?v=3" defer></script>
+</body>
+</html>

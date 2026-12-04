@@ -562,4 +562,34 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/securite.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/sicurezza-tecnica.html"/>
   </url>
+  <url>
+    <loc>https://getcentral.net/whitepaper-sicurezza.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/whitepaper-sicurezza.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/security-whitepaper.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/livre-blanc-securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/whitepaper-sicurezza.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/en/security-whitepaper.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/whitepaper-sicurezza.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/security-whitepaper.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/livre-blanc-securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/whitepaper-sicurezza.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/fr/livre-blanc-securite.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/whitepaper-sicurezza.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/security-whitepaper.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/livre-blanc-securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/whitepaper-sicurezza.html"/>
+  </url>
 </urlset>

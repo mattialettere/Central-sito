@@ -1,0 +1,216 @@
+<div class="answer">
+  <p><strong>In sintesi.</strong> Central è un'app di chat e sicurezza personale per Android e iPhone. Messaggi, gruppi, file, allarmi SOS e posizioni dei viaggi sono cifrati end-to-end sul telefono con X25519 e AES-256-GCM; il server conserva solo dati cifrati e i metadati necessari a consegnarli. Il codice crittografico è pubblico e verificato da quattro implementazioni indipendenti. Un nuovo protocollo con forward secrecy (X3DH e Double Ratchet) è pronto e in prova controllata. Central non ha certificazioni né audit esterni: questo documento dice cosa esiste oggi nel codice, cosa no, e cosa intendiamo fare.</p>
+</div>
+
+<div class="table-wrap">
+<table>
+  <tbody>
+    <tr><th scope="row">Documento</th><td>Central Security Whitepaper</td></tr>
+    <tr><th scope="row">Versione</th><td>1.0</td></tr>
+    <tr><th scope="row">Data</th><td>4 dicembre 2026</td></tr>
+    <tr><th scope="row">Si riferisce a</th><td>App Central 1.9.2 (Android e iPhone), server api.getcentral.net, dashboard web online.getcentral.net, sito getcentral.net</td></tr>
+    <tr><th scope="row">Codice pubblico</th><td><a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a> (Apache-2.0)</td></tr>
+    <tr><th scope="row">Contatto sicurezza</th><td><a href="mailto:info@getcentral.net?subject=Sicurezza">info@getcentral.net</a>, oggetto "Sicurezza"</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="indice">Indice</h2>
+<ol>
+  <li><a href="#architettura">Architettura del sistema</a></li>
+  <li><a href="#crittografia">Architettura crittografica</a></li>
+  <li><a href="#server-vede">Cosa vede il server</a></li>
+  <li><a href="#minacce">Modello delle minacce</a></li>
+  <li><a href="#protezioni">Protezioni implementate</a></li>
+  <li><a href="#limiti">Limiti conosciuti</a></li>
+  <li><a href="#miglioramento">Programma di miglioramento</a></li>
+  <li><a href="#segnalazioni">Segnalazioni e contatti</a></li>
+</ol>
+
+<h2 id="architettura">1. Architettura del sistema</h2>
+<p>Central ha quattro parti. La crittografia avviene solo nelle app e nella dashboard web: il server riceve e consegna dati già cifrati.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Componente</th><th scope="col">Tecnologia</th><th scope="col">Dove gira</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">App Android e iPhone</th><td>Kotlin Multiplatform: lo stesso codice di protocollo su entrambe, sopra primitive native (Tink su Android, CryptoKit su iPhone)</td><td>Sul telefono dell'utente</td></tr>
+    <tr><th scope="row">Server (API e tempo reale)</th><td>Python (FastAPI), PostgreSQL, WebSocket</td><td>Railway, regione UE</td></tr>
+    <tr><th scope="row">Archivio file</th><td>Object storage compatibile S3; contiene solo file cifrati, tranne foto pubbliche come avatar</td><td>Scaleway, Parigi (Francia)</td></tr>
+    <tr><th scope="row">Dashboard web per contatti fidati e aziende</th><td>Pagina web con WebCrypto, stesso formato cifrato delle app</td><td>Nel browser dell'utente, servita dal server</td></tr>
+    <tr><th scope="row">Sito getcentral.net</th><td>Pagine statiche</td><td>GitHub Pages</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Servizi esterni usati: Google Firebase e Apple Push Notification service per le notifiche (che non contengono mai il testo dei messaggi, solo un avviso generico e il nome del mittente), Metered per i server TURN delle chiamate, Resend per le email, Mapbox per le mappe. L'elenco completo è nell'<a href="/privacy.html">informativa privacy</a>.</p>
+
+<h2 id="crittografia">2. Architettura crittografica</h2>
+<p>La specifica completa è pubblica in <a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL.md" target="_blank" rel="noopener">PROTOCOL.md</a>. Qui il riassunto.</p>
+
+<h3>2.1 Protocollo attuale (v1), attivo per tutti</h3>
+<ul>
+  <li><strong>Identità:</strong> ogni account ha una coppia di chiavi X25519 generata sul telefono. La chiave privata resta nel Keystore di Android o nel Keychain di iPhone (solo su quel dispositivo, esclusa dai backup iCloud). Al server va solo la chiave pubblica.</li>
+  <li><strong>Chat 1:1:</strong> chiave della chat = SHA-256 del segreto X25519 fra i due utenti. Ogni messaggio è cifrato con AES-256-GCM, IV casuale di 96 bit, tag di 128 bit.</li>
+  <li><strong>Gruppi:</strong> chiave AES-256 casuale e versionata, consegnata a ogni membro cifrata con la chiave a coppie. Quando qualcuno esce, si pubblica una nuova versione della chiave.</li>
+  <li><strong>File</strong> (foto, video, vocali, documenti): chiave per singolo file derivata con HKDF-SHA256 e un sale casuale; AES-256-GCM con l'intestazione del file come dato autenticato. Il server riceve solo il file cifrato.</li>
+  <li><strong>SOS:</strong> posizione, batteria e chiave del video d'emergenza sono cifrate separatamente per ciascun contatto d'emergenza.</li>
+  <li><strong>Backup delle chiavi (facoltativo):</strong> la chiave privata cifrata con una chiave derivata dalla passphrase (PBKDF2-HMAC-SHA256, 210.000 iterazioni, sale casuale). Passphrase di almeno 12 caratteri, con generatore di passphrase sicure nell'app (circa 99 bit).</li>
+  <li><strong>Codice di sicurezza:</strong> 60 cifre o QR per ogni chat 1:1, calcolati come il "numeric fingerprint" di Signal. Se la chiave di un contatto verificato cambia, la chat lo segnala finché non lo si verifica di nuovo.</li>
+</ul>
+
+<h3>2.2 Protocollo con forward secrecy (v2), in prova controllata</h3>
+<p>Il v2 è scritto, testato e attivo sul server solo per account di prova. Si abilita con un interruttore lato server, senza aggiornare l'app.</p>
+<ul>
+  <li><strong>X3DH</strong> per avviare la sessione: prekey firmata per dispositivo (Ed25519, ruotata ogni 7 giorni, la vecchia cancellata dopo 30) e 100 prekey monouso alla volta.</li>
+  <li><strong>Double Ratchet</strong>: una chiave diversa per ogni messaggio, cancellata dopo l'uso. Rubare oggi le chiavi di un telefono non permette di leggere i messaggi v2 passati.</li>
+  <li><strong>Dati associati:</strong> ogni messaggio v2 è legato crittograficamente alla sessione e alla sua intestazione (AES-256-GCM con AAD).</li>
+  <li><strong>Copre:</strong> testo e allegati delle chat 1:1, con trasferimento dello storico verso un nuovo dispositivo tramite codice di approvazione.</li>
+  <li><strong>Compatibilità:</strong> si usa solo se tutti i dispositivi coinvolti lo supportano; altrimenti il messaggio parte in v1. I messaggi v1 restano sempre leggibili.</li>
+  <li><strong>Perché non libsignal:</strong> la sua licenza (AGPL-3.0) non è compatibile con un'app proprietaria. Il v2 segue le specifiche pubbliche di Signal ed è un'implementazione nostra.</li>
+</ul>
+
+<h3>2.3 Primitive e verifica</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Uso</th><th scope="col">Primitiva</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Accordo di chiavi</th><td>X25519 (RFC 7748)</td></tr>
+    <tr><th scope="row">Cifratura</th><td>AES-256-GCM</td></tr>
+    <tr><th scope="row">Derivazione</th><td>HKDF-SHA256 (RFC 5869), SHA-256, PBKDF2-HMAC-SHA256</td></tr>
+    <tr><th scope="row">Firma (v2)</th><td>Ed25519 (RFC 8032)</td></tr>
+    <tr><th scope="row">Codice di sicurezza</th><td>SHA-512 iterato (5.200 volte)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Le primitive non sono scritte da noi: vengono da Tink e dalla libreria standard Java su Android e da CryptoKit e CommonCrypto su iPhone. Vettori di test condivisi fissano ogni passaggio byte per byte e vengono verificati da quattro implementazioni che non condividono codice: Tink, javax.crypto, CryptoKit (sul simulatore iOS, nella CI) e un generatore indipendente in Python con OpenSSL. I test controllano anche che i dati manomessi vengano rifiutati.</p>
+
+<h2 id="server-vede">3. Cosa vede il server</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Dato</th><th scope="col">Il server vede</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Messaggi di chat e gruppi, chiavi di gruppo</th><td>Solo testo cifrato</td></tr>
+    <tr><th scope="row">Foto, video, vocali, file</th><td>Solo file cifrati</td></tr>
+    <tr><th scope="row">Allarmi SOS (posizione, batteria, chiave del video)</th><td>Solo testo cifrato, separato per ogni contatto</td></tr>
+    <tr><th scope="row">Posizioni e destinazione di Viaggia sicuro, bacheche</th><td>Solo testo cifrato</td></tr>
+    <tr><th scope="row">Chiavi private</th><td>Mai; solo il backup facoltativo cifrato con la passphrase</td></tr>
+    <tr><th scope="row">Chiavi pubbliche</th><td>Sì</td></tr>
+    <tr><th scope="row">Metadati: chi parla con chi, quando, dimensioni, membri dei gruppi</th><td>Sì</td></tr>
+    <tr><th scope="row">Zone sicure: perimetri ed eventi di entrata e uscita</th><td>Sì, in chiaro, per mostrarli ai contatti fidati e alle aziende nella dashboard (eventi cancellati dopo 3 giorni)</td></tr>
+    <tr><th scope="row">SOS via email a persone senza l'app</th><td>Sì: la posizione è nel link, valido 24 ore o fino alla chiusura dell'SOS</td></tr>
+    <tr><th scope="row">Dati dell'account (email, nome, contatti)</th><td>Sì</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="minacce">4. Modello delle minacce</h2>
+<p>Cosa proteggiamo: il contenuto delle conversazioni, le posizioni e gli allarmi SOS, le chiavi degli utenti, l'accesso agli account. Per ogni avversario indichiamo cosa lo ferma e cosa resta possibile.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Avversario</th><th scope="col">Cosa lo ferma</th><th scope="col">Cosa resta possibile</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Chi intercetta la rete</th><td>TLS su tutte le connessioni, più la cifratura end-to-end</td><td>Vedere che un dispositivo usa Central</td></tr>
+    <tr><th scope="row">Chi compromette il server, o un dipendente infedele</th><td>Il server ha solo dati cifrati e chiavi pubbliche; il cambio di chiave genera un avviso in chat; il codice di sicurezza rivela una chiave sostituita</td><td>Leggere i metadati e le zone sicure; sostituire una chiave pubblica verso chi non ha verificato il contatto; con il v1, riordinare o ripetere messaggi cifrati</td></tr>
+    <tr><th scope="row">Chi ruba un token di sessione</th><td>Token di rinnovo ruotati e legati al dispositivo; revoca dei dispositivi; le operazioni sulle chiavi chiedono la password; cambio password chiude tutte le sessioni</td><td>Usare l'account finché la sessione non viene revocata, senza poter leggere i messaggi passati né cambiare le chiavi</td></tr>
+    <tr><th scope="row">Chi prova password a raffica</th><td>bcrypt; limiti per IP e per email su login, codici e invii; codici monouso con scadenza e tentativi limitati</td><td>Tentativi lenti su password deboli</td></tr>
+    <tr><th scope="row">Chi ottiene il backup delle chiavi</th><td>PBKDF2 con 210.000 iterazioni; passphrase di almeno 12 caratteri; scaricarlo richiede un login recente</td><td>Attacco offline a una passphrase debole</td></tr>
+    <tr><th scope="row">Un utente malintenzionato (stalker, molestatore)</th><td>Blocchi applicati dal server; chat nuove solo con amici; email degli altri mai mostrate; presenza visibile solo agli amici; segnalazioni e sanzioni</td><td>Creare un nuovo account</td></tr>
+    <tr><th scope="row">Un'altra app sul telefono</th><td>Componenti Android non esportati; widget protetti da chiave; condivisione accettata solo da contenuti sicuri</td><td>Nulla di noto oltre ai permessi che l'utente concede</td></tr>
+    <tr><th scope="row">Un sito che attacca la dashboard web</th><td>CSP con nonce, sessione in cookie HttpOnly, CORS ristretto, URL dei media validati</td><td>Nulla di noto</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Fuori dal modello:</strong> telefoni compromessi, con root o jailbreak; chi ha in mano il telefono sbloccato; attacchi ai sistemi di Apple, Google o dei fornitori di hosting; un avversario con poteri legali sul fornitore di hosting, che però vedrebbe solo ciò che vede il server.</p>
+
+<h2 id="protezioni">5. Protezioni implementate</h2>
+<h3>Account e accesso</h3>
+<ul>
+  <li>Password salvate solo come hash bcrypt (costo 12).</li>
+  <li>Verifica email con codice a 6 cifre (15 minuti, 5 tentativi); recupero password con codice (10 minuti, 5 tentativi).</li>
+  <li>Codici generati con un generatore crittografico e confrontati a tempo costante.</li>
+  <li>Recupero e reinvio rispondono sempre allo stesso modo, senza rivelare se un'email è registrata.</li>
+  <li>Limiti di frequenza su registrazione, login (per IP e per email), codici e invio di email.</li>
+  <li>Token JWT firmati con una chiave segreta obbligatoria: senza, il server non parte.</li>
+  <li>Token di accesso e di rinnovo distinti; il rinnovo ruota a ogni uso ed è legato al dispositivo.</li>
+  <li>Cambio o reset della password chiude tutte le sessioni; il cambio richiede la password attuale.</li>
+  <li>Elenco dei dispositivi collegati con revoca di uno o di tutti gli altri, effettiva anche sulle connessioni in tempo reale.</li>
+  <li>Sostituire le chiavi o scaricarne il backup richiede la password o un login di meno di 15 minuti; lo sblocco del backup ha 5 tentativi ogni 15 minuti.</li>
+  <li>Dashboard web: sessione in un cookie HttpOnly, non leggibile dagli script.</li>
+</ul>
+<h3>App</h3>
+<ul>
+  <li>Database locale cifrato su Android (SQLCipher); sessione cifrata con il Keystore (Android) o nel Keychain solo su questo dispositivo (iPhone).</li>
+  <li>Backup automatico di Android disattivato: le chat non finiscono nei backup cloud del telefono.</li>
+  <li>Codice di rilascio offuscato (R8) su Android; componenti interni non esposti ad altre app.</li>
+  <li>PIN facoltativo per singola chat; messaggi a tempo cancellati davvero dal server e dal telefono.</li>
+  <li>Chiamate vocali WebRTC cifrate da telefono a telefono (DTLS-SRTP), credenziali TURN temporanee.</li>
+  <li>Notifiche push senza contenuto dei messaggi.</li>
+  <li>Statistiche d'uso anonime, disattivabili nelle Impostazioni; monitoraggio dei crash (Crashlytics).</li>
+</ul>
+<h3>Server</h3>
+<ul>
+  <li>Il server non riceve mai chiavi private né contenuti end-to-end in chiaro.</li>
+  <li>CORS limitato alle origini autorizzate; intestazioni di sicurezza su ogni risposta (nosniff, Referrer-Policy, CSP sulle pagine HTML).</li>
+  <li>Indirizzo IP del client preso dal proxy fidato, non da intestazioni scritte dal client.</li>
+  <li>Upload limitati ai tipi consentiti (gli altri solo se cifrati) e a 200 all'ora per utente; URL dei media accettati solo se puntano all'archivio di Central.</li>
+  <li>Token rimossi dai log del server.</li>
+  <li>Blocchi tra utenti applicati dal server su chat, messaggi e chiamate.</li>
+  <li>Acquisti Apple verificati con la firma e la catena di certificati fino alla radice Apple; acquisti Google Play verificati con l'API ufficiale.</li>
+  <li>Cancellazione automatica: posizioni dei viaggi entro 24 ore (7 giorni se il viaggio è in ritardo), eventi delle zone sicure dopo 3 giorni.</li>
+  <li>Segreti solo in variabili d'ambiente, nessuna chiave nel codice.</li>
+</ul>
+<h3>Sito getcentral.net</h3>
+<ul>
+  <li>Pagine statiche, servite solo in HTTPS, senza cookie né tracker di terze parti.</li>
+  <li>Content-Security-Policy e Referrer-Policy su ogni pagina.</li>
+  <li>Statistiche proprie senza cookie e senza salvare l'IP; "Do Not Track" rispettato.</li>
+  <li>Modulo contatti con campo trappola, tempo minimo di compilazione e limiti per IP ed email.</li>
+  <li><a href="/.well-known/security.txt">security.txt</a> (RFC 9116) e <a href="/sicurezza-tecnica.html">politica di segnalazione</a>.</li>
+</ul>
+<h3>Processo</h3>
+<ul>
+  <li>Interruttori lato server per spegnere ogni nuova funzione crittografica o di comunicazione e tornare alla versione precedente senza aggiornare l'app.</li>
+  <li>Ogni modifica deve restare compatibile con le versioni dell'app già installate.</li>
+  <li>Oltre 500 test automatici sul server e test dei vettori crittografici nella CI di Android e iPhone.</li>
+  <li>Due revisioni di sicurezza interne del codice (10 e 25 novembre 2026), con i problemi gravi corretti.</li>
+  <li>Dipendenze del server controllate con pip-audit.</li>
+</ul>
+
+<h2 id="limiti">6. Limiti conosciuti</h2>
+<ul>
+  <li><strong>Nessuna verifica esterna:</strong> niente certificazioni SOC 2 o ISO/IEC 27001, nessun penetration test, nessun audit indipendente della crittografia. Le revisioni fatte finora sono interne.</li>
+  <li><strong>Forward secrecy non ancora per tutti:</strong> il v1, oggi in uso, ha chiavi che non cambiano; chi rubasse una chiave privata potrebbe leggere lo storico v1 salvato sul server.</li>
+  <li><strong>Messaggi v1 senza dati associati:</strong> il server potrebbe ripetere o riordinare messaggi cifrati che possiede già.</li>
+  <li><strong>Verifica delle chiavi facoltativa:</strong> chi non confronta il codice di sicurezza si fida del server per le chiavi pubbliche.</li>
+  <li><strong>Metadati e zone sicure</strong> visibili al server.</li>
+  <li><strong>Backup forte quanto la passphrase:</strong> PBKDF2 non è resistente in memoria come Argon2.</li>
+  <li><strong>Nessuna build riproducibile:</strong> non è ancora possibile dimostrare che l'app pubblicata sia compilata esattamente dal codice pubblico.</li>
+  <li><strong>Nessuna autenticazione a due fattori</strong> per l'account.</li>
+  <li><strong>Hosting:</strong> il server è nella regione UE, ma Railway è un'azienda statunitense; anche notifiche, mappe ed email passano da fornitori statunitensi.</li>
+  <li><strong>Intestazioni HTTP del sito</strong> (HSTS, protezione dal framing): non ancora attive, perché GitHub Pages non le permette; arriveranno con un proxy davanti al sito.</li>
+  <li><strong>Sviluppatore indipendente:</strong> Central è sviluppata da una sola persona, con l'aiuto di strumenti di intelligenza artificiale.</li>
+</ul>
+
+<h2 id="miglioramento">7. Programma di miglioramento</h2>
+<p>In ordine di priorità. Le date dipendono dalle risorse disponibili: aggiorneremo questo documento a ogni passo.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Intervento</th><th scope="col">Stato</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Forward secrecy v2 per tutte le chat 1:1</th><td>In prova con account di test</td></tr>
+    <tr><th scope="row">Forward secrecy nei gruppi e nella dashboard web</th><td>Progettato, da sviluppare</td></tr>
+    <tr><th scope="row">Pubblicare il codice v2 nel repository central-crypto</th><td>Previsto</td></tr>
+    <tr><th scope="row">HSTS e intestazioni HTTP sul sito tramite proxy</th><td>Configurazione pronta, da attivare</td></tr>
+    <tr><th scope="row">Autenticazione a due fattori</th><td>Previsto</td></tr>
+    <tr><th scope="row">Backup delle chiavi con Argon2id, migrando quelli esistenti</th><td>Previsto</td></tr>
+    <tr><th scope="row">Audit indipendente della crittografia</th><td>Quando le risorse lo permetteranno; cerchiamo finanziamenti dedicati</td></tr>
+    <tr><th scope="row">Build riproducibili</th><td>Da valutare</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="segnalazioni">8. Segnalazioni e contatti</h2>
+<p>Se trovi un problema di sicurezza, scrivi a <a href="mailto:info@getcentral.net?subject=Sicurezza">info@getcentral.net</a> con oggetto "Sicurezza". Rispondiamo entro 7 giorni e puntiamo a correggere entro 90. Regole, ambito e ringraziamenti sono nella <a href="/sicurezza-tecnica.html#segnalazione">politica di segnalazione</a>. Per partner tecnologici, integrazioni e domande su questo documento usa lo stesso indirizzo.</p>
+<h3>Cronologia del documento</h3>
+<ul>
+  <li><strong>1.0</strong>, 4 dicembre 2026: prima pubblicazione.</li>
+</ul>
