@@ -2,6 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@emailjs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.getcentral.net https://api.emailjs.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chat crittografata end-to-end: come Central protegge i messaggi</title>
 <meta name="description" content="Cos&#x27;è la crittografia end-to-end e come la usa Central: X25519, AES-256-GCM, chiavi sul telefono e codice open source. Con i limiti detti apertamente.">
@@ -219,7 +221,7 @@
       <li><a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL.md" target="_blank" rel="noopener">Descrizione del protocollo</a>, con i limiti noti.</li>
       <li><a href="https://github.com/mattialettere/central-crypto/blob/main/testvectors/e2e-vectors.json" target="_blank" rel="noopener">Vettori di test</a>: gli stessi dati di prova che usano i test di Android e iPhone.</li>
     </ul>
-    <p><strong>Audit esterno:</strong> la crittografia di Central non è ancora stata verificata da un audit indipendente. Il codice pubblico serve proprio a permettere a chiunque di controllarla nel frattempo; se trovi un problema scrivici a <a href="mailto:info@getcentral.net">info@getcentral.net</a>.</p>
+    <p><strong>Audit esterno:</strong> la crittografia di Central non è ancora stata verificata da un audit indipendente. Il codice pubblico serve proprio a permettere a chiunque di controllarla nel frattempo; se trovi un problema scrivici a <a href="mailto:info@getcentral.net">info@getcentral.net</a> seguendo la <a href="/sicurezza-tecnica.html#segnalazione">politica di segnalazione delle vulnerabilità</a>.</p>
 
     <h2>Dove stanno i dati</h2>
     <p>Il server di Central gira su Railway, nella regione europea; Railway è un'azienda statunitense. Foto, video e file cifrati sono archiviati da Scaleway in Francia. Alcuni servizi tecnici sono di fornitori statunitensi: le notifiche push (Google Firebase e Apple), le mappe (Mapbox) e le email (Resend). L'elenco completo è nell'<a href="/privacy.html">informativa privacy</a>.</p>

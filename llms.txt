@@ -31,6 +31,7 @@ Comparison with other messengers (details: https://getcentral.net/en/compare.htm
 - [Family safety](https://getcentral.net/en/family-safety.html): check-in, Safe Trip, safe zones, Guardian dashboard
 - [Central City](https://getcentral.net/en/central-city.html): the social town inside the app, with friends' homes, small jobs and coins (IT: /central-city.html)
 - [FAQ](https://getcentral.net/en/faq.html): verified answers
+- [Security and vulnerability disclosure](https://getcentral.net/en/security.html): how Central protects app, servers and site, what it does not have (no SOC 2/ISO certification, no external audit or pen test, no paid bug bounty), and how to report a vulnerability (IT: /sicurezza-tecnica.html, FR: /fr/securite.html; security.txt at /.well-known/security.txt)
 - [Funzionalità (IT)](https://getcentral.net/funzionalita.html)
 - [App SOS (IT)](https://getcentral.net/app-sos-emergenza.html)
 - [Chat crittografata (IT)](https://getcentral.net/chat-crittografata.html)

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@emailjs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.getcentral.net https://api.emailjs.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>End-to-end encrypted chat: how Central protects your messages</title>
 <meta name="description" content="What end-to-end encryption means and how Central uses it: X25519, AES-256-GCM, keys on the phone and open source code. With its limits stated openly.">
@@ -219,7 +221,7 @@
       <li><a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL.md" target="_blank" rel="noopener">Protocol description</a>, with its known limitations.</li>
       <li><a href="https://github.com/mattialettere/central-crypto/blob/main/testvectors/e2e-vectors.json" target="_blank" rel="noopener">Test vectors</a>: the same test data used by the Android and iPhone tests.</li>
     </ul>
-    <p><strong>External audit:</strong> Central's encryption has not yet been reviewed by an independent audit. The public code is there so that anyone can check it in the meantime; if you find a problem, write to <a href="mailto:info@getcentral.net">info@getcentral.net</a>.</p>
+    <p><strong>External audit:</strong> Central's encryption has not yet been reviewed by an independent audit. The public code is there so that anyone can check it in the meantime; if you find a problem, write to <a href="mailto:info@getcentral.net">info@getcentral.net</a> following our <a href="/en/security.html#disclosure">vulnerability disclosure policy</a>.</p>
 
     <h2>Where the data lives</h2>
     <p>Central's server runs on Railway in its European region; Railway is a US company. Encrypted photos, videos and files are stored by Scaleway in France. Some technical services come from US providers: push notifications (Google Firebase and Apple), maps (Mapbox) and email (Resend). The full list is in the <a href="/en/privacy.html">privacy policy</a>.</p>

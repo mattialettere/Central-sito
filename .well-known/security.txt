@@ -1,0 +1,9 @@
+# Central (getcentral.net) - security contact. RFC 9116.
+# Politica di segnalazione / disclosure policy: vedi "Policy" qui sotto.
+Contact: mailto:info@getcentral.net
+Contact: https://getcentral.net/en/security.html#disclosure
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: it, en, fr
+Policy: https://getcentral.net/en/security.html#disclosure
+Acknowledgments: https://getcentral.net/en/security.html#acknowledgements
+Canonical: https://getcentral.net/.well-known/security.txt

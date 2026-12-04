@@ -532,4 +532,34 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/signal-alternative.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/alternativa-signal.html"/>
   </url>
+  <url>
+    <loc>https://getcentral.net/sicurezza-tecnica.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/sicurezza-tecnica.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/security.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/sicurezza-tecnica.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/en/security.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/sicurezza-tecnica.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/security.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/sicurezza-tecnica.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/fr/securite.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/sicurezza-tecnica.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/security.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/sicurezza-tecnica.html"/>
+  </url>
 </urlset>
