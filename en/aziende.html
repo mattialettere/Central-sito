@@ -197,6 +197,26 @@
   .packs td.na{color:var(--ink-muted);}
   .packs-note{margin-top:12px; font-size:13px; color:var(--ink-muted);}
   .store-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+
+  /* modulo "Scrivi per informazioni" */
+  .info-form-wrap{margin-top:48px; background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius); padding:36px; display:grid; grid-template-columns:.8fr 1.2fr; gap:36px; scroll-margin-top:90px;}
+  .info-form-wrap h3{font-family:'Fredoka',sans-serif; font-size:clamp(22px,2.6vw,28px); font-weight:700; margin-bottom:10px; text-wrap:balance;}
+  .info-form-wrap .intro p{color:var(--ink-soft); font-size:15.5px;}
+  .info-form{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .info-form .full{grid-column:1/-1;}
+  .info-form label{display:block; font-size:13.5px; font-weight:600; margin-bottom:6px;}
+  .info-form input,.info-form select,.info-form textarea{width:100%; font:inherit; font-size:15px; color:var(--ink); background:#fff; border:1px solid var(--card-border); border-radius:14px; padding:12px 14px;}
+  .info-form textarea{min-height:130px; resize:vertical;}
+  .info-form input:focus-visible,.info-form select:focus-visible,.info-form textarea:focus-visible{outline:2px solid var(--coral-500); outline-offset:1px; border-color:var(--coral-400);}
+  .info-form .hp{position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;}
+  .info-form button{border:0; font-family:inherit;}
+  .info-form button[disabled]{opacity:.6; cursor:default; transform:none;}
+  .info-form .fine{font-size:13px; color:var(--ink-muted);}
+  .info-form .fine a{color:var(--coral-600); text-decoration:underline; text-underline-offset:2px;}
+  .info-out{grid-column:1/-1; font-size:15px; font-weight:500; min-height:1px;}
+  .info-out.ok{color:var(--green);}
+  .info-out.err{color:var(--coral-600);}
+  @media (max-width:880px){ .info-form-wrap{grid-template-columns:1fr; padding:26px 20px; gap:20px;} .info-form{grid-template-columns:1fr;} }
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -236,6 +256,7 @@
       <div class="actions">
         <a class="btn-primary" href="#inizia">How to get started</a>
         <a class="btn-ghost" href="#prezzi">See pricing</a>
+        <a class="btn-ghost" href="#informazioni">Ask for information</a>
       </div>
       <p class="hero-note">From €29.99 a month for 5 workers · coordinators included · bought in the app, on iPhone and Android</p>
     </div>
@@ -260,6 +281,22 @@
       <div class="sector"><h3>Security and concierge</h3><p>Night posts, site guarding and patrols: the guard steps out of the car with nothing but a phone.</p></div>
       <div class="sector"><h3>Home care</h3><p>Care assistants, nurses and caregivers go into people's homes alone, at night too, facing situations that are hard to predict.</p></div>
       <div class="sector"><h3>Maintenance and on-call</h3><p>Technicians called out at night to boiler rooms, plant rooms and electrical substations, often far from base.</p></div>
+    </div>
+    <div class="info-form-wrap" id="informazioni">
+      <div class="intro">
+        <h3>Write to us for information</h3>
+        <p>Tell us about your team and what you need: we will reply by email as soon as possible.</p>
+      </div>
+      <form class="info-form" id="informazioni-form" novalidate>
+        <div><label for="if-name">Full name</label><input id="if-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
+        <div><label for="if-type">Type of company</label><select id="if-type" name="company_type" required><option value="">Choose…</option><option>Cleaning company</option><option>Security and concierge</option><option>Home care</option><option>Maintenance and on-call</option><option>Work in remote areas</option><option>Other</option></select></div>
+        <div class="full"><label for="if-email">Email</label><input id="if-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div class="full"><label for="if-msg">Message</label><textarea id="if-msg" name="message" required minlength="10" maxlength="4000" placeholder="How many workers you have, what shifts they do, what you would like to know…"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="if-website">Website</label><input id="if-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="full"><button class="btn-primary" type="submit" id="if-send">Send request</button></div>
+        <p class="fine full">We use these details only to reply to you. <a href="/en/privacy.html">Privacy policy</a></p>
+        <p class="info-out" id="if-out" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -422,6 +459,27 @@
 <script>
 /* Contatore visite di Central: niente cookie, nessun servizio esterno. */
 (function(){try{if(navigator.doNotTrack==="1"||window.doNotTrack==="1")return;var b="https://api.getcentral.net/site/";function s(u,o){var d=JSON.stringify(o);if(navigator.sendBeacon){navigator.sendBeacon(b+u,new Blob([d],{type:"text/plain"}));}else{fetch(b+u,{method:"POST",body:d,keepalive:true,mode:"no-cors"});}}var q=new URLSearchParams(location.search);s("hit",{path:location.pathname,referrer:document.referrer,utm_source:q.get("utm_source"),utm_campaign:q.get("utm_campaign")});document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.href,k=h.indexOf("apps.apple.com/")>=0&&h.indexOf("id6826663138")>=0?"ios":h.indexOf("play.google.com/")>=0&&h.indexOf("net.getcentral.central")>=0?"android":"";if(k)s("event",{event:"store",store:k,path:location.pathname});},true);}catch(e){}})();
+</script>
+<script>
+/* Modulo "Write to us for information": manda la richiesta a api.getcentral.net/site/contact, che la inoltra via email. */
+(function(){var f=document.getElementById("informazioni-form");if(!f)return;var T={"busy": "Sending…", "send": "Send request", "ok": "Thank you! We have received your request and will reply to the email you entered.", "err": "We could not send your request. Please write to info@getcentral.net.", "many": "Too many requests in a short time. Please try again later or write to info@getcentral.net."};
+var t0=Date.now(),go=document.getElementById("if-send"),out=document.getElementById("if-out");
+f.addEventListener("submit",function(ev){ev.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return;}
+  go.disabled=true;go.textContent=T.busy;out.className="info-out";out.textContent="";
+  var v=function(n){return (f.elements[n].value||"").trim();};
+  fetch("https://api.getcentral.net/site/contact",{method:"POST",mode:"cors",credentials:"omit",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:v("name"),company_type:v("company_type"),email:v("email"),message:v("message"),
+      website:v("website"),lang:document.documentElement.lang,page:location.pathname,elapsed_ms:Date.now()-t0})})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return [r,j];});})
+  .then(function(a){var r=a[0],j=a[1],d=j.detail||{};
+    if(r.ok){out.className="info-out ok";out.textContent=T.ok;f.reset();go.textContent=T.send;return;}
+    out.className="info-out err";
+    out.textContent=r.status===429?T.many:(r.status===422&&d.message?d.message:T.err);
+    go.disabled=false;go.textContent=T.send;})
+  .catch(function(){out.className="info-out err";out.textContent=T.err;go.disabled=false;go.textContent=T.send;});
+});})();
 </script>
 <script src="/assets/menu.js?v=3" defer></script>
 </body>
