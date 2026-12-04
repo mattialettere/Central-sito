@@ -8,3 +8,8 @@ exclude:
   - reports
   - main.py
   - README.md
+
+# Jekyll salta le cartelle che iniziano con un punto: .well-known va incluso
+# esplicitamente, altrimenti /.well-known/security.txt darebbe 404.
+include:
+  - .well-known

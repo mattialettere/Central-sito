@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@emailjs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.getcentral.net https://api.emailjs.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sécurité de Central et signalement des vulnérabilités</title>
+<meta name="description" content="Comment Central protège l’app, les serveurs et le site, ce que nous n’avons pas encore (ni SOC 2, ni ISO, ni audit externe) et comment nous signaler une vulnérabilité de manière responsable.">
+<link rel="canonical" href="https://getcentral.net/fr/securite.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#EA5B2E">
+<link rel="alternate" hreflang="it" href="https://getcentral.net/sicurezza-tecnica.html">
+<link rel="alternate" hreflang="en" href="https://getcentral.net/en/security.html">
+<link rel="alternate" hreflang="fr" href="https://getcentral.net/fr/securite.html">
+<link rel="alternate" hreflang="x-default" href="https://getcentral.net/sicurezza-tecnica.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Central">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://getcentral.net/fr/securite.html">
+<meta property="og:title" content="Sécurité de Central et signalement des vulnérabilités">
+<meta property="og:description" content="Comment Central protège l’app, les serveurs et le site, ce que nous n’avons pas encore (ni SOC 2, ni ISO, ni audit externe) et comment nous signaler une vulnérabilité de manière responsable.">
+<meta property="og:image" content="https://getcentral.net/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-04">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/lang.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://getcentral.net/fr/securite.html#webpage",
+   "url": "https://getcentral.net/fr/securite.html",
+   "name": "Sécurité de Central et signalement des vulnérabilités",
+   "description": "Comment Central protège l’app, les serveurs et le site, ce que nous n’avons pas encore (ni SOC 2, ni ISO, ni audit externe) et comment nous signaler une vulnérabilité de manière responsable.",
+   "inLanguage": "fr-FR",
+   "dateModified": "2026-12-04",
+   "isPartOf": {
+    "@id": "https://getcentral.net/#website"
+   },
+   "about": {
+    "@id": "https://getcentral.net/#app"
+   },
+   "publisher": {
+    "@id": "https://getcentral.net/#org"
+   },
+   "breadcrumb": {
+    "@id": "https://getcentral.net/fr/securite.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://getcentral.net/fr/securite.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://getcentral.net/fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Sécurité",
+     "item": "https://getcentral.net/fr/securite.html"
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://getcentral.net/#org",
+   "name": "Central",
+   "url": "https://getcentral.net/",
+   "logo": "https://getcentral.net/assets/favicon-512.png",
+   "email": "info@getcentral.net"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Aller au contenu</a>
+<header class="site-nav site-nav-wide">
+  <div class="wrap">
+    <a class="brand" href="/fr/" aria-label="Central, page d’accueil"><img src="/assets/central-logo.png" alt="" width="34" height="34" class="mark-img"><span class="brand-font">Central</span></a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="/fr/#funzioni">Fonctions</a>
+      <a href="/fr/#sicurezza">Sécurité</a>
+      <a href="/fr/#city">Central City</a>
+      <a href="/fr/aziende.html">Entreprises</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="navigation" aria-label="Langue · Language"><a href="/sicurezza-tecnica.html" hreflang="it" lang="it">IT</a><a href="/en/security.html" hreflang="en" lang="en">EN</a><a href="/fr/securite.html" hreflang="fr" lang="fr" aria-current="true">FR</a></div>
+      <a class="nav-report" href="/fr/segnala.html">Signaler</a>
+      <a class="nav-cta-alt nav-login" aria-label="Inscription / Connexion" href="https://online.getcentral.net/guardian-dashboard/panel"><span class="desktop-label">Dashboard Login</span><span class="mobile-label">Inscription<br>Connexion</span></a>
+      <a class="nav-cta" href="#scarica">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenuto">
+<section class="hero guide-hero">
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/fr/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Sécurité</span></nav>
+      <div class="eyebrow">Sécurité et transparence</div>
+      <h1>Sécurité de Central : <em>ce que nous faisons et ce que nous ne faisons pas encore</em></h1>
+      <p class="lead">Comment nous protégeons l’app, les serveurs et ce site, les limites que nous préférons dire ouvertement et comment nous signaler une vulnérabilité. Si vous trouvez un problème, écrivez-nous : nous le prenons au sérieux.</p>
+      <div class="actions" style="margin-top:24px">
+        <a class="btn-primary" href="#signalement">Signaler une vulnérabilité</a>
+      </div>
+      <p class="updated">Mis à jour le <time datetime="2026-12-04">4 décembre 2026</time></p>
+    </div>
+    <div class="hero-visual">
+      <img src="/assets/funzioni/privacy.webp" width="480" height="960" alt="Réglages de confidentialité de Central" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="guide">
+  <div class="wrap prose">
+    <div class="answer">
+      <p><strong>En bref :</strong> les discussions, les appels et les fichiers de Central sont chiffrés de bout en bout sur le téléphone et le <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">code cryptographique est public</a>. Central est développée par un développeur indépendant : elle n’a ni certification SOC 2 ni ISO 27001, n’a pas encore fait l’objet d’un test d’intrusion ni d’un audit externe et n’offre pas de récompense en argent. Nous acceptons en revanche les signalements de vulnérabilités selon la politique ci-dessous et remercions publiquement les personnes qui nous aident.</p>
+    </div>
+
+    <h2>Comment nous protégeons l’app</h2>
+    <ul>
+      <li><strong>Chiffrement de bout en bout</strong> des messages, groupes, photos, vidéos, messages vocaux, tableaux partagés et positions des trajets, avec X25519 et AES-256-GCM.</li>
+      <li><strong>Les clés restent sur le téléphone</strong>, dans le trousseau (Keychain) de l’iPhone ou le Keystore d’Android. La sauvegarde des clés, si vous l’activez, est chiffrée avec une phrase secrète (PBKDF2-SHA256, 210 000 itérations).</li>
+      <li><strong>Code de sécurité</strong> : comparez un QR code ou une suite de chiffres pour vérifier que vous parlez bien à la bonne personne.</li>
+      <li><strong>Mots de passe</strong> conservés uniquement sous forme de hachage bcrypt. Les opérations sur les clés (par exemple restaurer une sauvegarde) redemandent le mot de passe du compte.</li>
+      <li><strong>Appels vocaux</strong> chiffrés entre les deux téléphones avec DTLS-SRTP (WebRTC).</li>
+      <li><strong>Connexions chiffrées</strong> (HTTPS/TLS) entre l’app, le serveur, le tableau de bord web et ce site.</li>
+    </ul>
+
+    <h2>Comment nous protégeons getcentral.net</h2>
+    <ul>
+      <li>Le site est composé de pages statiques : pas de compte, pas de cookie, aucun traceur tiers. Le compteur de visites est le nôtre, n’utilise pas de cookie et respecte le réglage « Do Not Track » du navigateur.</li>
+      <li>Toutes les pages sont servies uniquement en HTTPS et déclarent une Content-Security-Policy qui n’autorise les scripts et les connexions que depuis les domaines que nous utilisons, ainsi qu’une Referrer-Policy qui ne transmet pas l’adresse complète des pages aux autres sites.</li>
+      <li>Les e-mails de getcentral.net sont protégés par SPF et DMARC contre l’usurpation de notre nom.</li>
+      <li>Le fichier <a href="/.well-known/security.txt">security.txt</a> indique aux chercheurs et aux outils automatiques comment nous contacter.</li>
+    </ul>
+
+    <h2>Ce que nous n’avons pas encore</h2>
+    <p>Nous préférons le dire nous-mêmes.</p>
+    <ul>
+      <li><strong>Aucune certification</strong> : Central n’est certifiée ni SOC 2 ni ISO/IEC 27001. Ces démarches sont pensées pour des entreprises structurées et coûtent plus que ce que nous pouvons nous permettre aujourd’hui.</li>
+      <li><strong>Aucun audit externe</strong> : ni la cryptographie ni l’app n’ont été vérifiées par un test d’intrusion ou un audit indépendant. Le code cryptographique public permet à chacun de le contrôler en attendant. Quand un audit aura lieu, nous le publierons ici.</li>
+      <li><strong>Pas encore de confidentialité persistante (forward secrecy)</strong> : aujourd’hui, les clés ne changent pas à chaque message. Un nouveau protocole avec forward secrecy (X3DH et Double Ratchet, comme Signal) est en test auprès d’un petit groupe de testeurs et n’est pas encore actif pour tout le monde.</li>
+      <li><strong>Métadonnées</strong> : le serveur sait qui est en contact avec qui et quand, car il doit acheminer les messages.</li>
+      <li><strong>Hébergement</strong> : le serveur tourne chez Railway dans sa région européenne, mais Railway est une société américaine. Les fichiers chiffrés sont stockés par Scaleway en France. Les notifications push, les cartes et les e-mails passent par des fournisseurs américains (Google Firebase et Apple, Mapbox, Resend). La liste complète figure dans la <a href="/fr/privacy.html">politique de confidentialité</a>.</li>
+      <li><strong>Pas de bug bounty rémunéré</strong> : nous ne pouvons pas offrir de récompense en argent. Nous offrons des remerciements publics, si vous le souhaitez.</li>
+    </ul>
+
+    <h2 id="signalement" style="scroll-margin-top:90px">Signaler une vulnérabilité</h2>
+    <p>Si vous pensez avoir trouvé un problème de sécurité dans Central, écrivez à <a href="mailto:info@getcentral.net?subject=S%C3%A9curit%C3%A9">info@getcentral.net</a> avec un objet commençant par « Sécurité ». Vous pouvez écrire en français, en anglais ou en italien.</p>
+    <h3>Ce qu’il faut indiquer</h3>
+    <ul>
+      <li>Ce que vous avez trouvé et où (app Android ou iPhone avec sa version, adresse, page ou fichier).</li>
+      <li>Les étapes pour le reproduire et, si possible, une preuve de concept.</li>
+      <li>L’impact attendu : quelles données ou quels comptes pourraient être concernés.</li>
+    </ul>
+    <p>Nous n’avons pas encore de clé PGP : si le signalement est sensible, décrivez le problème en termes généraux dans votre premier message et nous conviendrons d’un canal chiffré pour les détails.</p>
+    <h3>Nos engagements</h3>
+    <ul>
+      <li>Répondre sous 7 jours pour confirmer la réception de votre signalement.</li>
+      <li>Vous tenir informé de l’évaluation et de la correction. Nous corrigeons d’abord les problèmes les plus graves ; notre objectif est une correction sous 90 jours.</li>
+      <li>Vous remercier nommément sur cette page, si vous le souhaitez, une fois le problème corrigé.</li>
+      <li>N’engager aucune action en justice contre une recherche de bonne foi qui respecte ces règles.</li>
+    </ul>
+    <h3>Les règles</h3>
+    <ul>
+      <li>Utilisez uniquement vos propres comptes ou des comptes créés pour le test. N’accédez pas aux données d’autres personnes, ne les modifiez pas et ne les supprimez pas : si vous en voyez, arrêtez-vous et écrivez-nous.</li>
+      <li>Pas d’attaque qui ralentit ou bloque le service, pas de spam, pas d’ingénierie sociale envers les utilisateurs ou les fournisseurs, pas d’accès physique.</li>
+      <li>Ne rendez pas le problème public avant sa correction, ou avant 90 jours après votre signalement sauf accord contraire.</li>
+    </ul>
+    <h3>Dans le périmètre</h3>
+    <ul>
+      <li>Les apps Central pour Android et iPhone.</li>
+      <li>Le serveur api.getcentral.net et le tableau de bord web online.getcentral.net.</li>
+      <li>Ce site, getcentral.net.</li>
+      <li>Le code cryptographique public, <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">central-crypto</a>.</li>
+    </ul>
+    <h3>Hors périmètre</h3>
+    <ul>
+      <li>Résultats de scanners automatiques sans impact démontré (par exemple en-têtes manquants ou numéros de version visibles).</li>
+      <li>Self-XSS, clickjacking sur des pages sans action sensible, absence de limitation de débit sans impact concret.</li>
+      <li>Configuration SPF, DKIM et DMARC.</li>
+      <li>Problèmes de services tiers (Apple, Google, Railway, Scaleway et autres) : à signaler à ces fournisseurs.</li>
+      <li>Attaques qui supposent un téléphone déjà compromis, rooté ou jailbreaké.</li>
+    </ul>
+
+    <h2 id="remerciements" style="scroll-margin-top:90px">Remerciements</h2>
+    <p>Avec leur accord, nous citerons ici les personnes qui nous ont signalé des problèmes de sécurité. Aucun signalement n’a encore été publié.</p>
+    <p class="see-also">Voir aussi : <a href="/fr/privacy.html">politique de confidentialité</a> · <a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL.md" target="_blank" rel="noopener">description du protocole (en anglais)</a> · <a href="/fr/">accueil</a></p>
+  </div>
+</section>
+
+<section id="scarica" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Téléchargez Central, c’est gratuit</h2>
+        <p>Sur l’App Store pour iPhone et sur Google Play pour Android. Les fonctions de sécurité essentielles sont gratuites.</p>
+      </div>
+      <div class="actions">
+        <a class="btn-white" href="https://apps.apple.com/app/id6826663138" target="_blank" rel="noopener">Télécharger sur l’App Store</a>
+        <a class="btn-white" href="https://play.google.com/store/apps/details?id=net.getcentral.central" target="_blank" rel="noopener">Disponible sur Google Play</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/fr/"><img src="/assets/central-logo.png" alt="" width="26" height="26" class="mark-img mark-img-sm"><span class="brand-font">Central</span></a>
+    <div class="tag-line">You are Central. · <a href="mailto:info@getcentral.net">info@getcentral.net</a></div>
+    <nav class="links" aria-label="Pied de page">
+      <a href="/fr/aziende.html">Entreprises</a>
+      <a href="https://online.getcentral.net/guardian-dashboard/panel">Tableau de bord</a>
+      <a href="/fr/privacy.html">Confidentialité</a>
+      <a href="/fr/securite.html">Sécurité</a>
+      <a href="https://apps.apple.com/app/id6826663138" target="_blank" rel="noopener">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=net.getcentral.central" target="_blank" rel="noopener">Google Play</a>
+    </nav>
+  </div>
+</footer>
+<script>
+/* Contatore visite di Central: niente cookie, nessun servizio esterno. */
+(function(){try{if(navigator.doNotTrack==="1"||window.doNotTrack==="1")return;var b="https://api.getcentral.net/site/";function s(u,o){var d=JSON.stringify(o);if(navigator.sendBeacon){navigator.sendBeacon(b+u,new Blob([d],{type:"text/plain"}));}else{fetch(b+u,{method:"POST",body:d,keepalive:true,mode:"no-cors"});}}var q=new URLSearchParams(location.search);s("hit",{path:location.pathname,referrer:document.referrer,utm_source:q.get("utm_source"),utm_campaign:q.get("utm_campaign")});document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.href,k=h.indexOf("apps.apple.com/")>=0&&h.indexOf("id6826663138")>=0?"ios":h.indexOf("play.google.com/")>=0&&h.indexOf("net.getcentral.central")>=0?"android":"";if(k)s("event",{event:"store",store:k,path:location.pathname});},true);}catch(e){}})();
+</script>
+<script src="/assets/menu.js?v=3" defer></script>
+</body>
+</html>
