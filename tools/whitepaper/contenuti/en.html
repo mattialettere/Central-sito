@@ -1,14 +1,14 @@
 <div class="answer">
-  <p><strong>Summary.</strong> Central is a chat and personal-safety app for Android and iPhone. Messages, groups, files, SOS alerts and safe-trip positions are end-to-end encrypted on the phone with X25519 and AES-256-GCM; the server stores only ciphertext and the metadata needed to deliver it. The cryptographic code is public and checked by four independent implementations. A new protocol with forward secrecy (X3DH and Double Ratchet) is built and in a controlled trial. Central has no certifications and no external audit: this document states what exists in the code today, what doesn't, and what we plan to do.</p>
+  <p><strong>Summary.</strong> Central is a chat and personal-safety app for Android and iPhone. Messages, groups, files, SOS alerts and safe-trip positions are end-to-end encrypted on the phone with X25519 and AES-256-GCM; the server stores only ciphertext and the metadata needed to deliver it. The cryptographic code is public and checked by four independent implementations. Between up-to-date apps, one-to-one chats, groups, files and the web dashboard use a forward-secrecy protocol (X3DH and Double Ratchet), also published. Central has no certifications and no external audit: this document states what exists in the code today, what doesn't, and what we plan to do.</p>
 </div>
 
 <div class="table-wrap">
 <table>
   <tbody>
     <tr><th scope="row">Document</th><td>Central Security Whitepaper</td></tr>
-    <tr><th scope="row">Version</th><td>1.0</td></tr>
-    <tr><th scope="row">Date</th><td>4 December 2026</td></tr>
-    <tr><th scope="row">Applies to</th><td>Central app 1.9.2 (Android and iPhone), api.getcentral.net server, online.getcentral.net web dashboard, getcentral.net website</td></tr>
+    <tr><th scope="row">Version</th><td>1.1</td></tr>
+    <tr><th scope="row">Date</th><td>5 December 2026</td></tr>
+    <tr><th scope="row">Applies to</th><td>Central app 1.9.4 (Android and iPhone), api.getcentral.net server, online.getcentral.net web dashboard, getcentral.net website</td></tr>
     <tr><th scope="row">Public code</th><td><a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a> (Apache-2.0)</td></tr>
     <tr><th scope="row">Security contact</th><td><a href="mailto:info@getcentral.net?subject=Security">info@getcentral.net</a>, subject "Security"</td></tr>
   </tbody>
@@ -57,13 +57,16 @@
   <li><strong>Safety numbers:</strong> 60 digits or a QR code per one-to-one chat, computed like Signal's numeric fingerprint. If a verified contact's key changes, the chat flags it until it is verified again.</li>
 </ul>
 
-<h3>2.2 Forward-secrecy protocol (v2), in a controlled trial</h3>
-<p>v2 is written, tested and enabled on the server for test accounts only. It is switched on from the server, without an app update.</p>
+<h3>2.2 Forward-secrecy protocol (v2)</h3>
+<p>v2 is used automatically when every device involved supports it. Each part has a server-side switch that falls back to v1 without an app update. Full description and vectors: <a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL-V2.md" target="_blank" rel="noopener">PROTOCOL-V2.md</a>.</p>
 <ul>
   <li><strong>X3DH</strong> to start a session: a signed prekey per device (Ed25519, rotated every 7 days, the old one deleted after 30) and 100 one-time prekeys at a time.</li>
   <li><strong>Double Ratchet:</strong> a different key for every message, deleted after use. Stealing a phone's keys today does not reveal past v2 messages.</li>
-  <li><strong>Associated data:</strong> every v2 message is cryptographically bound to its session and header (AES-256-GCM with AAD).</li>
-  <li><strong>Covers:</strong> text and attachments in one-to-one chats, with history transfer to a new device through an approval code.</li>
+  <li><strong>Associated data:</strong> every v2 message is cryptographically bound to its session, the two devices and its header (AES-256-GCM with AAD); in groups also to the chat, so the server can't move it to another one.</li>
+  <li><strong>Covers:</strong> text and attachments in one-to-one chats and groups (one envelope with an encrypted entry for every member device, up to 60), and the web dashboard, which is a v2 device like the phones. Each file has its own random key.</li>
+  <li><strong>Guaranteed delivery:</strong> a message a device can't open is re-encrypted by the sender for that device only, in v2 or, as a last resort, in v1.</li>
+  <li><strong>History on a new phone:</strong> an encrypted backup on the server, with a key derived (HKDF) from the identity key, which is restored with the passphrase.</li>
+  <li><strong>Still v1:</strong> polls and votes, reactions, scheduled messages, whiteboards.</li>
   <li><strong>Compatibility:</strong> used only when every device involved supports it; otherwise the message is sent in v1. v1 messages always stay readable.</li>
   <li><strong>Why not libsignal:</strong> its licence (AGPL-3.0) is not compatible with a proprietary app. v2 follows Signal's public specifications and is our own implementation.</li>
 </ul>
@@ -178,7 +181,7 @@
 <h2 id="limiti">6. Known limitations</h2>
 <ul>
   <li><strong>No external verification:</strong> no SOC 2 or ISO/IEC 27001 certification, no penetration test, no independent audit of the cryptography. Reviews so far are internal.</li>
-  <li><strong>Forward secrecy not yet for everyone:</strong> v1, used today, has long-term keys; someone who stole a private key could read the v1 history stored on the server.</li>
+  <li><strong>Forward secrecy with exceptions:</strong> v1 messages (before v2, with apps that aren't up to date, last-resort redeliveries, polls, reactions, scheduled messages, whiteboards) have long-term keys. Someone who obtained the identity key together with the server's data could read the v2 history kept in the encrypted backup. The server decides when v2 is used and could force v1 without the user seeing it.</li>
   <li><strong>v1 messages carry no associated data:</strong> the server could replay or reorder ciphertext it already holds.</li>
   <li><strong>Key verification is optional:</strong> users who don't compare safety numbers trust the server for public keys.</li>
   <li><strong>Metadata and safe zones</strong> are visible to the server.</li>
@@ -196,9 +199,9 @@
 <table>
   <thead><tr><th scope="col">Work item</th><th scope="col">Status</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Forward secrecy v2 for all one-to-one chats</th><td>In trial with test accounts</td></tr>
-    <tr><th scope="row">Forward secrecy in groups and in the web dashboard</th><td>Designed, to be built</td></tr>
-    <tr><th scope="row">Publish the v2 code in the central-crypto repository</th><td>Planned</td></tr>
+    <tr><th scope="row">Forward secrecy v2 for one-to-one chats, groups and the web dashboard</th><td>Done (app 1.9.4)</td></tr>
+    <tr><th scope="row">Publish the v2 code in the central-crypto repository</th><td>Done</td></tr>
+    <tr><th scope="row">v2 for polls, reactions, scheduled messages and whiteboards too</th><td>Planned</td></tr>
     <tr><th scope="row">HSTS and HTTP headers on the website through a proxy</th><td>Configuration ready, to be activated</td></tr>
     <tr><th scope="row">Two-factor authentication</th><td>Planned</td></tr>
     <tr><th scope="row">Key backup with Argon2id, migrating existing backups</th><td>Planned</td></tr>
@@ -213,4 +216,5 @@
 <h3>Document history</h3>
 <ul>
   <li><strong>1.0</strong>, 4 December 2026: first publication.</li>
+  <li><strong>1.1</strong>, 5 December 2026: v2 forward secrecy in groups and the web dashboard too, v2 code published, limitations updated.</li>
 </ul>

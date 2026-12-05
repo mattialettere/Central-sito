@@ -114,7 +114,7 @@
    "applicationCategory": "CommunicationApplication",
    "description": "Free app for iPhone and Android: end-to-end encrypted chat, voice calls, SOS, check-in, Safe Trip and safe zones. Sign up with email, no phone number needed. Open source encryption code. No ads.",
    "featureList": [
-    "End-to-end encrypted chats and groups (X25519, AES-256-GCM)",
+    "End-to-end encrypted chats and groups (X25519, AES-256-GCM), with forward secrecy (X3DH and Double Ratchet) between up-to-date apps",
     "Encrypted voice calls (no video calls)",
     "Sign-up with email and password, no phone number",
     "No address book access",
@@ -226,7 +226,7 @@
       <tbody>
         <tr><th scope="row">End-to-end for everything</th><td>Yes: one-to-one and group chats, photos, videos, voice messages, files, whiteboards, trip locations and SOS (X25519 + AES-256-GCM)</td></tr>
         <tr><th scope="row">Metadata</th><td>The server knows who is in contact with whom and when</td></tr>
-        <tr><th scope="row">Forward secrecy</th><td>No, not yet</td></tr>
+        <tr><th scope="row">Forward secrecy</th><td>Yes, between up-to-date apps (X3DH and Double Ratchet), for one-to-one chats and groups; with old apps it falls back to the previous encryption</td></tr>
         <tr><th scope="row">Backup</th><td>Optional key backup, encrypted with a passphrase (PBKDF2-SHA256, 210,000 iterations)</td></tr>
         <tr><th scope="row">Verifiable code</th><td>Open-source encryption code with tests shared between Android and iPhone (<a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">central-crypto</a>)</td></tr>
         <tr><th scope="row">Business model</th><td>No ads; Plus and Premium subscriptions and business plans</td></tr>

@@ -103,7 +103,7 @@
    "applicationCategory": "CommunicationApplication",
    "description": "Free app for iPhone and Android: end-to-end encrypted chat, voice calls, SOS, check-in, Safe Trip and safe zones. Sign up with email, no phone number needed. Open source encryption code. No ads.",
    "featureList": [
-    "End-to-end encrypted chats and groups (X25519, AES-256-GCM)",
+    "End-to-end encrypted chats and groups (X25519, AES-256-GCM), with forward secrecy (X3DH and Double Ratchet) between up-to-date apps",
     "Encrypted voice calls (no video calls)",
     "Sign-up with email and password, no phone number",
     "No address book access",
@@ -184,7 +184,7 @@
 <section class="guide">
   <div class="wrap prose">
     <div class="answer">
-      <p><strong>In short:</strong> Central is a free, ad-free, end-to-end encrypted chat app that adds personal safety tools WhatsApp, Telegram and Signal don't have: SOS, "I'm OK" check-in, Safe Trip, safe zones and, in Italy, Civil Protection alerts. You sign up with an email, no phone number. It has no video calls and doesn't offer Signal's forward secrecy.</p>
+      <p><strong>In short:</strong> Central is a free, ad-free, end-to-end encrypted chat app that adds personal safety tools WhatsApp, Telegram and Signal don't have: SOS, "I'm OK" check-in, Safe Trip, safe zones and, in Italy, Civil Protection alerts. You sign up with an email, no phone number. It has no video calls; between up-to-date apps chats have forward secrecy, with a younger protocol than Signal's.</p>
     </div>
 
     <h2>The four apps compared</h2>
@@ -204,7 +204,7 @@
         <tr><th scope="row">No ads</th><td>Yes</td><td>No, ads in Updates</td><td>No, sponsored messages in channels</td><td>Yes</td></tr>
         <tr><th scope="row">All chats end-to-end encrypted</th><td>Yes</td><td>Yes</td><td>No, secret chats only</td><td>Yes</td></tr>
         <tr><th scope="row">Public encryption code</th><td>Yes</td><td>No</td><td>Yes (apps)</td><td>Yes</td></tr>
-        <tr><th scope="row">Forward secrecy</th><td>No</td><td>Yes</td><td>Secret chats only</td><td>Yes</td></tr>
+        <tr><th scope="row">Forward secrecy</th><td>Yes, between up-to-date apps</td><td>Yes</td><td>Secret chats only</td><td>Yes</td></tr>
         <tr><th scope="row">Video calls</th><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
         <tr><th scope="row">Made in Europe</th><td>Yes, in Italy</td><td>No</td><td>No</td><td>No</td></tr>
       </tbody>
@@ -221,7 +221,7 @@
 
     <h2>What this comparison tells you</h2>
     <p>WhatsApp, Telegram and Signal are excellent messaging apps, each with its strengths. None of them is built for people's safety, though: none alerts anyone if you don't get home, miss a check-in or press an SOS button. That is exactly why Central exists, putting encrypted chat and safety tools in the same app.</p>
-    <p>Where Central falls short, we say so on each page: no video calls, no desktop app beyond the web dashboard, and solid encryption but without forward secrecy. The server runs in Railway's EU region, and Railway is a US company; encrypted photos and files are stored with Scaleway in France.</p>
+    <p>Where Central falls short, we say so on each page: no video calls, no desktop app beyond the web dashboard, and a recent forward secrecy protocol, not yet independently audited. The server runs in Railway's EU region, and Railway is a US company; encrypted photos and files are stored with Scaleway in France.</p>
     <p class="disclaimer">WhatsApp, Telegram and Signal are trademarks of their respective owners. Central is not affiliated with or endorsed by any of them. The names are used only to describe the comparison. If you spot something out of date, write to <a href="mailto:info@getcentral.net">info@getcentral.net</a>.</p>
     <p class="see-also">See also: <a href="/en/features.html">all features</a> · <a href="/en/encrypted-chat.html">encrypted chat</a> · <a href="/en/faq.html">FAQ</a></p>
   </div>

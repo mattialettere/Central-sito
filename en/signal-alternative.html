@@ -76,7 +76,7 @@
      "name": "Is Central a Signal alternative?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For pure messaging Signal is ahead, especially on forward secrecy and metadata. Central is an alternative if you also need SOS, check-in, Safe Trip and safe zones, and if you don't want to sign up with a phone number."
+      "text": "For pure messaging Signal is ahead, especially on metadata and protocol maturity. Central is an alternative if you also need SOS, check-in, Safe Trip and safe zones, and if you don't want to sign up with a phone number."
      }
     },
     {
@@ -84,7 +84,7 @@
      "name": "Does Central use the Signal protocol?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Central uses X25519 for key exchange and AES-256-GCM to encrypt messages, without forward secrecy. The code is public at github.com/mattialettere/central-crypto."
+      "text": "It doesn't use Signal's library, but it follows its public specifications: between up-to-date apps, X3DH and the Double Ratchet, with X25519, Ed25519 and AES-256-GCM, in its own implementation. The code is public at github.com/mattialettere/central-crypto and has not been independently audited yet."
      }
     },
     {
@@ -138,7 +138,7 @@
    "applicationCategory": "CommunicationApplication",
    "description": "Free app for iPhone and Android: end-to-end encrypted chat, voice calls, SOS, check-in, Safe Trip and safe zones. Sign up with email, no phone number needed. Open source encryption code. No ads.",
    "featureList": [
-    "End-to-end encrypted chats and groups (X25519, AES-256-GCM)",
+    "End-to-end encrypted chats and groups (X25519, AES-256-GCM), with forward secrecy (X3DH and Double Ratchet) between up-to-date apps",
     "Encrypted voice calls (no video calls)",
     "Sign-up with email and password, no phone number",
     "No address book access",
@@ -241,7 +241,7 @@
         <tr><th scope="row">Ads</th><td>None</td><td>None</td></tr>
         <tr><th scope="row">End-to-end encryption always on</th><td>Yes, chats, groups and calls</td><td>Yes, chats, groups and calls</td></tr>
         <tr><th scope="row">Safety number with QR code</th><td>Yes</td><td>Yes</td></tr>
-        <tr><th scope="row">Forward secrecy</th><td>No</td><td class="win">Yes, Signal protocol</td></tr>
+        <tr><th scope="row">Forward secrecy</th><td>Yes, between up-to-date apps (X3DH and Double Ratchet)</td><td>Yes, Signal protocol</td></tr>
         <tr><th scope="row">Metadata protection</th><td>The server sees who talks to whom and when</td><td class="win">The server keeps very little data (sealed sender)</td></tr>
         <tr><th scope="row">Open source code</th><td>Encryption code only</td><td class="win">Apps and server</td></tr>
         <tr><th scope="row">Video calls and desktop apps</th><td>No, voice calls and web dashboard only</td><td class="win">Yes</td></tr>
@@ -267,7 +267,7 @@
     <h2>Where Signal wins</h2>
     <p>On privacy and encryption Signal is ahead, and pretending otherwise would make no sense:</p>
     <ul>
-      <li><strong>Forward secrecy</strong>: the Signal protocol changes keys with every message. Central uses static X25519 keys: if someone obtained a phone's private key, they could also read past messages they had stored.</li>
+      <li><strong>Protocol maturity</strong>: both change keys with every message, but the Signal protocol has been reviewed for years, while Central's is a new implementation of the same specifications, not yet independently audited. With apps that aren't up to date, Central falls back to the previous encryption, without forward secrecy.</li>
       <li><strong>Metadata</strong>: Signal is designed to know as little as possible about who talks to whom. Central's server sees this metadata, because it needs it to deliver messages and alerts.</li>
       <li><strong>Fully open source</strong>: Signal publishes its apps and server. Central publishes its <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">encryption code</a>, not the rest of the app.</li>
       <li><strong>Video calls and desktop apps</strong>: Central only has voice calls.</li>
@@ -279,8 +279,8 @@
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>Is Central a Signal alternative?</summary><p>For pure messaging Signal is ahead, especially on forward secrecy and metadata. Central is an alternative if you also need SOS, check-in, Safe Trip and safe zones, and if you don't want to sign up with a phone number.</p></details>
-      <details><summary>Does Central use the Signal protocol?</summary><p>No. Central uses X25519 for key exchange and AES-256-GCM to encrypt messages, without forward secrecy. The code is public at github.com/mattialettere/central-crypto.</p></details>
+      <details><summary>Is Central a Signal alternative?</summary><p>For pure messaging Signal is ahead, especially on metadata and protocol maturity. Central is an alternative if you also need SOS, check-in, Safe Trip and safe zones, and if you don't want to sign up with a phone number.</p></details>
+      <details><summary>Does Central use the Signal protocol?</summary><p>It doesn't use Signal's library, but it follows its public specifications: between up-to-date apps, X3DH and the Double Ratchet, with X25519, Ed25519 and AES-256-GCM, in its own implementation. The code is public at github.com/mattialettere/central-crypto and has not been independently audited yet.</p></details>
       <details><summary>Does Signal have an SOS feature?</summary><p>No, Signal has no SOS, check-in or arrival alerts. Central does, and the essential features are free.</p></details>
     </div>
 

@@ -1,14 +1,14 @@
 <div class="answer">
-  <p><strong>En bref.</strong> Central est une app de messagerie et de sécurité personnelle pour Android et iPhone. Messages, groupes, fichiers, alertes SOS et positions des trajets sont chiffrés de bout en bout sur le téléphone avec X25519 et AES-256-GCM ; le serveur ne conserve que des données chiffrées et les métadonnées nécessaires pour les acheminer. Le code cryptographique est public et vérifié par quatre implémentations indépendantes. Un nouveau protocole avec confidentialité persistante (X3DH et Double Ratchet) est prêt et en essai contrôlé. Central n’a ni certification ni audit externe : ce document dit ce qui existe aujourd’hui dans le code, ce qui manque, et ce que nous prévoyons de faire.</p>
+  <p><strong>En bref.</strong> Central est une app de messagerie et de sécurité personnelle pour Android et iPhone. Messages, groupes, fichiers, alertes SOS et positions des trajets sont chiffrés de bout en bout sur le téléphone avec X25519 et AES-256-GCM ; le serveur ne conserve que des données chiffrées et les métadonnées nécessaires pour les acheminer. Le code cryptographique est public et vérifié par quatre implémentations indépendantes. Entre applications à jour, les conversations à deux, les groupes, les fichiers et le tableau de bord web utilisent un protocole avec confidentialité persistante (X3DH et Double Ratchet), lui aussi publié. Central n’a ni certification ni audit externe : ce document dit ce qui existe aujourd’hui dans le code, ce qui manque, et ce que nous prévoyons de faire.</p>
 </div>
 
 <div class="table-wrap">
 <table>
   <tbody>
     <tr><th scope="row">Document</th><td>Central Security Whitepaper</td></tr>
-    <tr><th scope="row">Version</th><td>1.0</td></tr>
-    <tr><th scope="row">Date</th><td>4 décembre 2026</td></tr>
-    <tr><th scope="row">Concerne</th><td>App Central 1.9.2 (Android et iPhone), serveur api.getcentral.net, tableau de bord web online.getcentral.net, site getcentral.net</td></tr>
+    <tr><th scope="row">Version</th><td>1.1</td></tr>
+    <tr><th scope="row">Date</th><td>5 décembre 2026</td></tr>
+    <tr><th scope="row">Concerne</th><td>App Central 1.9.4 (Android et iPhone), serveur api.getcentral.net, tableau de bord web online.getcentral.net, site getcentral.net</td></tr>
     <tr><th scope="row">Code public</th><td><a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a> (Apache-2.0)</td></tr>
     <tr><th scope="row">Contact sécurité</th><td><a href="mailto:info@getcentral.net?subject=S%C3%A9curit%C3%A9">info@getcentral.net</a>, objet « Sécurité »</td></tr>
   </tbody>
@@ -57,13 +57,16 @@
   <li><strong>Code de sécurité :</strong> 60 chiffres ou un QR code par conversation à deux, calculés comme l’empreinte numérique de Signal. Si la clé d’un contact vérifié change, la conversation le signale jusqu’à une nouvelle vérification.</li>
 </ul>
 
-<h3>2.2 Protocole avec confidentialité persistante (v2), en essai contrôlé</h3>
-<p>Le v2 est écrit, testé et activé sur le serveur pour des comptes de test uniquement. Il s’active depuis le serveur, sans mise à jour de l’app.</p>
+<h3>2.2 Protocole avec confidentialité persistante (v2)</h3>
+<p>Le v2 est utilisé automatiquement quand tous les appareils concernés le prennent en charge. Chaque partie a un interrupteur côté serveur qui revient au v1 sans mise à jour de l’app. Description complète et vecteurs : <a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL-V2.md" target="_blank" rel="noopener">PROTOCOL-V2.md</a> (en anglais).</p>
 <ul>
   <li><strong>X3DH</strong> pour ouvrir la session : une prékey signée par appareil (Ed25519, renouvelée tous les 7 jours, l’ancienne supprimée après 30) et 100 prékeys à usage unique à la fois.</li>
   <li><strong>Double Ratchet :</strong> une clé différente pour chaque message, supprimée après usage. Voler aujourd’hui les clés d’un téléphone ne révèle pas les messages v2 passés.</li>
-  <li><strong>Données associées :</strong> chaque message v2 est lié cryptographiquement à sa session et à son en-tête (AES-256-GCM avec AAD).</li>
-  <li><strong>Couvre :</strong> texte et pièces jointes des conversations à deux, avec transfert de l’historique vers un nouvel appareil grâce à un code d’approbation.</li>
+  <li><strong>Données associées :</strong> chaque message v2 est lié cryptographiquement à sa session, aux deux appareils et à son en-tête (AES-256-GCM avec AAD) ; dans les groupes aussi à la conversation, le serveur ne peut donc pas le déplacer dans une autre.</li>
+  <li><strong>Couvre :</strong> texte et pièces jointes des conversations à deux et des groupes (une enveloppe avec une entrée chiffrée pour chaque appareil des membres, jusqu’à 60), et le tableau de bord web, qui est un appareil v2 comme les téléphones. Chaque fichier a sa propre clé aléatoire.</li>
+  <li><strong>Livraison garantie :</strong> un message qu’un appareil n’ouvre pas est rechiffré par l’expéditeur pour cet appareil seulement, en v2 ou, en dernier recours, en v1.</li>
+  <li><strong>Historique sur un nouveau téléphone :</strong> une sauvegarde chiffrée sur le serveur, avec une clé dérivée (HKDF) de la clé d’identité, qui se récupère avec la phrase secrète.</li>
+  <li><strong>Restent en v1 :</strong> sondages et votes, réactions, messages programmés, tableaux partagés.</li>
   <li><strong>Compatibilité :</strong> utilisé seulement si tous les appareils concernés le prennent en charge ; sinon le message part en v1. Les messages v1 restent toujours lisibles.</li>
   <li><strong>Pourquoi pas libsignal :</strong> sa licence (AGPL-3.0) n’est pas compatible avec une app propriétaire. Le v2 suit les spécifications publiques de Signal et c’est notre propre implémentation.</li>
 </ul>
@@ -178,7 +181,7 @@
 <h2 id="limiti">6. Limites connues</h2>
 <ul>
   <li><strong>Aucune vérification externe :</strong> pas de certification SOC 2 ou ISO/IEC 27001, pas de test d’intrusion, pas d’audit indépendant de la cryptographie. Les revues réalisées sont internes.</li>
-  <li><strong>Confidentialité persistante pas encore pour tous :</strong> le v1, utilisé aujourd’hui, a des clés à long terme ; qui volerait une clé privée pourrait lire l’historique v1 conservé sur le serveur.</li>
+  <li><strong>Confidentialité persistante avec des exceptions :</strong> les messages v1 (avant le v2, avec des apps pas à jour, redistributions de dernier recours, sondages, réactions, messages programmés, tableaux partagés) ont des clés à long terme. Qui obtiendrait la clé d’identité avec les données du serveur pourrait lire l’historique v2 conservé dans la sauvegarde chiffrée. Le serveur décide quand le v2 est utilisé et pourrait imposer le v1 sans que l’utilisateur le voie.</li>
   <li><strong>Messages v1 sans données associées :</strong> le serveur pourrait rejouer ou réordonner des messages chiffrés qu’il possède déjà.</li>
   <li><strong>Vérification des clés facultative :</strong> qui ne compare pas le code de sécurité fait confiance au serveur pour les clés publiques.</li>
   <li><strong>Métadonnées et zones sûres</strong> visibles par le serveur.</li>
@@ -196,9 +199,9 @@
 <table>
   <thead><tr><th scope="col">Chantier</th><th scope="col">État</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Confidentialité persistante v2 pour toutes les conversations à deux</th><td>En essai avec des comptes de test</td></tr>
-    <tr><th scope="row">Confidentialité persistante dans les groupes et le tableau de bord web</th><td>Conçu, à développer</td></tr>
-    <tr><th scope="row">Publier le code v2 dans le dépôt central-crypto</th><td>Prévu</td></tr>
+    <tr><th scope="row">Confidentialité persistante v2 pour les conversations à deux, les groupes et le tableau de bord web</th><td>Fait (app 1.9.4)</td></tr>
+    <tr><th scope="row">Publier le code v2 dans le dépôt central-crypto</th><td>Fait</td></tr>
+    <tr><th scope="row">v2 aussi pour les sondages, réactions, messages programmés et tableaux partagés</th><td>Prévu</td></tr>
     <tr><th scope="row">HSTS et en-têtes HTTP sur le site via un proxy</th><td>Configuration prête, à activer</td></tr>
     <tr><th scope="row">Authentification à deux facteurs</th><td>Prévu</td></tr>
     <tr><th scope="row">Sauvegarde des clés avec Argon2id, en migrant les sauvegardes existantes</th><td>Prévu</td></tr>
@@ -213,4 +216,5 @@
 <h3>Historique du document</h3>
 <ul>
   <li><strong>1.0</strong>, 4 décembre 2026 : première publication.</li>
+  <li><strong>1.1</strong>, 5 décembre 2026 : confidentialité persistante v2 aussi dans les groupes et le tableau de bord web, code v2 publié, limites mises à jour.</li>
 </ul>

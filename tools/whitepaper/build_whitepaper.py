@@ -23,8 +23,8 @@ import threading
 RADICE = pathlib.Path(__file__).resolve().parents[2]
 CONTENUTI = pathlib.Path(__file__).resolve().parent / "contenuti"
 
-VERSIONE = "1.0"
-DATA = "2026-12-04"
+VERSIONE = "1.1"
+DATA = "2026-12-05"
 
 PAGINE = {
     "it": "whitepaper-sicurezza.html",

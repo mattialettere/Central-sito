@@ -138,7 +138,7 @@
    "applicationCategory": "CommunicationApplication",
    "description": "App gratuita per iPhone e Android: chat cifrata end-to-end, chiamate vocali, SOS, check-in, Viaggia sicuro e zone sicure. Registrazione con email, senza numero di telefono. Codice crittografico open source. Niente pubblicità.",
    "featureList": [
-    "Chat e gruppi cifrati end-to-end (X25519, AES-256-GCM)",
+    "Chat e gruppi cifrati end-to-end (X25519, AES-256-GCM), con forward secrecy (X3DH e Double Ratchet) tra app aggiornate",
     "Chiamate vocali cifrate (nessuna videochiamata)",
     "Registrazione con email e password, senza numero di telefono",
     "Nessun accesso alla rubrica",
@@ -251,7 +251,7 @@
     <h2>Dove vince Central</h2>
     <h3>Tutte le chat cifrate end-to-end, gruppi compresi</h3>
     <p>Su Telegram le chat normali e i gruppi sono "chat cloud": cifrate tra il telefono e i server di Telegram, che però possono leggerle. La cifratura end-to-end c'è solo nelle chat segrete, che si attivano a mano, sono solo a due e restano sul dispositivo dove le hai aperte. È scritto nelle <a href="https://telegram.org/faq" target="_blank" rel="noopener">domande frequenti di Telegram</a>.</p>
-    <p>In Central non c'è niente da attivare: messaggi, foto, video, vocali, file, lavagne e gruppi sono cifrati end-to-end sempre, con X25519 e AES-256-GCM. Il codice crittografico è <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">pubblico su GitHub</a>. Come funziona è spiegato nella pagina <a href="/chat-crittografata.html">chat crittografata</a>.</p>
+    <p>In Central non c'è niente da attivare: messaggi, foto, video, vocali, file, lavagne e gruppi sono cifrati end-to-end sempre, con X25519 e AES-256-GCM, e tra app aggiornate anche con forward secrecy. Il codice crittografico è <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">pubblico su GitHub</a>. Come funziona è spiegato nella pagina <a href="/chat-crittografata.html">chat crittografata</a>.</p>
     <h3>Niente pubblicità e niente numero di telefono</h3>
     <p>Telegram mostra messaggi sponsorizzati nei canali pubblici più grandi e chiede un numero di telefono per registrarsi. Central non ha annunci e si registra con un'email.</p>
     <h3>Strumenti per la sicurezza delle persone</h3>
@@ -269,7 +269,7 @@
       <li><strong>Canali, bot e gruppi enormi</strong>: Telegram è anche un social pubblico. Central è fatta solo per le persone che conosci.</li>
       <li><strong>Videochiamate</strong>: Central offre solo chiamate vocali.</li>
       <li><strong>Più dispositivi</strong>: le chat cloud di Telegram si aprono su telefono, tablet e computer. Central funziona sul telefono, con il pannello web solo per chi segue.</li>
-      <li><strong>Forward secrecy nelle chat segrete</strong>: le chat segrete di Telegram rinnovano le chiavi; Central non offre ancora la forward secrecy.</li>
+      <li><strong>Forward secrecy</strong>: le chat segrete di Telegram rinnovano le chiavi, ma solo lì; in Central la forward secrecy vale per chat a due e gruppi, quando tutti hanno l'app aggiornata.</li>
     </ul>
 
     <h2>Per chi è Central</h2>

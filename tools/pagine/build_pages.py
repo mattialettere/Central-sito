@@ -33,12 +33,12 @@ APP_DESC = {
     "en": "Free app for iPhone and Android: end-to-end encrypted chat, voice calls, SOS, check-in, Safe Trip and safe zones. Sign up with email, no phone number needed. Open source encryption code. No ads.",
 }
 APP_FEATURES = {
-    "it": ["Chat e gruppi cifrati end-to-end (X25519, AES-256-GCM)", "Chiamate vocali cifrate (nessuna videochiamata)",
+    "it": ["Chat e gruppi cifrati end-to-end (X25519, AES-256-GCM), con forward secrecy (X3DH e Double Ratchet) tra app aggiornate", "Chiamate vocali cifrate (nessuna videochiamata)",
            "Registrazione con email e password, senza numero di telefono", "Nessun accesso alla rubrica",
            "SOS con posizione, batteria e video ai contatti di emergenza", "Check-in, Viaggia sicuro e zone sicure",
            "Allerte Protezione Civile e terremoti INGV (Italia)", "Codice crittografico open source (Apache-2.0)",
            "Nessuna pubblicità", "Disponibile su iPhone (App Store) e Android (Google Play)"],
-    "en": ["End-to-end encrypted chats and groups (X25519, AES-256-GCM)", "Encrypted voice calls (no video calls)",
+    "en": ["End-to-end encrypted chats and groups (X25519, AES-256-GCM), with forward secrecy (X3DH and Double Ratchet) between up-to-date apps", "Encrypted voice calls (no video calls)",
            "Sign-up with email and password, no phone number", "No address book access",
            "SOS with location, battery and video to emergency contacts", "Check-in, Safe Trip and safe zones",
            "Civil Protection and INGV earthquake alerts (Italy)", "Open source encryption code (Apache-2.0)",
