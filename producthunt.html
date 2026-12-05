@@ -126,7 +126,7 @@
     </div>
     <ul class="checks" style="max-width:720px">
       <li><span>Messages and media are end-to-end encrypted (X25519 + AES-256-GCM). The crypto library is open source: <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">central-crypto</a>.</span></li>
-      <li>No forward secrecy yet (a Double Ratchet version is in testing) and no independent audit yet.</li>
+      <li>Forward secrecy (X3DH + Double Ratchet) for 1:1 chats and groups between up-to-date apps; older versions fall back to the previous encryption. No independent audit yet.</li>
       <li>Sign-up with name, email and password. No phone number, no contacts upload.</li>
       <li>Servers in Railway's EU region (Railway is a US company); media on Scaleway in Paris.</li>
       <li>Voice calls only, no video calls. iPhone in Italian and English.</li>
