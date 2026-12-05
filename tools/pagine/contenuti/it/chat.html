@@ -1,5 +1,5 @@
     <div class="answer">
-      <p><strong>In breve:</strong> in Central messaggi, foto, video, vocali, lavagne, posizioni dei viaggi e SOS sono cifrati end-to-end sul telefono, con X25519 e AES-256-GCM. Le chiavi private restano sui dispositivi e il codice crittografico è <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">pubblico su GitHub</a>. Il server vede invece i metadati, cioè chi scrive a chi e quando, e il sistema non offre ancora la forward secrecy.</p>
+      <p><strong>In breve:</strong> in Central messaggi, foto, video, vocali, lavagne, posizioni dei viaggi e SOS sono cifrati end-to-end sul telefono, con X25519 e AES-256-GCM. Le chiavi private restano sui dispositivi e il codice crittografico è <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">pubblico su GitHub</a>. Tra app aggiornate chat a due e gruppi hanno anche la forward secrecy (X3DH e Double Ratchet, sul modello di Signal): ogni messaggio ha una chiave propria, cancellata dopo l'uso. Il server vede invece i metadati, cioè chi scrive a chi e quando.</p>
     </div>
 
     <h2>Cosa significa crittografia end-to-end</h2>
@@ -12,11 +12,15 @@
     <h3>Chat a due</h3>
     <p>I due telefoni ricavano una chiave condivisa con X25519 e cifrano ogni messaggio con AES-256-GCM, che protegge anche dalle modifiche: un messaggio alterato viene scartato.</p>
     <h3>Gruppi</h3>
-    <p>Ogni gruppo ha una propria chiave AES-256, distribuita a ciascun membro cifrandola con la sua chiave pubblica.</p>
+    <p>Ogni gruppo ha una propria chiave AES-256, distribuita a ciascun membro cifrandola con la sua chiave pubblica. Quando tutti i membri hanno l'app aggiornata, ogni messaggio di gruppo viene invece cifrato separatamente per ogni telefono dei membri, con la forward secrecy descritta qui sotto.</p>
+    <h3>Forward secrecy</h3>
+    <p>Quando tutti i telefoni di una chat hanno una versione recente dell'app, Central usa un secondo protocollo: X3DH per avviare la conversazione tra due dispositivi e Double Ratchet per i messaggi, seguendo le <a href="https://signal.org/docs/" target="_blank" rel="noopener">specifiche pubbliche di Signal</a>. Ogni messaggio ha una chiave propria, che il telefono cancella appena l'ha usata: chi rubasse oggi le chiavi di un telefono non potrebbe usarle per leggere i messaggi del passato. Vale per chat a due, gruppi, foto, video, vocali e file (ogni file ha una chiave casuale propria), e anche per la dashboard web.</p>
+    <p>Se nella chat c'è anche un telefono con una versione vecchia dell'app, i messaggi partono con la cifratura precedente, così arrivano comunque. Un messaggio che un telefono non riesce ad aprire viene rimandato da chi l'ha scritto: i messaggi non si perdono.</p>
     <h3>Foto, video e file</h3>
     <p>Ogni file viene cifrato con AES-GCM prima del caricamento. Sul server di archiviazione, in Francia, arriva già cifrato.</p>
     <h3>Backup delle chiavi</h3>
     <p>Per ritrovare le chat su un nuovo telefono puoi salvare un backup delle chiavi protetto da una frase segreta. La chiave del backup si ricava dalla frase con PBKDF2-SHA256 a 210.000 iterazioni, così indovinarla per tentativi diventa lento e costoso.</p>
+    <p>I messaggi con forward secrecy si aprono una volta sola, quindi un telefono nuovo non potrebbe leggerli dal server. Per questo l'app salva sul server un backup cifrato della cronologia, che si apre solo con la chiave del tuo account: quella che recuperi con la frase segreta.</p>
     <h3>Chiamate vocali</h3>
     <p>L'audio delle chiamate viaggia cifrato tra i due telefoni con DTLS-SRTP, lo standard del protocollo WebRTC. Quando serve un server di inoltro (TURN), il server trasporta l'audio cifrato senza poterlo ascoltare.</p>
 
@@ -24,16 +28,17 @@
     <p>Preferiamo dirlo chiaramente, perché una promessa di "sicurezza assoluta" non è onesta per nessuna app.</p>
     <ul>
       <li><strong>Metadati</strong>: il server sa chi è in contatto con chi, quando vengono inviati i messaggi e la loro dimensione. Serve a consegnarli.</li>
-      <li><strong>Niente forward secrecy</strong>: Central non cambia chiave a ogni messaggio come fanno i protocolli a "doppio cricchetto" (per esempio quello di <a href="https://signal.org/docs/" target="_blank" rel="noopener">Signal</a>). Se qualcuno ottenesse la chiave privata di un dispositivo, potrebbe leggere anche i messaggi cifrati in passato che avesse conservato.</li>
+      <li><strong>La forward secrecy ha delle eccezioni</strong>: i messaggi scambiati con versioni vecchie dell'app, o prima dell'aggiornamento, usano chiavi che non cambiano; sondaggi, reazioni, messaggi programmati e lavagne usano ancora la cifratura precedente; chi ottenesse la chiave del tuo account (o il backup e la frase segreta) insieme ai dati del server potrebbe leggere la cronologia salvata nel backup cifrato.</li>
       <li><strong>Il telefono</strong>: chi ha accesso al telefono sbloccato vede le chat come le vedi tu. Blocca lo schermo con un codice.</li>
       <li><strong>Zone sicure</strong>: per poter avvisare chi ti segue quando esci da una zona, il server conosce il centro e il raggio della zona e le posizioni delle uscite, che cancella dopo 3 giorni.</li>
       <li><strong>Non è anonimo</strong>: per usare Central serve un account. La cifratura protegge il contenuto, non nasconde chi sei.</li>
     </ul>
 
     <h2>Codice aperto e verificabile</h2>
-    <p>Il codice crittografico di Central è pubblicato con licenza Apache-2.0 nel repository <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">central-crypto</a>, con vettori di test condivisi tra Android e iPhone. Chiunque può verificare che le due app cifrino nello stesso modo. Il resto dell'app non è open source.</p>
+    <p>Il codice crittografico di Central è pubblicato con licenza Apache-2.0 nel repository <a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">central-crypto</a>, con vettori di test condivisi tra Android e iPhone. Chiunque può verificare che le due app e la dashboard web cifrino nello stesso modo. Il protocollo con forward secrecy è un'implementazione nostra, non la libreria di Signal. Il resto dell'app non è open source.</p>
     <ul>
       <li><a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL.md" target="_blank" rel="noopener">Descrizione del protocollo</a>, con i limiti noti.</li>
+      <li><a href="https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL-V2.md" target="_blank" rel="noopener">Protocollo con forward secrecy</a> (X3DH e Double Ratchet), in inglese.</li>
       <li><a href="https://github.com/mattialettere/central-crypto/blob/main/testvectors/e2e-vectors.json" target="_blank" rel="noopener">Vettori di test</a>: gli stessi dati di prova che usano i test di Android e iPhone.</li>
     </ul>
     <p><strong>Audit esterno:</strong> la crittografia di Central non è ancora stata verificata da un audit indipendente. Il codice pubblico serve proprio a permettere a chiunque di controllarla nel frattempo; se trovi un problema scrivici a <a href="mailto:info@getcentral.net">info@getcentral.net</a>.</p>

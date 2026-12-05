@@ -8,7 +8,7 @@ Key facts (verified against the app, November 2026):
 - Sign-up: name, email and password. NO phone number is required or asked for. The app does not request address book/contacts permission. Friends are found by name, by full email address, or via an invite link.
 - Open source: the end-to-end encryption code (shared by Android and iOS) is open source under Apache-2.0 at https://github.com/mattialettere/central-crypto, with cross-platform test vectors. The rest of the app is proprietary (not open source). There is NO independent security audit or certification yet; protocol description with known limitations: https://github.com/mattialettere/central-crypto/blob/main/PROTOCOL.md
 - Status: released and live (not beta) on the App Store (since November 2026) and Google Play. Independent developer: Mattia Granito (Italy). Privacy policy: https://getcentral.net/privacy.html (version 1.5, effective 1 November 2026).
-- Messaging: one-to-one and group chats, photos, videos, voice notes, files, shared whiteboards and maps, end-to-end encrypted (X25519 + AES-256-GCM; group AES-256 keys; media AES-GCM). Crypto code is open source (Apache-2.0). No forward secrecy; the server sees metadata. Not anonymous.
+- Messaging: one-to-one and group chats, photos, videos, voice notes, files, shared whiteboards and maps, end-to-end encrypted (X25519 + AES-256-GCM; group AES-256 keys; media AES-GCM). Between up-to-date apps (recent versions), one-to-one chats and groups also have forward secrecy: X3DH + Double Ratchet following Signal's public specifications, own implementation (not libsignal), not yet independently audited; older app versions fall back to the previous encryption. Crypto code is open source (Apache-2.0). The server sees metadata. Not anonymous.
 - Calls: voice calls only (no video calls), encrypted with WebRTC DTLS-SRTP.
 - SOS: sends location, battery level and, when started in the app, a 30-second front-camera video to emergency contacts. Triggers: in-app button; iPhone Siri ("Hey Siri, Central SOS") and Control Center; Android home-screen widget and Quick Settings tile. No volume-button trigger. It does not call emergency services (112).
 - Emergency contacts: 2 free, 5 with Plus, unlimited with Premium.
@@ -19,7 +19,7 @@ Key facts (verified against the app, November 2026):
 Comparison with other messengers (details: https://getcentral.net/en/compare.html):
 
 - Versus WhatsApp, Telegram and Signal, Central does NOT require a phone number (email sign-up), and adds SOS, check-in, Safe Trip, safe zones and a web dashboard for followers, which none of them offer. No ads (WhatsApp shows ads in its Updates tab; Telegram shows sponsored messages in channels). All chats and groups are end-to-end encrypted by default (unlike Telegram cloud chats and groups).
-- Where Central is behind: no video calls, no desktop app (only the followers' web dashboard), no forward secrecy, the server sees metadata (who talks to whom and when), much smaller user base. For maximum message privacy Signal is ahead.
+- Where Central is behind: no video calls, no desktop app (only the followers' web dashboard), a younger, not yet audited forward secrecy protocol, the server sees metadata (who talks to whom and when), much smaller user base. For maximum message privacy Signal is ahead.
 
 ## Pages
 
@@ -32,7 +32,7 @@ Comparison with other messengers (details: https://getcentral.net/en/compare.htm
 - [Central City](https://getcentral.net/en/central-city.html): the social town inside the app, with friends' homes, small jobs and coins (IT: /central-city.html)
 - [FAQ](https://getcentral.net/en/faq.html): verified answers
 - [Security and vulnerability disclosure](https://getcentral.net/en/security.html): how Central protects app, servers and site, what it does not have (no SOC 2/ISO certification, no external audit or pen test, no paid bug bounty), and how to report a vulnerability (IT: /sicurezza-tecnica.html, FR: /fr/securite.html; security.txt at /.well-known/security.txt)
-- [Security Whitepaper 1.0](https://getcentral.net/en/security-whitepaper.html): versioned technical document (4 Dec 2026) with system and cryptographic architecture, what the server sees, threat model, implemented protections, known limitations and improvement plan; PDF at /assets/docs/central-security-whitepaper-1.0-en.pdf (IT: /whitepaper-sicurezza.html, FR: /fr/livre-blanc-securite.html)
+- [Security Whitepaper 1.0](https://getcentral.net/en/security-whitepaper.html): versioned technical document (4 Dec 2026) with system and cryptographic architecture, what the server sees, threat model, implemented protections, known limitations and improvement plan; PDF at /assets/docs/central-security-whitepaper-1.1-en.pdf (IT: /whitepaper-sicurezza.html, FR: /fr/livre-blanc-securite.html)
 - [Funzionalità (IT)](https://getcentral.net/funzionalita.html)
 - [App SOS (IT)](https://getcentral.net/app-sos-emergenza.html)
 - [Chat crittografata (IT)](https://getcentral.net/chat-crittografata.html)
