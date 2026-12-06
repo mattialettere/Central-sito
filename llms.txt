@@ -32,7 +32,7 @@ Comparison with other messengers (details: https://getcentral.net/en/compare.htm
 - [Central City](https://getcentral.net/en/central-city.html): the social town inside the app, with friends' homes, small jobs and coins (IT: /central-city.html)
 - [FAQ](https://getcentral.net/en/faq.html): verified answers
 - [Security and vulnerability disclosure](https://getcentral.net/en/security.html): how Central protects app, servers and site, what it does not have (no SOC 2/ISO certification, no external audit or pen test, no paid bug bounty), and how to report a vulnerability (IT: /sicurezza-tecnica.html, FR: /fr/securite.html; security.txt at /.well-known/security.txt)
-- [Security Whitepaper 1.0](https://getcentral.net/en/security-whitepaper.html): versioned technical document (4 Dec 2026) with system and cryptographic architecture, what the server sees, threat model, implemented protections, known limitations and improvement plan; PDF at /assets/docs/central-security-whitepaper-1.1-en.pdf (IT: /whitepaper-sicurezza.html, FR: /fr/livre-blanc-securite.html)
+- [Security Whitepaper 1.0](https://getcentral.net/en/security-whitepaper.html): versioned technical document (4 Dec 2026) with system and cryptographic architecture, what the server sees, threat model, implemented protections, known limitations and improvement plan; PDF at /assets/docs/central-security-whitepaper-1.2-en.pdf (IT: /whitepaper-sicurezza.html, FR: /fr/livre-blanc-securite.html)
 - [Funzionalità (IT)](https://getcentral.net/funzionalita.html)
 - [App SOS (IT)](https://getcentral.net/app-sos-emergenza.html)
 - [Chat crittografata (IT)](https://getcentral.net/chat-crittografata.html)
