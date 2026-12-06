@@ -6,8 +6,8 @@
 <table>
   <tbody>
     <tr><th scope="row">Document</th><td>Central Security Whitepaper</td></tr>
-    <tr><th scope="row">Version</th><td>1.1</td></tr>
-    <tr><th scope="row">Date</th><td>5 décembre 2026</td></tr>
+    <tr><th scope="row">Version</th><td>1.2</td></tr>
+    <tr><th scope="row">Date</th><td>6 décembre 2026</td></tr>
     <tr><th scope="row">Concerne</th><td>App Central 1.9.4 (Android et iPhone), serveur api.getcentral.net, tableau de bord web online.getcentral.net, site getcentral.net</td></tr>
     <tr><th scope="row">Code public</th><td><a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a> (Apache-2.0)</td></tr>
     <tr><th scope="row">Contact sécurité</th><td><a href="mailto:info@getcentral.net?subject=S%C3%A9curit%C3%A9">info@getcentral.net</a>, objet « Sécurité »</td></tr>
@@ -53,7 +53,7 @@
   <li><strong>Groupes :</strong> clé AES-256 aléatoire et versionnée, remise à chaque membre chiffrée avec la clé de paire. Quand quelqu’un part, une nouvelle version de la clé est publiée.</li>
   <li><strong>Fichiers</strong> (photos, vidéos, messages vocaux, documents) : une clé par fichier dérivée par HKDF-SHA256 avec un sel aléatoire ; AES-256-GCM avec l’en-tête du fichier comme donnée authentifiée. Le serveur ne reçoit que le fichier chiffré.</li>
   <li><strong>SOS :</strong> position, batterie et clé de la vidéo d’urgence sont chiffrées séparément pour chaque contact d’urgence.</li>
-  <li><strong>Sauvegarde des clés (facultative) :</strong> la clé privée chiffrée avec une clé dérivée de la phrase secrète (PBKDF2-HMAC-SHA256, 210 000 itérations, sel aléatoire). Phrases secrètes d’au moins 12 caractères, avec un générateur de phrases sûres dans l’app (environ 99 bits).</li>
+  <li><strong>Sauvegarde des clés (facultative) :</strong> la clé privée chiffrée avec une clé dérivée de la phrase secrète (PBKDF2-HMAC-SHA256, 210 000 itérations, sel aléatoire). Phrases secrètes d’au moins 8 caractères, avec un générateur de phrases sûres dans l’app (environ 99 bits).</li>
   <li><strong>Code de sécurité :</strong> 60 chiffres ou un QR code par conversation à deux, calculés comme l’empreinte numérique de Signal. Si la clé d’un contact vérifié change, la conversation le signale jusqu’à une nouvelle vérification.</li>
 </ul>
 
@@ -115,7 +115,7 @@
     <tr><th scope="row">Compromission du serveur ou employé malveillant</th><td>Le serveur n’a que des données chiffrées et des clés publiques ; un changement de clé affiche un avis dans la conversation ; le code de sécurité révèle une clé remplacée</td><td>Lire les métadonnées et les zones sûres ; remplacer une clé publique auprès de qui n’a pas vérifié le contact ; en v1, rejouer ou réordonner des messages chiffrés</td></tr>
     <tr><th scope="row">Vol d’un jeton de session</th><td>Jetons de renouvellement tournants et liés à l’appareil ; révocation des appareils ; les opérations sur les clés exigent le mot de passe ; un changement de mot de passe ferme toutes les sessions</td><td>Utiliser le compte jusqu’à la révocation de la session, sans lire les messages passés ni changer les clés</td></tr>
     <tr><th scope="row">Essais de mots de passe en masse</th><td>bcrypt ; limites par IP et par e-mail sur la connexion, les codes et les envois ; codes à usage unique avec expiration et tentatives limitées</td><td>Essais lents sur des mots de passe faibles</td></tr>
-    <tr><th scope="row">Obtention de la sauvegarde des clés</th><td>PBKDF2 avec 210 000 itérations ; phrases secrètes d’au moins 12 caractères ; le téléchargement exige une connexion récente</td><td>Attaque hors ligne d’une phrase secrète faible</td></tr>
+    <tr><th scope="row">Obtention de la sauvegarde des clés</th><td>PBKDF2 avec 210 000 itérations ; phrases secrètes d’au moins 8 caractères ; le téléchargement exige une connexion récente</td><td>Attaque hors ligne d’une phrase secrète faible</td></tr>
     <tr><th scope="row">Utilisateur malveillant (harceleur)</th><td>Blocages appliqués par le serveur ; nouvelles conversations seulement avec des amis ; e-mails des autres jamais affichés ; présence visible seulement des amis ; signalements et sanctions</td><td>Créer un nouveau compte</td></tr>
     <tr><th scope="row">Une autre app sur le téléphone</th><td>Composants Android non exportés ; widgets protégés par une clé ; partages acceptés seulement depuis des sources sûres</td><td>Rien de connu au-delà des autorisations accordées par l’utilisateur</td></tr>
     <tr><th scope="row">Un site qui attaque le tableau de bord web</th><td>CSP avec nonce, session dans un cookie HttpOnly, CORS restreint, URL des médias validées</td><td>Rien de connu</td></tr>
@@ -217,4 +217,5 @@
 <ul>
   <li><strong>1.0</strong>, 4 décembre 2026 : première publication.</li>
   <li><strong>1.1</strong>, 5 décembre 2026 : confidentialité persistante v2 aussi dans les groupes et le tableau de bord web, code v2 publié, limites mises à jour.</li>
+  <li><strong>1.2</strong>, 6 décembre 2026 : longueur minimale de la phrase secrète de récupération abaissée à 8 caractères.</li>
 </ul>

@@ -6,8 +6,8 @@
 <table>
   <tbody>
     <tr><th scope="row">Documento</th><td>Central Security Whitepaper</td></tr>
-    <tr><th scope="row">Versione</th><td>1.1</td></tr>
-    <tr><th scope="row">Data</th><td>5 dicembre 2026</td></tr>
+    <tr><th scope="row">Versione</th><td>1.2</td></tr>
+    <tr><th scope="row">Data</th><td>6 dicembre 2026</td></tr>
     <tr><th scope="row">Si riferisce a</th><td>App Central 1.9.4 (Android e iPhone), server api.getcentral.net, dashboard web online.getcentral.net, sito getcentral.net</td></tr>
     <tr><th scope="row">Codice pubblico</th><td><a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a> (Apache-2.0)</td></tr>
     <tr><th scope="row">Contatto sicurezza</th><td><a href="mailto:info@getcentral.net?subject=Sicurezza">info@getcentral.net</a>, oggetto "Sicurezza"</td></tr>
@@ -53,7 +53,7 @@
   <li><strong>Gruppi:</strong> chiave AES-256 casuale e versionata, consegnata a ogni membro cifrata con la chiave a coppie. Quando qualcuno esce, si pubblica una nuova versione della chiave.</li>
   <li><strong>File</strong> (foto, video, vocali, documenti): chiave per singolo file derivata con HKDF-SHA256 e un sale casuale; AES-256-GCM con l'intestazione del file come dato autenticato. Il server riceve solo il file cifrato.</li>
   <li><strong>SOS:</strong> posizione, batteria e chiave del video d'emergenza sono cifrate separatamente per ciascun contatto d'emergenza.</li>
-  <li><strong>Backup delle chiavi (facoltativo):</strong> la chiave privata cifrata con una chiave derivata dalla passphrase (PBKDF2-HMAC-SHA256, 210.000 iterazioni, sale casuale). Passphrase di almeno 12 caratteri, con generatore di passphrase sicure nell'app (circa 99 bit).</li>
+  <li><strong>Backup delle chiavi (facoltativo):</strong> la chiave privata cifrata con una chiave derivata dalla passphrase (PBKDF2-HMAC-SHA256, 210.000 iterazioni, sale casuale). Passphrase di almeno 8 caratteri, con generatore di passphrase sicure nell'app (circa 99 bit).</li>
   <li><strong>Codice di sicurezza:</strong> 60 cifre o QR per ogni chat 1:1, calcolati come il "numeric fingerprint" di Signal. Se la chiave di un contatto verificato cambia, la chat lo segnala finché non lo si verifica di nuovo.</li>
 </ul>
 
@@ -115,7 +115,7 @@
     <tr><th scope="row">Chi compromette il server, o un dipendente infedele</th><td>Il server ha solo dati cifrati e chiavi pubbliche; il cambio di chiave genera un avviso in chat; il codice di sicurezza rivela una chiave sostituita</td><td>Leggere i metadati e le zone sicure; sostituire una chiave pubblica verso chi non ha verificato il contatto; con il v1, riordinare o ripetere messaggi cifrati</td></tr>
     <tr><th scope="row">Chi ruba un token di sessione</th><td>Token di rinnovo ruotati e legati al dispositivo; revoca dei dispositivi; le operazioni sulle chiavi chiedono la password; cambio password chiude tutte le sessioni</td><td>Usare l'account finché la sessione non viene revocata, senza poter leggere i messaggi passati né cambiare le chiavi</td></tr>
     <tr><th scope="row">Chi prova password a raffica</th><td>bcrypt; limiti per IP e per email su login, codici e invii; codici monouso con scadenza e tentativi limitati</td><td>Tentativi lenti su password deboli</td></tr>
-    <tr><th scope="row">Chi ottiene il backup delle chiavi</th><td>PBKDF2 con 210.000 iterazioni; passphrase di almeno 12 caratteri; scaricarlo richiede un login recente</td><td>Attacco offline a una passphrase debole</td></tr>
+    <tr><th scope="row">Chi ottiene il backup delle chiavi</th><td>PBKDF2 con 210.000 iterazioni; passphrase di almeno 8 caratteri; scaricarlo richiede un login recente</td><td>Attacco offline a una passphrase debole</td></tr>
     <tr><th scope="row">Un utente malintenzionato (stalker, molestatore)</th><td>Blocchi applicati dal server; chat nuove solo con amici; email degli altri mai mostrate; presenza visibile solo agli amici; segnalazioni e sanzioni</td><td>Creare un nuovo account</td></tr>
     <tr><th scope="row">Un'altra app sul telefono</th><td>Componenti Android non esportati; widget protetti da chiave; condivisione accettata solo da contenuti sicuri</td><td>Nulla di noto oltre ai permessi che l'utente concede</td></tr>
     <tr><th scope="row">Un sito che attacca la dashboard web</th><td>CSP con nonce, sessione in cookie HttpOnly, CORS ristretto, URL dei media validati</td><td>Nulla di noto</td></tr>
@@ -217,4 +217,5 @@
 <ul>
   <li><strong>1.0</strong>, 4 dicembre 2026: prima pubblicazione.</li>
   <li><strong>1.1</strong>, 5 dicembre 2026: forward secrecy v2 anche nei gruppi e nella dashboard web, codice v2 pubblicato, limiti aggiornati.</li>
+  <li><strong>1.2</strong>, 6 dicembre 2026: lunghezza minima della passphrase di recupero portata a 8 caratteri.</li>
 </ul>

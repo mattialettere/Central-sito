@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@emailjs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.getcentral.net https://api.emailjs.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Central Security Whitepaper 1.1: cryptography, threats and limits</title>
+<title>Central Security Whitepaper 1.2: cryptography, threats and limits</title>
 <meta name="description" content="Cryptographic architecture, threat model, implemented protections, known limitations and improvement plan of Central, the chat and personal-safety app.">
 <link rel="canonical" href="https://getcentral.net/en/security-whitepaper.html">
 <meta name="robots" content="index, follow">
@@ -21,13 +21,13 @@
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:url" content="https://getcentral.net/en/security-whitepaper.html">
-<meta property="og:title" content="Central Security Whitepaper 1.1: cryptography, threats and limits">
+<meta property="og:title" content="Central Security Whitepaper 1.2: cryptography, threats and limits">
 <meta property="og:description" content="Cryptographic architecture, threat model, implemented protections, known limitations and improvement plan of Central, the chat and personal-safety app.">
 <meta property="og:image" content="https://getcentral.net/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="article:published_time" content="2026-12-05">
-<meta property="article:modified_time" content="2026-12-05">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="/assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="alternate" type="application/pdf" href="/assets/docs/central-security-whitepaper-1.1-en.pdf">
+<link rel="alternate" type="application/pdf" href="/assets/docs/central-security-whitepaper-1.2-en.pdf">
 <style>
 .wp-meta td,.wp-meta th{font-size:15px}
 @media print{
@@ -68,16 +68,16 @@
    "@type": "TechArticle",
    "@id": "https://getcentral.net/en/security-whitepaper.html#article",
    "url": "https://getcentral.net/en/security-whitepaper.html",
-   "headline": "Central Security Whitepaper 1.1: cryptography, threats and limits",
+   "headline": "Central Security Whitepaper 1.2: cryptography, threats and limits",
    "description": "Cryptographic architecture, threat model, implemented protections, known limitations and improvement plan of Central, the chat and personal-safety app.",
    "inLanguage": "en",
-   "version": "1.1",
-   "datePublished": "2026-12-05",
-   "dateModified": "2026-12-05",
+   "version": "1.2",
+   "datePublished": "2026-12-06",
+   "dateModified": "2026-12-06",
    "author": {"@id": "https://getcentral.net/#org"},
    "publisher": {"@id": "https://getcentral.net/#org"},
    "about": {"@id": "https://getcentral.net/#app"},
-   "encoding": {"@type": "MediaObject", "contentUrl": "https://getcentral.net/assets/docs/central-security-whitepaper-1.1-en.pdf", "encodingFormat": "application/pdf"}
+   "encoding": {"@type": "MediaObject", "contentUrl": "https://getcentral.net/assets/docs/central-security-whitepaper-1.2-en.pdf", "encodingFormat": "application/pdf"}
   },
   {
    "@type": "BreadcrumbList",
@@ -127,14 +127,14 @@
   <div class="wrap">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> <span aria-hidden="true">›</span> <a href="/en/security.html">Security</a> <span aria-hidden="true">›</span> <span aria-current="page">Security Whitepaper</span></nav>
-      <div class="eyebrow">Security Whitepaper · version 1.1</div>
+      <div class="eyebrow">Security Whitepaper · version 1.2</div>
       <h1>How Central protects <em>messages, locations and accounts</em></h1>
       <p class="lead">The technical document for partners, device makers, investors and privacy-minded users: what is encrypted and how, who we defend against, what we don't have yet and what comes next.</p>
       <div class="actions" style="margin-top:24px">
-        <a class="btn-primary" href="/assets/docs/central-security-whitepaper-1.1-en.pdf" download>Download the PDF</a>
+        <a class="btn-primary" href="/assets/docs/central-security-whitepaper-1.2-en.pdf" download>Download the PDF</a>
         <a class="btn-ghost" href="/en/security.html">Disclosure policy</a>
       </div>
-      <p class="updated">Version 1.1 · published <time datetime="2026-12-05">4 December 2026</time></p>
+      <p class="updated">Version 1.2 · published <time datetime="2026-12-06">4 December 2026</time></p>
     </div>
     <div class="hero-visual">
       <img src="/assets/funzioni/privacy.webp" width="480" height="960" alt="Central privacy settings" fetchpriority="high">
@@ -152,8 +152,8 @@
     <table>
       <tbody>
         <tr><th scope="row">Document</th><td>Central Security Whitepaper</td></tr>
-        <tr><th scope="row">Version</th><td>1.1</td></tr>
-        <tr><th scope="row">Date</th><td>5 December 2026</td></tr>
+        <tr><th scope="row">Version</th><td>1.2</td></tr>
+        <tr><th scope="row">Date</th><td>6 December 2026</td></tr>
         <tr><th scope="row">Applies to</th><td>Central app 1.9.4 (Android and iPhone), api.getcentral.net server, online.getcentral.net web dashboard, getcentral.net website</td></tr>
         <tr><th scope="row">Public code</th><td><a href="https://github.com/mattialettere/central-crypto" target="_blank" rel="noopener">github.com/mattialettere/central-crypto</a> (Apache-2.0)</td></tr>
         <tr><th scope="row">Security contact</th><td><a href="mailto:info@getcentral.net?subject=Security">info@getcentral.net</a>, subject "Security"</td></tr>
@@ -199,7 +199,7 @@
       <li><strong>Groups:</strong> a random, versioned AES-256 key, delivered to each member encrypted with the pairwise key. When someone leaves, a new key version is published.</li>
       <li><strong>Files</strong> (photos, videos, voice notes, documents): a per-file key derived with HKDF-SHA256 and a random salt; AES-256-GCM with the file header as authenticated data. The server receives only the encrypted file.</li>
       <li><strong>SOS:</strong> location, battery and the emergency video key are encrypted separately for each emergency contact.</li>
-      <li><strong>Key backup (optional):</strong> the private key encrypted with a key derived from the passphrase (PBKDF2-HMAC-SHA256, 210,000 iterations, random salt). Passphrases of at least 12 characters, with an in-app generator of strong passphrases (about 99 bits).</li>
+      <li><strong>Key backup (optional):</strong> the private key encrypted with a key derived from the passphrase (PBKDF2-HMAC-SHA256, 210,000 iterations, random salt). Passphrases of at least 8 characters, with an in-app generator of strong passphrases (about 99 bits).</li>
       <li><strong>Safety numbers:</strong> 60 digits or a QR code per one-to-one chat, computed like Signal's numeric fingerprint. If a verified contact's key changes, the chat flags it until it is verified again.</li>
     </ul>
 
@@ -261,7 +261,7 @@
         <tr><th scope="row">Server compromise or malicious insider</th><td>The server holds only ciphertext and public keys; a key change posts a notice in the chat; safety numbers reveal a replaced key</td><td>Reading metadata and safe zones; replacing a public key towards users who haven't verified the contact; with v1, replaying or reordering ciphertext</td></tr>
         <tr><th scope="row">Stolen session token</th><td>Rotating refresh tokens bound to the device; device revocation; key operations require the password; a password change ends all sessions</td><td>Using the account until the session is revoked, without reading past messages or changing keys</td></tr>
         <tr><th scope="row">Password guessing</th><td>bcrypt; per-IP and per-email limits on login, codes and emails; one-time codes with expiry and limited attempts</td><td>Slow guessing of weak passwords</td></tr>
-        <tr><th scope="row">Someone who obtains the key backup</th><td>PBKDF2 with 210,000 iterations; passphrases of at least 12 characters; downloading it requires a recent login</td><td>An offline attack on a weak passphrase</td></tr>
+        <tr><th scope="row">Someone who obtains the key backup</th><td>PBKDF2 with 210,000 iterations; passphrases of at least 8 characters; downloading it requires a recent login</td><td>An offline attack on a weak passphrase</td></tr>
         <tr><th scope="row">Malicious user (stalker, harasser)</th><td>Blocks enforced by the server; new chats only with friends; other users' emails never shown; presence visible only to friends; reports and sanctions</td><td>Creating a new account</td></tr>
         <tr><th scope="row">Another app on the phone</th><td>Android components not exported; widgets protected by a key; shares accepted only from safe content sources</td><td>Nothing known beyond the permissions the user grants</td></tr>
         <tr><th scope="row">A website attacking the web dashboard</th><td>CSP with nonces, session in an HttpOnly cookie, restricted CORS, validated media URLs</td><td>Nothing known</td></tr>
@@ -363,6 +363,7 @@
     <ul>
       <li><strong>1.0</strong>, 4 December 2026: first publication.</li>
       <li><strong>1.1</strong>, 5 December 2026: v2 forward secrecy in groups and the web dashboard too, v2 code published, limitations updated.</li>
+      <li><strong>1.2</strong>, 6 December 2026: minimum recovery passphrase length lowered to 8 characters.</li>
     </ul>
   </div>
 </section>
