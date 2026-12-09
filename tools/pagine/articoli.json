@@ -221,5 +221,33 @@
    "img": "/assets/funzioni/sos.webp",
    "img_alt": "Central SOS button"
   }
+ },
+ {
+  "key": "alternativa-life360",
+  "kind": "article",
+  "pubblicato": "2026-12-09",
+  "aggiornato": "2026-12-09",
+  "it": {
+   "path": "/guide/alternativa-life360.html",
+   "nav": "Alternativa a Life360: cosa controllare in un'app di localizzazione",
+   "title": "Alternativa a Life360: cosa controllare in un'app di localizzazione familiare",
+   "desc": "Mappa sempre accesa o posizione solo quando serve, pubblicità, conservazione dei dati, server in Europa: le domande da fare prima di scegliere un'app come Life360 o un'alternativa.",
+   "eyebrow": "Guida · Famiglia",
+   "h1": "Alternativa a Life360: <em>cosa controllare prima di scegliere</em>",
+   "lead": "Le app di localizzazione familiare sono comode, ma raccolgono gli spostamenti di tutta la famiglia. Ecco le domande da fare a qualsiasi app, e come Central risponde.",
+   "img": "/assets/funzioni/tutela.webp",
+   "img_alt": "Persone di fiducia in Central"
+  },
+  "en": {
+   "path": "/en/guides/life360-alternative.html",
+   "nav": "Life360 alternative: what to check in a family locator app",
+   "title": "Life360 alternative: what to check in a family locator app",
+   "desc": "Always-on map or location only when needed, ads, data retention, servers in Europe: the questions to ask before choosing an app like Life360 or an alternative.",
+   "eyebrow": "Guide · Family",
+   "h1": "Life360 alternative: <em>what to check before you choose</em>",
+   "lead": "Family locator apps are convenient, but they collect the movements of the whole family. Here are the questions to ask any app, and how Central answers them.",
+   "img": "/assets/funzioni/tutela.webp",
+   "img_alt": "Trusted people in Central"
+  }
  }
 ]
