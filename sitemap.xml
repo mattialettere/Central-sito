@@ -628,4 +628,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/guides/weather-earthquake-alerts-italy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/guide/allerte-meteo-terremoti-telefono.html"/>
   </url>
+  <url>
+    <loc>https://getcentral.net/guide/mappa-condivisa-uscite-di-gruppo.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/guide/mappa-condivisa-uscite-di-gruppo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/guides/shared-map-group-outings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/guide/mappa-condivisa-uscite-di-gruppo.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/en/guides/shared-map-group-outings.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/guide/mappa-condivisa-uscite-di-gruppo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/guides/shared-map-group-outings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/guide/mappa-condivisa-uscite-di-gruppo.html"/>
+  </url>
 </urlset>
