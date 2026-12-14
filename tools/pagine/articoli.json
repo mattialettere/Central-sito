@@ -198,29 +198,30 @@
   "key": "lavoro-da-soli",
   "kind": "article",
   "pubblicato": "2026-11-25",
-  "aggiornato": "2026-11-25",
+  "aggiornato": "2026-12-14",
   "it": {
    "path": "/guide/lavoratori-isolati-sicurezza.html",
    "nav": "Lavoratori isolati: sicurezza di chi lavora da solo",
-   "title": "Lavoratori isolati: come proteggere chi lavora da solo",
-   "desc": "Chi sono i lavoratori isolati, cosa dice il D.Lgs. 81/2008, le buone pratiche dell'HSE e cosa chiedere a un'app con SOS e check-in per chi lavora da solo.",
+   "title": "Lavoratori isolati: sicurezza, obblighi e valutazione dei rischi",
+   "desc": "Chi sono i lavoratori isolati, cosa dice il D.Lgs. 81/2008, come valutare i rischi del lavoro in solitudine e cosa chiedere a dispositivi uomo a terra e app SOS.",
    "eyebrow": "Guida · Lavoro",
-   "h1": "Lavoratori isolati: <em>proteggere chi lavora da solo</em>",
-   "lead": "Pulizie, vigilanza, assistenza domiciliare, manutenzione: molte persone lavorano senza colleghi accanto. Ecco come organizzare contatti e allarmi perché nessuno resti solo in un'emergenza.",
+   "h1": "Lavoratori isolati: <em>guida alla sicurezza di chi lavora da solo</em>",
+   "lead": "Pulizie, vigilanza, assistenza domiciliare, manutenzione: molte persone lavorano senza colleghi accanto. Chi sono i lavoratori isolati, cosa chiede la norma, come fare la valutazione dei rischi e come organizzare contatti e allarmi perché nessuno resti solo in un'emergenza.",
    "img": "/assets/funzioni/sos.webp",
    "img_alt": "Pulsante SOS di Central"
   },
   "en": {
    "path": "/en/guides/lone-worker-safety.html",
    "nav": "Lone worker safety",
-   "title": "Lone worker safety: how to protect people who work alone",
-   "desc": "Who counts as a lone worker, what employers must do according to HSE guidance, good practice in five steps and what to ask of an SOS and check-in app.",
+   "title": "Lone Worker Safety: Employer Guide, Risk Assessment and Apps",
+   "desc": "What is a lone worker, is lone working legal, how to do a lone working risk assessment and what to look for in lone worker devices and apps. Based on HSE guidance.",
    "eyebrow": "Guide · Work",
-   "h1": "Lone worker safety: <em>protecting people who work alone</em>",
-   "lead": "Cleaning, security, home care, maintenance: many people work with no colleagues around. Here's how to organise contact and alarms so nobody is alone in an emergency.",
+   "h1": "Lone worker safety: <em>a practical guide for employers</em>",
+   "lead": "Cleaning, security, home care, maintenance: many people work with no colleagues around. What a lone worker is, what the law expects, how to assess the risks and how to organise contact and alarms so nobody is alone in an emergency.",
    "img": "/assets/funzioni/sos.webp",
    "img_alt": "Central SOS button"
-  }
+  },
+  "faq": true
  },
  {
   "key": "alternativa-life360",

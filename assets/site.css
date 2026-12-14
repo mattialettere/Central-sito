@@ -203,3 +203,6 @@ footer .guide-links a{text-decoration:underline;text-underline-offset:3px}
 .prose td.win::before{content:"✓ ";color:var(--coral-700);font-weight:700}
 .prose .sources li{font-size:14.5px}
 .prose .disclaimer{font-size:13.5px;color:var(--ink-muted);margin-top:18px}
+
+/* Indice delle guide lunghe */
+.prose .toc{margin:20px 0 8px;font-size:15px;line-height:1.7}
