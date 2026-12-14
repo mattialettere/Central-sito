@@ -277,5 +277,33 @@
    "img": "/assets/funzioni/perimetri.webp",
    "img_alt": "Zones and followed places in Central"
   }
+ },
+ {
+  "key": "mappa-condivisa",
+  "kind": "article",
+  "pubblicato": "2026-12-14",
+  "aggiornato": "2026-12-14",
+  "it": {
+   "path": "/guide/mappa-condivisa-uscite-di-gruppo.html",
+   "nav": "Mappa condivisa per le uscite di gruppo",
+   "title": "Mappa condivisa in chat: percorsi, ritrovi e foto dell'evento per le uscite di gruppo",
+   "desc": "Come organizzare un'uscita con amici o famiglia su una mappa condivisa nella chat: punti, percorso tappa per tappa e una cartella per le foto di chi c'era.",
+   "eyebrow": "Guida · Uscite di gruppo",
+   "h1": "Mappa condivisa in chat: <em>percorsi, ritrovi e foto del gruppo</em>",
+   "lead": "Luogo, strada e foto di un'uscita di gruppo in un posto solo, dentro la chat: ecco come funziona la mappa condivisa di Central.",
+   "img": "/assets/funzioni/mappe.webp",
+   "img_alt": "Mappa condivisa di gruppo con un ritrovo e i partecipanti"
+  },
+  "en": {
+   "path": "/en/guides/shared-map-group-outings.html",
+   "nav": "Shared map for group outings",
+   "title": "Shared map in chat: routes, meetups and event photos for group outings",
+   "desc": "How to organise an outing with friends or family on a map shared in the chat: points, a route stop by stop and a folder for the photos of everyone who was there.",
+   "eyebrow": "Guide · Group outings",
+   "h1": "Shared map in chat: <em>routes, meetups and the group's photos</em>",
+   "lead": "Place, route and photos of a group outing in one place, inside the chat: here is how Central's shared map works.",
+   "img": "/assets/funzioni/mappe.webp",
+   "img_alt": "Shared group map with a meetup and its participants"
+  }
  }
 ]
