@@ -249,5 +249,33 @@
    "img": "/assets/funzioni/tutela.webp",
    "img_alt": "Trusted people in Central"
   }
+ },
+ {
+  "key": "allerte-telefono",
+  "kind": "article",
+  "pubblicato": "2026-12-14",
+  "aggiornato": "2026-12-14",
+  "it": {
+   "path": "/guide/allerte-meteo-terremoti-telefono.html",
+   "nav": "Allerte meteo e terremoti sul telefono",
+   "title": "Allerte meteo e terremoti sul telefono: IT-alert, colori e come riceverle",
+   "desc": "Differenza tra IT-alert e allerte meteo gialla, arancione e rossa, dove trovare i terremoti INGV e come ricevere sul telefono le allerte per i luoghi delle persone care.",
+   "eyebrow": "Guida · Emergenze",
+   "h1": "Allerte meteo e terremoti sul telefono: <em>cosa arriva e come riceverle</em>",
+   "lead": "IT-alert, bollettini della Protezione Civile, terremoti INGV: tre cose diverse che spesso si confondono. Ecco cosa sono e come tenerle sotto controllo per te e per chi ti sta a cuore.",
+   "img": "/assets/funzioni/perimetri.webp",
+   "img_alt": "Zone e luoghi seguiti in Central"
+  },
+  "en": {
+   "path": "/en/guides/weather-earthquake-alerts-italy.html",
+   "nav": "Weather and earthquake alerts on your phone in Italy",
+   "title": "Weather and earthquake alerts on your phone in Italy: IT-alert, colours and how to get them",
+   "desc": "The difference between IT-alert and yellow, orange and red weather alerts, where to find INGV earthquake data and how to get alerts for the places your loved ones live.",
+   "eyebrow": "Guide · Emergencies",
+   "h1": "Weather and earthquake alerts in Italy: <em>what reaches your phone</em>",
+   "lead": "IT-alert, Civil Protection bulletins, INGV earthquakes: three different things that are often confused. Here is what they are and how to keep track of them for you and the people you care about.",
+   "img": "/assets/funzioni/perimetri.webp",
+   "img_alt": "Zones and followed places in Central"
+  }
  }
 ]
