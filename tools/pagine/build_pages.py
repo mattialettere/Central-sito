@@ -153,26 +153,26 @@ PAGES = [
     },
     {
         "key": "city",
-        "aggiornato": "2026-11-25",
+        "aggiornato": "2026-12-14", "faq": True,
         "it": {
             "path": "/central-city.html",
             "nav": "Central City",
-            "title": "Central City: la città con le case dei tuoi amici, dentro Central",
-            "desc": "Central City è la città dentro l'app Central: arredi la tua casa, fai lavoretti per guadagnare monete e incontri i tuoi amici. Gratis, provala dal browser.",
-            "eyebrow": "Central City",
-            "h1": "Central City, <em>la città dei tuoi amici</em>",
-            "lead": "Una città dove ognuno dei tuoi amici ha la sua casa. Arredi la tua, fai un giro tra le vie e incontri le persone con cui chatti su Central.",
+            "title": "Central City: gioco gratis della città, anche online dal browser",
+            "desc": "Central City è un gioco gratuito di città isometrica: arredi casa, fai lavoretti e minigiochi, coltivi l'orto e incontri gli amici. Gioca dal browser o nell'app.",
+            "eyebrow": "Central City · il gioco",
+            "h1": "Central City, <em>il gioco della città dei tuoi amici</em>",
+            "lead": "Un gioco rilassante dove ognuno dei tuoi amici ha la sua casa. Arredi la tua, fai lavoretti e minigiochi per guadagnare monete e incontri le persone con cui chatti su Central. Gratis su iPhone, Android e dal browser.",
             "img": "/assets/funzioni/city.webp",
             "img_alt": "Central City: la città isometrica con le case degli amici e il joystick",
         },
         "en": {
             "path": "/en/central-city.html",
             "nav": "Central City",
-            "title": "Central City: a town with your friends' homes, inside Central",
-            "desc": "Central City is the town inside the Central app: furnish your home, do small jobs to earn coins and meet your friends. Free, and you can try it in your browser.",
-            "eyebrow": "Central City",
-            "h1": "Central City, <em>your friends' town</em>",
-            "lead": "A town where each of your friends has a home. Furnish yours, wander the streets and meet the people you chat with on Central.",
+            "title": "Central City: free cozy town game, play online in your browser",
+            "desc": "Central City is a free isometric town game: furnish your home, do odd jobs and minigames, grow a garden and meet your friends. Play in your browser or in the app.",
+            "eyebrow": "Central City · the game",
+            "h1": "Central City, <em>the game of your friends' town</em>",
+            "lead": "A cozy game where each of your friends has a home. Furnish yours, do odd jobs and minigames to earn coins and meet the people you chat with on Central. Free on iPhone, Android and in your browser.",
             "img": "/assets/funzioni/city.webp",
             "img_alt": "Central City: the isometric town with friends' homes and the joystick",
         },
@@ -460,13 +460,37 @@ def jsonld(page: dict, lang: str, body: str) -> str:
             "mainEntityOfPage": url,
         })
         graph[0].pop("primaryImageOfPage", None)
-    if page.get("faq"):
+    domande = [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+        for q, a in faq_items(body)
+    ]
+    if page.get("faq") and page.get("kind") == "article":
+        # Un articolo resta Article: le domande in fondo vanno in un nodo
+        # FAQPage a parte, collegato alla stessa pagina.
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "url": url,
+                      "inLanguage": t["lang_tag"], "isPartOf": {"@id": url + "#webpage"},
+                      "mainEntity": domande})
+    elif page["key"] == "faq" or page.get("faq"):
         graph[0]["@type"] = ["WebPage", "FAQPage"]
-    if page["key"] == "faq" or page.get("faq"):
-        graph[0]["mainEntity"] = [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in faq_items(body)
-        ]
+        graph[0]["mainEntity"] = domande
+    if page["key"] == "city":
+        # Il gioco come entita' a se': chi cerca "Central City" deve capire
+        # che e' un gioco, gratuito, giocabile dal browser e dentro l'app.
+        graph.append({
+            "@type": "VideoGame",
+            "@id": SITE + "/central-city.html#game",
+            "name": "Central City",
+            "url": url,
+            "description": p["desc"],
+            "genre": ["Casual", "Simulation"],
+            "gamePlatform": ["Web browser", "iOS", "Android"],
+            "inLanguage": ["it", "en", "es", "de", "fr", "sq"],
+            "image": SITE + p["img"],
+            "sameAs": ["https://online.getcentral.net/citta"],
+            "isPartOf": {"@id": SITE + "/#app"},
+            "publisher": {"@id": SITE + "/#org"},
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        })
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
 
 
