@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@emailjs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.getcentral.net https://api.emailjs.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOS emergency app: how Central&#x27;s SOS works on iPhone and Android</title>
+<title>SOS emergency app: Central&#x27;s panic button for iPhone and Android</title>
 <meta name="description" content="Central&#x27;s SOS sends location, battery and a 30-second video to your emergency contacts. How to trigger it on iPhone and Android and how many contacts you can add.">
 <link rel="canonical" href="https://getcentral.net/en/sos-emergency-app.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -20,15 +20,15 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:url" content="https://getcentral.net/en/sos-emergency-app.html">
-<meta property="og:title" content="SOS emergency app: how Central&#x27;s SOS works on iPhone and Android">
+<meta property="og:title" content="SOS emergency app: Central&#x27;s panic button for iPhone and Android">
 <meta property="og:description" content="Central&#x27;s SOS sends location, battery and a 30-second video to your emergency contacts. How to trigger it on iPhone and Android and how many contacts you can add.">
 <meta property="og:image" content="https://getcentral.net/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Central SOS screen with the emergency button and contacts">
-<meta property="article:modified_time" content="2026-11-24">
+<meta property="article:modified_time" content="2026-12-18">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SOS emergency app: how Central&#x27;s SOS works on iPhone and Android">
+<meta name="twitter:title" content="SOS emergency app: Central&#x27;s panic button for iPhone and Android">
 <meta name="twitter:description" content="Central&#x27;s SOS sends location, battery and a 30-second video to your emergency contacts. How to trigger it on iPhone and Android and how many contacts you can add.">
 <meta name="twitter:image" content="https://getcentral.net/assets/og-image.jpg">
 
@@ -46,11 +46,14 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "WebPage",
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
    "@id": "https://getcentral.net/en/sos-emergency-app.html#webpage",
    "url": "https://getcentral.net/en/sos-emergency-app.html",
    "name": "Central's SOS: how it works and when to use it",
-   "headline": "SOS emergency app: how Central's SOS works on iPhone and Android",
+   "headline": "SOS emergency app: Central's panic button for iPhone and Android",
    "description": "Central's SOS sends location, battery and a 30-second video to your emergency contacts. How to trigger it on iPhone and Android and how many contacts you can add.",
    "inLanguage": "en",
    "isPartOf": {
@@ -63,10 +66,52 @@
     "@id": "https://getcentral.net/#org"
    },
    "primaryImageOfPage": "https://getcentral.net/assets/funzioni/sos.webp",
-   "dateModified": "2026-11-24",
+   "dateModified": "2026-12-18",
    "breadcrumb": {
     "@id": "https://getcentral.net/en/sos-emergency-app.html#breadcrumb"
-   }
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Central's SOS call 112?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It alerts your emergency contacts and prompts them to call 112. To call emergency services, use your phone or the system's Emergency SOS."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who receives my location?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only the emergency contacts you chose, the email contacts added with Premium and, if you belong to a company that uses Central and you accepted, its supervisors. Nobody else."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Central's SOS free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. SOS with location, battery and video is free, with 2 emergency contacts. Plus goes up to 5 contacts, Premium to unlimited contacts and adds email alerts for people without Central."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can people without Central receive my SOS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with Premium: up to 5 people without the app get an email with a link to your location, valid for 24 hours. Other emergency contacts need Central."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does SOS work when the app is closed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, from the Quick Settings tile on Android and from Siri or Control Center on iPhone. Location permission is needed to include coordinates."
+     }
+    }
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -148,6 +193,7 @@
       <a href="/en/sos-emergency-app.html" aria-current="page">SOS</a>
       <a href="/en/encrypted-chat.html">Encrypted chat</a>
       <a href="/en/family-safety.html">Family</a>
+      <a href="/en/safe-zones.html">Safe zones</a>
       <a href="/en/central-city.html">Central City</a>
       <a href="/en/faq.html">FAQ</a>
       <a href="/en/aziende.html">Business</a>
@@ -173,7 +219,7 @@
         <a class="btn-primary" href="https://apps.apple.com/app/id6826663138" target="_blank" rel="noopener">Download for iPhone</a>
         <a class="btn-primary" href="https://play.google.com/store/apps/details?id=net.getcentral.central" target="_blank" rel="noopener">Download for Android</a>
       </div>
-      <p class="updated">Updated on <time datetime="2026-11-24">24 November 2026</time></p>
+      <p class="updated">Updated on <time datetime="2026-12-18">18 December 2026</time></p>
     </div>
     <div class="hero-visual">
       <img src="/assets/funzioni/sos.webp" width="480" height="960" alt="Central SOS screen with the emergency button and contacts" fetchpriority="high">
@@ -217,7 +263,14 @@
     <p>Central does not use volume-button press sequences. On many Android phones the system never passes those keys to apps, so the trigger would be unreliable: quick activation uses the Quick Settings tile instead, which works on every device.</p>
 
     <h2>How many emergency contacts you can have</h2>
-    <p>The free plan allows 2 emergency contacts, Plus up to 5 and Premium unlimited. Each contact is notified when you choose them and needs Central to receive the alert. Your profile always shows who receives your SOS, and you can change it at any time.</p>
+    <p>The free plan allows 2 emergency contacts, Plus up to 5 and Premium unlimited. Each contact is notified when you choose them and receives the alert in the Central app. Your profile always shows who receives your SOS, and you can change it at any time.</p>
+
+    <h3>Alerting people who don't use Central</h3>
+    <p>With Premium you can add up to 5 contacts who do not use Central, by their email address. When an SOS starts, they automatically get an email with a link to your location, with nothing extra for you to do. The link stops working after 24 hours or when you close the SOS, and the data is fully deleted after 7 days. There is no SOS by text message.</p>
+
+    <h2>A panic button, not just a call</h2>
+    <p>People looking for an SOS button app usually want two things: to raise the alarm in a second, even without unlocking the phone, and to know it reaches the right people with useful information. In Central the button is in the app, but SOS also starts by voice (Siri), from Control Center on iPhone and from the Quick Settings tile on Android. Whoever receives it gets, in a single message, where you are, how much battery you have left and, from the app, what is happening in the video.</p>
+    <p>For situations you can plan for, there are tools that need no button at all: <a href="/en/family-safety.html">Safe Trip</a> alerts your followers if you do not arrive on time, the "I'm OK" check-in if you miss a confirmation, and <a href="/en/safe-zones.html">safe zones</a> when you leave or get home.</p>
 
     <h2>When there is no network</h2>
     <p>Without a connection no app can send anything. Central, however, never drops an SOS silently: it retries several times over a few minutes with growing intervals, and if the app is closed before it succeeds, it resends when the app reopens. If the video slows things down, later attempts go out without it, because getting the alert and location through matters more.</p>
@@ -233,10 +286,12 @@
     <h2>Quick questions</h2>
     <div class="faq">
       <details><summary>Does Central's SOS call 112?</summary><p>No. It alerts your emergency contacts and prompts them to call 112. To call emergency services, use your phone or the system's Emergency SOS.</p></details>
-      <details><summary>Who receives my location?</summary><p>Only the emergency contacts you chose and, if you belong to a company that uses Central and you accepted, its supervisors. Nobody else.</p></details>
+      <details><summary>Who receives my location?</summary><p>Only the emergency contacts you chose, the email contacts added with Premium and, if you belong to a company that uses Central and you accepted, its supervisors. Nobody else.</p></details>
+      <details><summary>Is Central's SOS free?</summary><p>Yes. SOS with location, battery and video is free, with 2 emergency contacts. Plus goes up to 5 contacts, Premium to unlimited contacts and adds email alerts for people without Central.</p></details>
+      <details><summary>Can people without Central receive my SOS?</summary><p>Yes, with Premium: up to 5 people without the app get an email with a link to your location, valid for 24 hours. Other emergency contacts need Central.</p></details>
       <details><summary>Does SOS work when the app is closed?</summary><p>Yes, from the Quick Settings tile on Android and from Siri or Control Center on iPhone. Location permission is needed to include coordinates.</p></details>
     </div>
-    <p class="see-also">See also: <a href="/en/family-safety.html">family safety</a> · <a href="/en/features.html">all features</a> · <a href="/en/faq.html">FAQ</a></p>
+    <p class="see-also">See also: <a href="/en/safe-zones.html">safe zones</a> · <a href="/en/family-safety.html">family safety</a> · <a href="/en/features.html">all features</a> · <a href="/en/faq.html">FAQ</a></p>
   </div>
 </section>
 
@@ -268,13 +323,13 @@
       <a href="https://apps.apple.com/app/id6826663138" target="_blank" rel="noopener">App Store</a>
       <a href="https://play.google.com/store/apps/details?id=net.getcentral.central" target="_blank" rel="noopener">Google Play</a>
     </nav>
-    <p class="guide-links">Guides: <a href="/en/features.html">All features</a> · <a href="/en/sos-emergency-app.html">SOS emergency app</a> · <a href="/en/encrypted-chat.html">Encrypted chat</a> · <a href="/en/family-safety.html">Family safety</a> · <a href="/en/central-city.html">Central City</a> · <a href="/en/faq.html">FAQ</a> · <a href="/en/compare.html">Comparisons</a> · <a href="/en/guides/">Guides</a></p>
+    <p class="guide-links">Guides: <a href="/en/features.html">All features</a> · <a href="/en/sos-emergency-app.html">SOS emergency app</a> · <a href="/en/encrypted-chat.html">Encrypted chat</a> · <a href="/en/family-safety.html">Family safety</a> · <a href="/en/safe-zones.html">Safe zones</a> · <a href="/en/central-city.html">Central City</a> · <a href="/en/faq.html">FAQ</a> · <a href="/en/compare.html">Comparisons</a> · <a href="/en/guides/">Guides</a></p>
   </div>
 </footer>
 <script>
 /* Contatore visite di Central: niente cookie, nessun servizio esterno. */
 (function(){try{if(navigator.doNotTrack==="1"||window.doNotTrack==="1")return;var b="https://api.getcentral.net/site/";function s(u,o){var d=JSON.stringify(o);if(navigator.sendBeacon){navigator.sendBeacon(b+u,new Blob([d],{type:"text/plain"}));}else{fetch(b+u,{method:"POST",body:d,keepalive:true,mode:"no-cors"});}}var q=new URLSearchParams(location.search);s("hit",{path:location.pathname,referrer:document.referrer,utm_source:q.get("utm_source"),utm_campaign:q.get("utm_campaign")});document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.href,k=h.indexOf("apps.apple.com/")>=0&&h.indexOf("id6826663138")>=0?"ios":h.indexOf("play.google.com/")>=0&&h.indexOf("net.getcentral.central")>=0?"android":"";if(k)s("event",{event:"store",store:k,path:location.pathname});},true);}catch(e){}})();
 </script>
-<script src="/assets/menu.js?v=3" defer></script>
+<script src="/assets/menu.js?v=4" defer></script>
 </body>
 </html>

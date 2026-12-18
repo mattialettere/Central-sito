@@ -1,0 +1,74 @@
+    <div class="answer">
+      <p><strong>In short:</strong> Central's safe zones are agreed areas, such as home, school or a workplace. When the person leaves the zone or comes back, whoever follows them gets a notification. Between those two moments nobody sees where they are: there is no always-on map. Zones use the phone's built-in geofencing, without keeping GPS on all the time, and they only start when both people agree. The free plan includes one zone, Plus three, Premium unlimited.</p>
+    </div>
+
+    <h2>What a safe zone (geofence) is</h2>
+    <p>A safe zone is a circle on the map with a name, a centre and a radius: "Home", "School", "Office". The technical name is <em>geofence</em>, a virtual fence. The phone of the person being followed knows where the boundary is and reports when it is crossed.</p>
+    <p>It is the simplest way to get an arrival and departure notification for home without asking anyone to share their location all day. A parent only needs to know their child has left school; someone caring for an older relative only needs to know they are back home. The rest of the day stays private.</p>
+
+    <h2>How it works in Central, step by step</h2>
+    <ol>
+      <li><strong>Link.</strong> One person asks to follow another. Nobody can be followed without accepting the invitation.</li>
+      <li><strong>Zone proposal.</strong> Either person picks a point on the map, names the area and sets its radius, from 100 metres to 5 kilometres.</li>
+      <li><strong>Agreement.</strong> The other person receives the proposal and accepts or declines it. The zone only becomes active after a yes. To move or enlarge it, you send a new proposal, which has to be accepted again.</li>
+      <li><strong>Alerts.</strong> When the followed person's phone leaves the area, the follower gets "left Home"; when it comes back, "is back in Home". The events also appear in the safety log.</li>
+    </ol>
+    <p>You can have several areas for the same person, each with its own name and its own agreement: home, school and the gym can all coexist.</p>
+
+    <h2>Why the radius starts at 100 metres</h2>
+    <p>In cities and indoors, GPS can be off by tens of metres. With a boundary that is too tight, a person sitting at home would seem to leave and come back over and over, triggering a stream of false alarms. For a home or a school, a radius of 150-300 metres usually works best; for a large work site you can go up to 5 kilometres.</p>
+
+    <h2>System geofencing, not GPS always on</h2>
+    <p>Central does not poll the phone's location at fixed intervals and does not send it to the server to check whether you are inside or outside. It registers the zones with the iOS and Android geofencing service, which watches them together with every other app's zones, using cell towers, Wi-Fi and GPS when needed. The phone only notifies Central when you cross a boundary.</p>
+    <p>The trade-off: the operating system decides the timing, so an alert can arrive a few minutes late, especially if the phone has been still for a while or is in battery saver mode. For a journey where minutes matter, use <a href="/en/family-safety.html">Safe Trip</a>, which follows the route until arrival.</p>
+
+    <h2>Permissions you need</h2>
+    <ul>
+      <li><strong>iPhone</strong>: location set to "Always" with "Precise Location" on. Without both, iOS does not watch zones while the app is closed.</li>
+      <li><strong>Android</strong>: location set to "Allow all the time" (background access) and precise location.</li>
+    </ul>
+    <p>If the followed person's phone cannot watch the zone, for example because a permission was removed or location services were turned off, Central tells them right away. If it stays that way for a few hours, it also tells the follower that the zone is not being watched, so nobody relies on a check that is not happening.</p>
+
+    <h2>Privacy: what your follower sees</h2>
+    <ul>
+      <li>They see the agreed zones and the leave and return alerts. They do not see a map of your movements.</li>
+      <li>When you leave, the phone also reports the point where it detected the exit, which helps if the departure was unexpected.</li>
+      <li>Zone events are deleted from the server after 3 days.</li>
+      <li>Nobody can create or move a zone alone, and the followed person can disconnect with one tap at any time.</li>
+      <li>Central has no ads and does not sell or share your data.</li>
+    </ul>
+
+    <h2>Examples</h2>
+    <ul>
+      <li><strong>Kids and school</strong>: a "School" zone and a "Home" zone. The parent knows when their child leaves school and gets home, without following them along the way.</li>
+      <li><strong>An older parent</strong>: a zone around the house shows when they go out and when they are back. Together with the <a href="/en/guides/elderly-parent-living-alone.html">"I'm OK" check-in</a>, it covers the day of someone who lives alone.</li>
+      <li><strong>Partners or housemates</strong>: a "Home" zone to know when the other person got back in the evening.</li>
+      <li><strong>Work</strong>: a site or service area for people who <a href="/en/guides/lone-worker-safety.html">work alone</a>. <a href="/en/aziende.html">Businesses</a> can manage zones from the web dashboard.</li>
+    </ul>
+
+    <h2>Arrival alert from the chat</h2>
+    <p>For a one-off arrival, without setting up a permanent zone, recent versions of the app include "Let me know when you arrive" in private chats: the traveller picks the destination and, when they get there, the other person receives a message. The check runs on the phone and no coordinates are sent to the server.</p>
+
+    <h2>Free, Plus and Premium</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col">Plus</th><th scope="col">Premium</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Safe zones</th><td>1</td><td>3</td><td>Unlimited</td></tr>
+        <tr><th scope="row">People who follow you</th><td>2</td><td>5</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Draw zones from a computer (web dashboard)</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Subscriptions are activated in the app, only through the App Store and Google Play.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Can I get a notification when my child leaves or gets home?</summary><p>Yes. Set up a "Home" zone together in Central: you get an alert when they leave the area and when they come back. Your child has to accept both the link and the zone.</p></details>
+      <details><summary>Do safe zones drain the battery?</summary><p>They use iOS and Android geofencing, which the system manages for all apps together, without keeping GPS on all the time. We do not publish consumption figures, because they depend on the phone and how it is used.</p></details>
+      <details><summary>Can my follower always see where I am?</summary><p>No. They only get leave and return alerts for the agreed zones. Between alerts your location is not shared.</p></details>
+      <details><summary>Can I set up a safe zone without the other person knowing?</summary><p>No. Every zone has to be proposed and accepted by the other person, who can also disconnect at any time.</p></details>
+      <details><summary>Do zones work between iPhone and Android?</summary><p>Yes: a parent on iPhone can follow a child on Android and the other way round.</p></details>
+      <details><summary>Are safe zones free?</summary><p>One zone is free. Plus allows 3, Premium unlimited.</p></details>
+    </div>
+    <p class="see-also">See also: <a href="/en/family-safety.html">family location sharing without constant tracking</a> · <a href="/en/central-vs-life360.html">Central vs Life360</a> · <a href="/en/sos-emergency-app.html">SOS emergency app</a> · <a href="/en/features.html">all features</a></p>

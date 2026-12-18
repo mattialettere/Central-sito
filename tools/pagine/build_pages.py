@@ -77,10 +77,11 @@ PAGES = [
     },
     {
         "key": "sos",
+        "aggiornato": "2026-12-18", "faq": True,
         "it": {
             "path": "/app-sos-emergenza.html",
             "nav": "App SOS per le emergenze",
-            "title": "App SOS per emergenze: come funziona l'SOS di Central",
+            "title": "App SOS per emergenze: il pulsante SOS di Central per iPhone e Android",
             "desc": "L'SOS di Central invia posizione, batteria e un video di 30 secondi ai contatti di emergenza. Come attivarlo su iPhone e Android e quanti contatti puoi avere.",
             "eyebrow": "SOS ed emergenze",
             "h1": "L'SOS di Central: <em>come funziona</em> e quando usarlo",
@@ -91,7 +92,7 @@ PAGES = [
         "en": {
             "path": "/en/sos-emergency-app.html",
             "nav": "SOS emergency app",
-            "title": "SOS emergency app: how Central's SOS works on iPhone and Android",
+            "title": "SOS emergency app: Central's panic button for iPhone and Android",
             "desc": "Central's SOS sends location, battery and a 30-second video to your emergency contacts. How to trigger it on iPhone and Android and how many contacts you can add.",
             "eyebrow": "SOS and emergencies",
             "h1": "Central's SOS: <em>how it works</em> and when to use it",
@@ -128,13 +129,14 @@ PAGES = [
     },
     {
         "key": "famiglia",
+        "aggiornato": "2026-12-18",
         "it": {
             "path": "/sicurezza-famiglia.html",
             "nav": "Sicurezza della famiglia",
-            "title": "Sicurezza della famiglia senza tracciamento continuo | Central",
-            "desc": "Proteggere la famiglia senza controllarla di continuo: check-in, Viaggia sicuro, zone sicure e SOS. Central, l'alternativa europea e privata a Life360.",
+            "title": "App di localizzazione familiare senza tracciamento continuo | Central",
+            "desc": "App di sicurezza familiare con posizione solo quando serve: Viaggia sicuro, zone sicure, check-in e SOS, senza mappa sempre accesa. L'alternativa privata a Life360.",
             "eyebrow": "Famiglia e posizione",
-            "h1": "Sicurezza della famiglia, <em>senza tracciamento continuo</em>",
+            "h1": "Localizzazione familiare <em>senza tracciamento continuo</em>",
             "lead": "Molte app per la famiglia mostrano a tutti dove si trovano tutti, sempre. Central parte da un'idea diversa: la posizione si condivide quando c'è un motivo, con persone scelte, e chi è seguito lo sa e può dire di no.",
             "img": "/assets/funzioni/viaggio.webp",
             "img_alt": "Viaggia sicuro di Central: tragitto sulla mappa e orario di arrivo previsto",
@@ -142,13 +144,39 @@ PAGES = [
         "en": {
             "path": "/en/family-safety.html",
             "nav": "Family safety",
-            "title": "Family safety app without constant tracking | Central",
-            "desc": "Keep your family safe without watching them all the time: check-in, Safe Trip, safe zones and SOS. Central, the private European alternative to Life360.",
+            "title": "Family locator app without constant tracking | Central",
+            "desc": "A family safety app that shares location only when it matters: Safe Trip, safe zones, check-in and SOS, with no always-on map. The private Life360 alternative.",
             "eyebrow": "Family and location",
-            "h1": "Family safety, <em>without constant tracking</em>",
+            "h1": "Family location sharing <em>without constant tracking</em>",
             "lead": "Many family apps show everyone where everyone is, all the time. Central starts from a different idea: location is shared when there is a reason, with people you choose, and the person being followed knows it and can say no.",
             "img": "/assets/funzioni/viaggio.webp",
             "img_alt": "Central Safe Trip: route on the map and expected arrival time",
+        },
+    },
+    {
+        "key": "zone",
+        "aggiornato": "2026-12-18", "faq": True,
+        "it": {
+            "path": "/zone-sicure.html",
+            "nav": "Zone sicure",
+            "title": "Zone sicure: notifiche di entrata e uscita da casa e scuola | Central",
+            "desc": "Perimetri di sicurezza concordati: una notifica quando un familiare esce o rientra da casa, scuola o lavoro, senza tracciamento continuo. Per iPhone e Android.",
+            "eyebrow": "Zone sicure · perimetri",
+            "h1": "Zone sicure: <em>un avviso quando esce e quando rientra</em>",
+            "lead": "Casa, scuola, lavoro: con un perimetro concordato sai quando una persona cara esce o arriva, senza vedere i suoi spostamenti per il resto della giornata. Ecco come funzionano le zone sicure di Central, cosa serve e cosa vede chi segue.",
+            "img": "/assets/funzioni/perimetri.webp",
+            "img_alt": "Zona sicura di Central: perimetro sulla mappa con avvisi di uscita e rientro",
+        },
+        "en": {
+            "path": "/en/safe-zones.html",
+            "nav": "Safe zones",
+            "title": "Safe zones: leave and arrive alerts for home and school | Central",
+            "desc": "Agreed geofences: get a notification when a family member leaves or arrives at home, school or work, without constant tracking. Uses iPhone and Android geofencing.",
+            "eyebrow": "Safe zones · geofences",
+            "h1": "Safe zones: <em>an alert when they leave and when they're back</em>",
+            "lead": "Home, school, work: with an agreed zone you know when someone you care about leaves or arrives, without seeing their movements for the rest of the day. Here is how Central's safe zones work, what they need and what your follower sees.",
+            "img": "/assets/funzioni/perimetri.webp",
+            "img_alt": "Central safe zone: an area on the map with leave and return alerts",
         },
     },
     {
@@ -217,22 +245,22 @@ PAGES += [
         "it": {
             "path": "/confronti.html",
             "nav": "Confronti",
-            "title": "Alternative a WhatsApp, Telegram e Signal: confronto con Central",
+            "title": "Alternative a WhatsApp, Telegram, Signal e Life360 | Central",
             "desc": "Central confrontata con WhatsApp, Telegram e Signal: chat cifrata, pubblicità, numero di telefono, SOS, Viaggia sicuro e zone sicure. Dove vince e dove no.",
             "eyebrow": "Confronti",
-            "h1": "Central, WhatsApp, Telegram e Signal: <em>il confronto onesto</em>",
-            "lead": "Tre app di messaggistica famose e una che aggiunge la sicurezza delle persone. Ecco cosa fa ciascuna, voce per voce, con i punti in cui Central vince e quelli in cui resta indietro.",
+            "h1": "Central, WhatsApp, Telegram, Signal e Life360: <em>il confronto voce per voce</em>",
+            "lead": "Tre app di messaggistica famose e una che aggiunge la sicurezza delle persone. Ecco cosa fa ciascuna, voce per voce, con i punti in cui Central vince e quelli in cui resta indietro. In più, il confronto con Life360 per la sicurezza della famiglia.",
             "img": "/assets/funzioni/chat.webp",
             "img_alt": "Chat cifrata end-to-end di Central",
         },
         "en": {
             "path": "/en/compare.html",
             "nav": "Comparisons",
-            "title": "WhatsApp, Telegram and Signal alternatives: compared with Central",
+            "title": "WhatsApp, Telegram, Signal and Life360 alternatives | Central",
             "desc": "Central compared with WhatsApp, Telegram and Signal: encrypted chat, ads, phone number, SOS, Safe Trip and safe zones. Where it wins and where it doesn't.",
             "eyebrow": "Comparisons",
-            "h1": "Central, WhatsApp, Telegram and Signal: <em>an honest comparison</em>",
-            "lead": "Three well-known messaging apps and one that adds people's safety. Here is what each one does, point by point, with where Central wins and where it falls short.",
+            "h1": "Central, WhatsApp, Telegram, Signal and Life360: <em>compared point by point</em>",
+            "lead": "Three well-known messaging apps and one that adds people's safety. Here is what each one does, point by point, with where Central wins and where it falls short. Plus a comparison with Life360 for family safety.",
             "img": "/assets/funzioni/chat.webp",
             "img_alt": "Central end-to-end encrypted chat",
         },
@@ -244,7 +272,7 @@ PAGES += [
             "path": "/alternativa-whatsapp.html",
             "nav": "Alternativa a WhatsApp",
             "title": "Alternativa a WhatsApp senza pubblicità: Central a confronto",
-            "desc": "Cerchi un'alternativa a WhatsApp? Central: chat cifrata end-to-end, niente pubblicità, niente numero di telefono, più SOS e Viaggia sicuro. Confronto onesto.",
+            "desc": "Cerchi un'alternativa a WhatsApp? Central: chat cifrata end-to-end, niente pubblicità, niente numero di telefono, più SOS e Viaggia sicuro. Il confronto voce per voce.",
             "eyebrow": "Central e WhatsApp",
             "h1": "Un'alternativa a WhatsApp <em>senza pubblicità</em> e con l'SOS",
             "lead": "WhatsApp è comodo perché lo usano tutti. Se però per la famiglia e gli amici stretti vuoi una chat cifrata senza annunci e senza dare il numero di telefono, che sappia anche avvisare qualcuno quando hai bisogno, ecco come si confronta Central.",
@@ -255,7 +283,7 @@ PAGES += [
             "path": "/en/whatsapp-alternative.html",
             "nav": "WhatsApp alternative",
             "title": "An ad-free WhatsApp alternative: Central compared",
-            "desc": "Looking for a WhatsApp alternative? Central: end-to-end encrypted chat, no ads, no phone number, plus SOS and Safe Trip. An honest comparison.",
+            "desc": "Looking for a WhatsApp alternative? Central: end-to-end encrypted chat, no ads, no phone number, plus SOS and Safe Trip. A point-by-point comparison.",
             "eyebrow": "Central vs WhatsApp",
             "h1": "A WhatsApp alternative <em>with no ads</em> and a real SOS",
             "lead": "WhatsApp is convenient because everyone uses it. But if, for family and close friends, you want an encrypted chat with no ads and no phone number, one that can also alert someone when you need help, here is how Central compares.",
@@ -315,6 +343,32 @@ PAGES += [
             "img_alt": "Central Safe Trip: route on the map and expected arrival time",
         },
     },
+    {
+        "key": "vs-life360",
+        "aggiornato": "2026-12-18", "parent": CONFRONTI_PARENT, "footer": False, "faq": True,
+        "it": {
+            "path": "/central-vs-life360.html",
+            "nav": "Central e Life360",
+            "title": "Central vs Life360: alternativa a Life360 più attenta alla privacy",
+            "desc": "Central e Life360 a confronto: posizione solo quando serve invece della mappa continua, niente pubblicità, chat cifrata, SOS e zone sicure. Dove vince ciascuna.",
+            "eyebrow": "Central e Life360",
+            "h1": "Central vs Life360: <em>l'alternativa senza mappa sempre accesa</em>",
+            "lead": "Life360 mostra a tutta la famiglia dove sono tutti, sempre. Central avvisa solo quando conta: un arrivo, un'uscita da una zona, una richiesta di aiuto. Ecco il confronto voce per voce, con i punti in cui Life360 resta più avanti.",
+            "img": "/assets/funzioni/viaggio.webp",
+            "img_alt": "Viaggia sicuro di Central: tragitto sulla mappa e orario di arrivo previsto",
+        },
+        "en": {
+            "path": "/en/central-vs-life360.html",
+            "nav": "Central vs Life360",
+            "title": "Central vs Life360: a privacy-first Life360 alternative",
+            "desc": "Central and Life360 compared: location only when it matters instead of a constant map, no ads, encrypted chat, SOS and safe zones. Where each one wins.",
+            "eyebrow": "Central vs Life360",
+            "h1": "Central vs Life360: <em>the alternative without an always-on map</em>",
+            "lead": "Life360 shows the whole family where everyone is, all the time. Central only alerts you when it matters: an arrival, leaving a zone, a call for help. Here is the point-by-point comparison, including where Life360 is still ahead.",
+            "img": "/assets/funzioni/viaggio.webp",
+            "img_alt": "Central Safe Trip: route on the map and expected arrival time",
+        },
+    },
 ]
 
 # Guide (articoli). Metadati in articoli.json, corpo in contenuti/<lang>/<key>.html.
@@ -328,7 +382,7 @@ T = {
     "it": {
         "home": "/", "skip": "Vai al contenuto", "brand_label": "Central, pagina iniziale",
         "nav": [("Funzioni", "/funzionalita.html"), ("SOS", "/app-sos-emergenza.html"),
-                ("Chat cifrata", "/chat-crittografata.html"), ("Famiglia", "/sicurezza-famiglia.html"), ("Central City", "/central-city.html"),
+                ("Chat cifrata", "/chat-crittografata.html"), ("Famiglia", "/sicurezza-famiglia.html"), ("Zone sicure", "/zone-sicure.html"), ("Central City", "/central-city.html"),
                 ("Domande", "/domande-frequenti.html"), ("Aziende", "/aziende.html")],
         "report": ("Segnala", "/segnala.html"), "login": ("Dashboard Login", "Registrati<br>Login", "Registrati / Login"),
         "download": "Scarica", "dl_ios": "Scarica per iPhone", "dl_android": "Scarica per Android",
@@ -342,7 +396,7 @@ T = {
     "en": {
         "home": "/en/", "skip": "Skip to content", "brand_label": "Central, home page",
         "nav": [("Features", "/en/features.html"), ("SOS", "/en/sos-emergency-app.html"),
-                ("Encrypted chat", "/en/encrypted-chat.html"), ("Family", "/en/family-safety.html"), ("Central City", "/en/central-city.html"),
+                ("Encrypted chat", "/en/encrypted-chat.html"), ("Family", "/en/family-safety.html"), ("Safe zones", "/en/safe-zones.html"), ("Central City", "/en/central-city.html"),
                 ("FAQ", "/en/faq.html"), ("Business", "/en/aziende.html")],
         "report": ("Report", "/en/segnala.html"), "login": ("Dashboard Login", "Sign up<br>Login", "Sign up / Login"),
         "download": "Download", "dl_ios": "Download for iPhone", "dl_android": "Download for Android",
@@ -650,7 +704,7 @@ def render(page: dict, lang: str) -> str:
 /* Contatore visite di Central: niente cookie, nessun servizio esterno. */
 (function(){{try{{if(navigator.doNotTrack==="1"||window.doNotTrack==="1")return;var b="https://api.getcentral.net/site/";function s(u,o){{var d=JSON.stringify(o);if(navigator.sendBeacon){{navigator.sendBeacon(b+u,new Blob([d],{{type:"text/plain"}}));}}else{{fetch(b+u,{{method:"POST",body:d,keepalive:true,mode:"no-cors"}});}}}}var q=new URLSearchParams(location.search);s("hit",{{path:location.pathname,referrer:document.referrer,utm_source:q.get("utm_source"),utm_campaign:q.get("utm_campaign")}});document.addEventListener("click",function(e){{var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.href,k=h.indexOf("apps.apple.com/")>=0&&h.indexOf("id6826663138")>=0?"ios":h.indexOf("play.google.com/")>=0&&h.indexOf("net.getcentral.central")>=0?"android":"";if(k)s("event",{{event:"store",store:k,path:location.pathname}});}},true);}}catch(e){{}}}})();
 </script>
-<script src="/assets/menu.js?v=3" defer></script>
+<script src="/assets/menu.js?v=4" defer></script>
 </body>
 </html>
 """

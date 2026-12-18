@@ -7,8 +7,8 @@
   var lang = (document.documentElement.lang || 'it').slice(0, 2);
   var p = lang === 'en' ? '/en/' : lang === 'fr' ? '/fr/' : '/';
   var T = {
-    it: { menu: 'Menu', close: 'Chiudi', home: 'Home', sos: 'SOS ed emergenze', chat: 'Chat crittografata', faq: 'Domande frequenti', g: 'Guide', f: 'Funzioni', s: 'Sicurezza', v: 'Video', b: 'Aziende', r: 'Segnala un problema', pr: 'Privacy', login: 'Dashboard Login', dlI: 'Scarica per iPhone', dlA: 'Scarica per Android' },
-    en: { menu: 'Menu', close: 'Close', home: 'Home', sos: 'SOS and emergencies', chat: 'Encrypted chat', faq: 'FAQ', g: 'Guides', f: 'Features', s: 'Safety', v: 'Video', b: 'Business', r: 'Report a problem', pr: 'Privacy', login: 'Dashboard Login', dlI: 'Download for iPhone', dlA: 'Download for Android' },
+    it: { menu: 'Menu', close: 'Chiudi', home: 'Home', sos: 'SOS ed emergenze', z: 'Zone sicure', chat: 'Chat crittografata', faq: 'Domande frequenti', g: 'Guide', f: 'Funzioni', s: 'Sicurezza', v: 'Video', b: 'Aziende', r: 'Segnala un problema', pr: 'Privacy', login: 'Dashboard Login', dlI: 'Scarica per iPhone', dlA: 'Scarica per Android' },
+    en: { menu: 'Menu', close: 'Close', home: 'Home', sos: 'SOS and emergencies', z: 'Safe zones', chat: 'Encrypted chat', faq: 'FAQ', g: 'Guides', f: 'Features', s: 'Safety', v: 'Video', b: 'Business', r: 'Report a problem', pr: 'Privacy', login: 'Dashboard Login', dlI: 'Download for iPhone', dlA: 'Download for Android' },
     fr: { menu: 'Menu', close: 'Fermer', home: 'Accueil', f: 'Fonctions', s: 'Sécurité', v: 'Vidéo', b: 'Entreprises', r: 'Signaler un problème', pr: 'Confidentialité', login: 'Tableau de bord', dlI: 'Télécharger pour iPhone', dlA: 'Télécharger pour Android' }
   }[lang] || null;
   if (!T) return;
@@ -20,11 +20,11 @@
   // chi cerca su Google e per i motori AI); in francese le pagine dedicate
   // non esistono ancora, quindi restano le sezioni della home.
   var voci = {
-    it: [[T.home, '/'], [T.f, '/funzionalita.html'], [T.s, '/sicurezza-famiglia.html'], [T.sos, '/app-sos-emergenza.html'],
+    it: [[T.home, '/'], [T.f, '/funzionalita.html'], [T.s, '/sicurezza-famiglia.html'], [T.sos, '/app-sos-emergenza.html'], [T.z, '/zone-sicure.html'],
       [T.chat, '/chat-crittografata.html'], ['Central City', '/central-city.html'], [T.v, '/#video'],
       [T.b, '/aziende.html'], ['White label', '/white-label.html'], null,
       [T.faq, '/domande-frequenti.html'], [T.g, '/guide/'], null],
-    en: [[T.home, '/en/'], [T.f, '/en/features.html'], [T.s, '/en/family-safety.html'], [T.sos, '/en/sos-emergency-app.html'],
+    en: [[T.home, '/en/'], [T.f, '/en/features.html'], [T.s, '/en/family-safety.html'], [T.sos, '/en/sos-emergency-app.html'], [T.z, '/en/safe-zones.html'],
       [T.chat, '/en/encrypted-chat.html'], ['Central City', '/en/central-city.html'], [T.v, '/en/#video'],
       [T.b, '/en/aziende.html'], ['White label', '/en/white-label.html'], null,
       [T.faq, '/en/faq.html'], [T.g, '/en/guides/'], null]
