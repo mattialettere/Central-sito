@@ -11,6 +11,7 @@
 /* La home ha piu' voci nel menu: si nascondono prima che vadano a capo */
 /* gap e corpo un po' piu' stretti per far stare sei voci + selettore */
 .site-nav-wide .nav-links{gap:16px}.site-nav-wide .nav-links a{font-size:14px}
+@media (max-width:1280px){.site-nav-wide .nav-links{gap:12px}}
 .site-nav .nav-links a{white-space:nowrap}
 .site-nav .brand{flex:none}
 @media (max-width:420px){.site-nav .nav-actions{gap:5px}.site-nav .nav-cta,.site-nav .nav-cta-alt,.site-nav .nav-report{padding:8px 8px}}

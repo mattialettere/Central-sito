@@ -25,7 +25,7 @@
     <p>Call audio travels encrypted between the two phones with DTLS-SRTP, the WebRTC standard. When a relay server (TURN) is needed, it carries the encrypted audio without being able to listen to it.</p>
 
     <h2>What encryption does not cover</h2>
-    <p>We prefer to say this plainly, because promising "absolute security" is not honest for any app.</p>
+    <p>We prefer to say this plainly, because promising "absolute security" is not credible for any app.</p>
     <ul>
       <li><strong>Metadata</strong>: the server knows who is in touch with whom, when messages are sent and how large they are. It needs this to deliver them.</li>
       <li><strong>Forward secrecy has exceptions</strong>: messages exchanged with old versions of the app, or before the update, use keys that don't change; polls, reactions, scheduled messages and whiteboards still use the previous encryption; someone who obtained your account key (or the backup and the recovery phrase) together with the server's data could read the history kept in the encrypted backup.</li>
