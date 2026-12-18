@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@emailjs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.getcentral.net https://api.emailjs.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Scarica Central · Download Central</title>
+<meta name="description" content="Apre App Store su iPhone e Google Play su Android. Opens the App Store on iPhone and Google Play on Android.">
+<link rel="canonical" href="https://getcentral.net/">
+<meta name="theme-color" content="#EA5B2E">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
+/* Pagina del QR code: chi la apre dal telefono finisce subito sullo store
+   del suo sistema. Il passaggio si conta come click allo store (POST
+   /site/event, pagina /app/), cosi' le scansioni del QR si vedono nella
+   scheda "Visite sito". Niente cookie; con Do Not Track non si conta nulla
+   ma il rimando allo store funziona lo stesso. */
+(function(){
+  var APPS="https://apps.apple.com/app/id6826663138";
+  var PLAY="https://play.google.com/store/apps/details?id=net.getcentral.central";
+  var ua=navigator.userAgent||"";
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
+  var dest=ios?APPS:android?PLAY:"";
+  var dnt=navigator.doNotTrack==="1"||window.doNotTrack==="1";
+  var b="https://api.getcentral.net/site/";
+  function s(u,o){try{var d=JSON.stringify(o);if(navigator.sendBeacon){navigator.sendBeacon(b+u,new Blob([d],{type:"text/plain"}));}else{fetch(b+u,{method:"POST",body:d,keepalive:true,mode:"no-cors"});}}catch(e){}}
+  if(!dnt){
+    var q=new URLSearchParams(location.search);
+    s("hit",{path:location.pathname,referrer:document.referrer,utm_source:q.get("utm_source"),utm_campaign:q.get("utm_campaign")});
+  }
+  if(!dest)return;
+  document.documentElement.className="va-allo-store";
+  // Il click prende la provenienza della visita: il conteggio parte un
+  // attimo dopo la visita e lo store si apre subito dopo.
+  setTimeout(function(){
+    if(!dnt)s("event",{event:"store",store:ios?"ios":"android",path:location.pathname});
+    setTimeout(function(){location.replace(dest);},120);
+  },250);
+})();
+</script>
+<style>
+.box{max-width:520px;margin:12vh auto 0;padding:36px 28px;text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:28px}
+.box img.logo{width:64px;height:64px;border-radius:18px;margin:0 auto 16px}
+.box h1{font-size:30px;margin-bottom:10px}
+.box p{color:var(--ink-soft)}
+.box .store-badges{justify-content:center;margin-top:22px}
+.va-allo-store .solo-pc{display:none}
+html:not(.va-allo-store) .attesa{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="box">
+    <img class="logo" src="/assets/central-logo.png" alt="" width="64" height="64">
+    <h1 class="brand-font">Scarica Central</h1>
+    <p class="attesa">Apertura dello store… · Opening the store…</p>
+    <p class="solo-pc">Gratis per iPhone e Android. · Free for iPhone and Android.</p>
+    <div class="store-badges">
+      <a class="store-badge store-ios" href="https://apps.apple.com/app/id6826663138" rel="noopener"><small>Scarica su</small><strong>App Store</strong></a>
+      <a class="store-badge store-android" href="https://play.google.com/store/apps/details?id=net.getcentral.central" rel="noopener"><small>Disponibile su</small><strong>Google Play</strong></a>
+    </div>
+    <p class="solo-pc" style="margin-top:22px"><a href="/" style="text-decoration:underline">getcentral.net</a></p>
+  </div>
+</main>
+<script>
+/* Click manuale sui pulsanti (se il rimando non parte). */
+(function(){try{if(navigator.doNotTrack==="1"||window.doNotTrack==="1")return;var b="https://api.getcentral.net/site/";document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.href,k=h.indexOf("apps.apple.com/")>=0?"ios":h.indexOf("play.google.com/")>=0?"android":"";if(k&&navigator.sendBeacon)navigator.sendBeacon(b+"event",new Blob([JSON.stringify({event:"store",store:k,path:location.pathname})],{type:"text/plain"}));},true);}catch(e){}})();
+</script>
+</body>
+</html>

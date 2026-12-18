@@ -206,3 +206,39 @@ footer .guide-links a{text-decoration:underline;text-underline-offset:3px}
 
 /* Indice delle guide lunghe */
 .prose .toc{margin:20px 0 8px;font-size:15px;line-height:1.7}
+
+/* Pulsanti degli store (hero e fine pagina) + QR code per chi e' al computer.
+   Il QR porta a /app/, che apre lo store giusto sul telefono e conta la
+   scansione come click allo store. */
+.store-row{display:flex;align-items:center;gap:18px 22px;flex-wrap:wrap}
+.store-badges{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.store-badge{display:inline-flex;flex-direction:column;justify-content:center;min-width:176px;min-height:58px;padding:9px 22px;border-radius:16px;background:var(--ink);color:#fff;line-height:1.15;box-shadow:0 12px 24px -12px rgba(42,31,22,.7);border:1px solid rgba(255,255,255,.08);transition:transform .15s,box-shadow .15s}
+.store-badge small{font-size:12px;font-weight:500;opacity:.85;letter-spacing:.01em}
+.store-badge strong{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.store-badge:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(42,31,22,.75)}
+.store-badges .btn-ghost{min-height:58px}
+.store-qr{display:none;align-items:center;gap:12px;background:#fff;border:1px solid var(--card-border);border-radius:18px;padding:8px 14px 8px 8px;max-width:310px;color:var(--ink)}
+.store-qr img{width:92px;height:92px;flex:none;border-radius:8px}
+.store-qr p{font-size:13px;line-height:1.35;color:var(--ink-soft);margin:0}
+.store-qr p strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+@media (min-width:981px) and (hover:hover) and (pointer:fine){.store-qr{display:flex}}
+html[data-os="ios"] .store-qr,html[data-os="android"] .store-qr{display:none}
+/* Sul telefono il pulsante del proprio sistema viene per primo. */
+html[data-os="android"] .store-badges .store-ios{order:2}
+html[data-os="ios"] .store-badges .store-android,html[data-os="android"] .store-badges .btn-ghost,html[data-os="ios"] .store-badges .btn-ghost{order:3}
+.cta-band .store-row{justify-content:flex-end}
+.cta-band .store-qr{border-color:transparent}
+.store-free{font-size:13.5px;color:var(--ink-muted);margin-top:12px}
+@media (max-width:600px){.store-row,.store-badges{width:100%}.store-badge{min-width:0;flex:1 1 150px;padding:9px 16px}.store-badge strong{font-size:18px}.cta-band .store-row{justify-content:flex-start;width:100%}}
+@media (prefers-reduced-motion:reduce){.store-badge:hover{transform:none}}
+
+/* Collegamenti ad altre pagine del sito ("Continua a leggere") */
+.related{padding:24px 0 12px}
+.related h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:18px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.related-card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:18px 20px;transition:border-color .15s,transform .15s}
+.related-card strong{font-size:16.5px;color:var(--ink)}
+.related-card span{font-size:14px;color:var(--ink-soft);line-height:1.45}
+.related-card em{font-style:normal;font-size:14px;font-weight:650;color:var(--coral-700);margin-top:auto;padding-top:4px}
+.related-card:hover{border-color:var(--coral-400);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.related-card:hover{transform:none}}

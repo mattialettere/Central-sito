@@ -409,6 +409,97 @@ T = {
     },
 }
 
+
+# Pulsanti degli store e QR code (solo al computer, nascosto dal CSS sul
+# telefono). Il QR apre /app/, che rimanda allo store del telefono e conta la
+# scansione come click allo store. Usati anche, copiati, nelle home a mano.
+STORE_T = {
+    "it": {"a_small": "Scarica su", "g_small": "Disponibile su",
+           "qr_h": "Sei al computer?", "qr_p": "Inquadra il codice con la fotocamera del telefono: si apre lo store giusto.",
+           "qr_alt": "QR code per scaricare Central su iPhone o Android",
+           "free": "Gratis su iPhone e Android, senza numero di telefono.",
+           "related": "Continua a leggere", "more": "Leggi"},
+    "en": {"a_small": "Download on the", "g_small": "Get it on",
+           "qr_h": "On a computer?", "qr_p": "Scan the code with your phone camera to open the right store.",
+           "qr_alt": "QR code to download Central on iPhone or Android",
+           "free": "Free on iPhone and Android, no phone number needed.",
+           "related": "Keep reading", "more": "Read"},
+    "fr": {"a_small": "Télécharger dans l’", "g_small": "Disponible sur",
+           "qr_h": "Sur ordinateur ?", "qr_p": "Scannez le code avec l’appareil photo du téléphone : le bon store s’ouvre.",
+           "qr_alt": "QR code pour télécharger Central sur iPhone ou Android",
+           "free": "Gratuit sur iPhone et Android, sans numéro de téléphone.",
+           "related": "Continuer la lecture", "more": "Lire"},
+}
+
+
+def store_row(lang: str, extra: str = "", qr: bool = True) -> str:
+    """Pulsanti App Store / Google Play (+ QR al computer)."""
+    st = STORE_T[lang]
+    qr_html = (
+        f'\n        <div class="store-qr"><img src="/assets/qr-app.svg" width="92" height="92" alt="{st["qr_alt"]}" loading="lazy">'
+        f'<p><strong>{st["qr_h"]}</strong>{st["qr_p"]}</p></div>'
+    ) if qr else ""
+    return (
+        '<div class="store-row">\n'
+        '        <div class="store-badges">\n'
+        f'          <a class="store-badge store-ios" href="{APP_STORE}" target="_blank" rel="noopener"><small>{st["a_small"]}</small><strong>App Store</strong></a>\n'
+        f'          <a class="store-badge store-android" href="{PLAY}" target="_blank" rel="noopener"><small>{st["g_small"]}</small><strong>Google Play</strong></a>{extra}\n'
+        f'        </div>{qr_html}\n'
+        '      </div>'
+    )
+
+
+# Pagine collegate in fondo a ogni pagina ("Continua a leggere"): portano chi
+# legge verso le pagine vicine per argomento. Chiavi di PAGES e articoli.json;
+# quelle che non esistono in una lingua si saltano.
+RELATED = {
+    "funzionalita": ["sos", "zone", "famiglia", "vs-life360"],
+    "sos": ["zone", "famiglia", "contatti-emergenza", "cosa-dire-112"],
+    "chat": ["vs-whatsapp", "vs-signal", "chat-domande", "funzionalita"],
+    "famiglia": ["zone", "sos", "vs-life360", "anziano-solo"],
+    "zone": ["vs-life360", "famiglia", "posizione-sicura", "sos"],
+    "city": ["funzionalita", "famiglia", "mappa-condivisa", "chat"],
+    "faq": ["funzionalita", "sos", "zone", "vs-life360"],
+    "confronti": ["vs-life360", "vs-whatsapp", "vs-signal", "vs-telegram"],
+    "vs-whatsapp": ["vs-telegram", "vs-signal", "chat", "vs-life360"],
+    "vs-telegram": ["vs-whatsapp", "vs-signal", "chat", "zone"],
+    "vs-signal": ["vs-whatsapp", "vs-telegram", "chat", "sos"],
+    "vs-life360": ["zone", "famiglia", "alternativa-life360", "sos"],
+    "guide-indice": ["sos", "zone", "vs-life360", "famiglia"],
+    "contatti-emergenza": ["sos", "cosa-dire-112", "famiglia", "zone"],
+    "cosa-dire-112": ["sos", "contatti-emergenza", "allerte-telefono", "famiglia"],
+    "anziano-solo": ["famiglia", "sos", "zone", "contatti-emergenza"],
+    "rientro-sera": ["sos", "posizione-sicura", "famiglia", "zone"],
+    "chat-domande": ["chat", "vs-signal", "vs-whatsapp", "vs-telegram"],
+    "posizione-sicura": ["zone", "vs-life360", "rientro-sera", "famiglia"],
+    "lavoro-da-soli": ["sos", "rientro-sera", "zone", "contatti-emergenza"],
+    "alternativa-life360": ["vs-life360", "zone", "famiglia", "sos"],
+    "allerte-telefono": ["sos", "cosa-dire-112", "famiglia", "zone"],
+    "mappa-condivisa": ["posizione-sicura", "city", "funzionalita", "zone"],
+}
+
+
+def related_html(page: dict, lang: str) -> str:
+    per_chiave = {pg["key"]: pg for pg in PAGES + ARTICOLI}
+    st = STORE_T[lang]
+    carte = []
+    for k in RELATED.get(page["key"], []):
+        pg = per_chiave.get(k)
+        if not pg or lang not in pg or k == page["key"]:
+            continue
+        q = pg[lang]
+        carte.append(
+            f'      <a class="related-card" href="{q["path"]}"><strong>{html.escape(q["nav"])}</strong>'
+            f'<span>{html.escape(q["desc"])}</span><em>{st["more"]} →</em></a>'
+        )
+    if not carte:
+        return ""
+    return (
+        '<section class="related" aria-labelledby="related-h">\n  <div class="wrap">\n'
+        f'    <h2 id="related-h">{st["related"]}</h2>\n    <div class="related-grid">\n'
+        + "\n".join(carte) + "\n    </div>\n  </div>\n</section>\n\n"
+    )
+
 MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
            "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July",
@@ -621,6 +712,7 @@ def render(page: dict, lang: str) -> str:
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<script src="/assets/store.js"></script>
 <script type="application/ld+json">
 {jsonld(page, lang, body)}
 </script>
@@ -651,10 +743,10 @@ def render(page: dict, lang: str) -> str:
       <div class="eyebrow">{p["eyebrow"]}</div>
       <h1>{p["h1"]}</h1>
       <p class="lead">{p["lead"]}</p>
-      <div class="actions" style="margin-top:24px">
-        <a class="btn-primary" href="{APP_STORE}" target="_blank" rel="noopener">{t["dl_ios"]}</a>
-        <a class="btn-primary" href="{PLAY}" target="_blank" rel="noopener">{t["dl_android"]}</a>
+      <div style="margin-top:24px">
+      {store_row(lang)}
       </div>
+      <p class="store-free">{STORE_T[lang]["free"]}</p>
       <p class="updated">{t["updated"]} <time datetime="{page.get("aggiornato", AGGIORNATO)}">{data_leggibile(lang, page.get("aggiornato", AGGIORNATO))}</time></p>
     </div>
     <div class="hero-visual">
@@ -669,17 +761,14 @@ def render(page: dict, lang: str) -> str:
   </div>
 </section>
 
-<section id="scarica" style="padding-top:20px">
+{related_html(page, lang)}<section id="scarica" style="padding-top:20px">
   <div class="wrap">
     <div class="cta-band">
       <div>
         <h2>{t["cta_h"]}</h2>
         <p>{t["cta_p"]}</p>
       </div>
-      <div class="actions">
-        <a class="btn-white" href="{APP_STORE}" target="_blank" rel="noopener">{t["store_a"]}</a>
-        <a class="btn-white" href="{PLAY}" target="_blank" rel="noopener">{t["store_g"]}</a>
-      </div>
+      {store_row(lang)}
     </div>
   </div>
 </section>
