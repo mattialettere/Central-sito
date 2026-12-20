@@ -52,11 +52,12 @@ AGGIORNATO = "2026-11-24"
 PAGES = [
     {
         "key": "funzionalita",
+        "aggiornato": "2026-12-20", "faq": True,
         "it": {
             "path": "/funzionalita.html",
             "nav": "Tutte le funzioni",
-            "title": "Funzionalità di Central: chat cifrata, SOS, Viaggia sicuro e community",
-            "desc": "Tutte le funzioni di Central per iPhone e Android: chat cifrata, chiamate vocali, SOS, check-in, Viaggia sicuro, zone sicure e community. Cosa è gratis e cosa no.",
+            "title": "Funzioni dell'app Central: chat cifrata, SOS e Viaggia sicuro gratis",
+            "desc": "Le funzioni dell'app Central per iPhone e Android: chat cifrata, chiamate vocali, SOS, check-in, Viaggia sicuro e zone sicure. Cosa è gratis e cosa aggiunge Plus.",
             "eyebrow": "Funzionalità",
             "h1": "Tutto quello che fa Central, <em>funzione per funzione</em>",
             "lead": "Central unisce tre cose che di solito stanno in app diverse: una chat privata cifrata end-to-end, strumenti di sicurezza personale e uno spazio social solo con i tuoi contatti. Qui trovi l'elenco completo, con quello che è gratis e quello che richiede un piano.",
@@ -66,8 +67,8 @@ PAGES = [
         "en": {
             "path": "/en/features.html",
             "nav": "All features",
-            "title": "Central features: encrypted chat, SOS, Safe Trip and community",
-            "desc": "Every Central feature on iPhone and Android: encrypted chat, voice calls, SOS, check-in, Safe Trip, safe zones and communities. What is free and what needs a plan.",
+            "title": "Central app features: encrypted chat, SOS and Safe Trip for free",
+            "desc": "Every Central app feature on iPhone and Android: encrypted chat, voice calls, SOS, check-in, Safe Trip and safe zones. What is free and what Plus and Premium add.",
             "eyebrow": "Features",
             "h1": "Everything Central does, <em>feature by feature</em>",
             "lead": "Central brings together three things that usually live in separate apps: a private, end-to-end encrypted chat, personal safety tools and a social space shared only with your contacts. Here is the full list, with what is free and what needs a plan.",
@@ -181,12 +182,12 @@ PAGES = [
     },
     {
         "key": "city",
-        "aggiornato": "2026-12-14", "faq": True,
+        "aggiornato": "2026-12-20", "faq": True,
         "it": {
             "path": "/central-city.html",
             "nav": "Central City",
-            "title": "Central City: gioco gratis della città, anche online dal browser",
-            "desc": "Central City è un gioco gratuito di città isometrica: arredi casa, fai lavoretti e minigiochi, coltivi l'orto e incontri gli amici. Gioca dal browser o nell'app.",
+            "title": "Central City: gioca gratis online dal browser, senza registrarti",
+            "desc": "Gioca subito a Central City, gioco gratuito di città isometrica: arredi casa, fai lavoretti e minigiochi, coltivi l'orto. Dal browser senza registrarti o nell'app.",
             "eyebrow": "Central City · il gioco",
             "h1": "Central City, <em>il gioco della città dei tuoi amici</em>",
             "lead": "Un gioco rilassante dove ognuno dei tuoi amici ha la sua casa. Arredi la tua, fai lavoretti e minigiochi per guadagnare monete e incontri le persone con cui chatti su Central. Gratis su iPhone, Android e dal browser.",
@@ -196,8 +197,8 @@ PAGES = [
         "en": {
             "path": "/en/central-city.html",
             "nav": "Central City",
-            "title": "Central City: free cozy town game, play online in your browser",
-            "desc": "Central City is a free isometric town game: furnish your home, do odd jobs and minigames, grow a garden and meet your friends. Play in your browser or in the app.",
+            "title": "Central City: free cozy town game, play online with no sign-up",
+            "desc": "Play Central City now, a free isometric cozy town game: furnish your home, do odd jobs and minigames, grow a garden. In your browser with no sign-up, or in the app.",
             "eyebrow": "Central City · the game",
             "h1": "Central City, <em>the game of your friends' town</em>",
             "lead": "A cozy game where each of your friends has a home. Furnish yours, do odd jobs and minigames to earn coins and meet the people you chat with on Central. Free on iPhone, Android and in your browser.",
@@ -267,12 +268,12 @@ PAGES += [
     },
     {
         "key": "vs-whatsapp",
-        "aggiornato": "2026-11-29", "parent": CONFRONTI_PARENT, "footer": False, "faq": True,
+        "aggiornato": "2026-12-20", "parent": CONFRONTI_PARENT, "footer": False, "faq": True,
         "it": {
             "path": "/alternativa-whatsapp.html",
             "nav": "Alternativa a WhatsApp",
-            "title": "Alternativa a WhatsApp senza pubblicità: Central a confronto",
-            "desc": "Cerchi un'alternativa a WhatsApp? Central: chat cifrata end-to-end, niente pubblicità, niente numero di telefono, più SOS e Viaggia sicuro. Il confronto voce per voce.",
+            "title": "Alternativa a WhatsApp senza pubblicità e senza numero | Central",
+            "desc": "Un'alternativa a WhatsApp per famiglia e amici: Central è gratis su iPhone e Android, con chat cifrata, niente pubblicità né numero di telefono, più SOS.",
             "eyebrow": "Central e WhatsApp",
             "h1": "Un'alternativa a WhatsApp <em>senza pubblicità</em> e con l'SOS",
             "lead": "WhatsApp è comodo perché lo usano tutti. Se però per la famiglia e gli amici stretti vuoi una chat cifrata senza annunci e senza dare il numero di telefono, che sappia anche avvisare qualcuno quando hai bisogno, ecco come si confronta Central.",
@@ -282,8 +283,8 @@ PAGES += [
         "en": {
             "path": "/en/whatsapp-alternative.html",
             "nav": "WhatsApp alternative",
-            "title": "An ad-free WhatsApp alternative: Central compared",
-            "desc": "Looking for a WhatsApp alternative? Central: end-to-end encrypted chat, no ads, no phone number, plus SOS and Safe Trip. A point-by-point comparison.",
+            "title": "WhatsApp alternative with no ads and no phone number | Central",
+            "desc": "Looking for a WhatsApp alternative for family and friends? Central is free on iPhone and Android: encrypted chat, no ads, no phone number, plus SOS. Full comparison.",
             "eyebrow": "Central vs WhatsApp",
             "h1": "A WhatsApp alternative <em>with no ads</em> and a real SOS",
             "lead": "WhatsApp is convenient because everyone uses it. But if, for family and close friends, you want an encrypted chat with no ads and no phone number, one that can also alert someone when you need help, here is how Central compares.",
@@ -319,12 +320,12 @@ PAGES += [
     },
     {
         "key": "vs-signal",
-        "aggiornato": "2026-11-29", "parent": CONFRONTI_PARENT, "footer": False, "faq": True,
+        "aggiornato": "2026-12-20", "parent": CONFRONTI_PARENT, "footer": False, "faq": True,
         "it": {
             "path": "/alternativa-signal.html",
             "nav": "Alternativa a Signal",
-            "title": "Alternativa a Signal con SOS e Viaggia sicuro | Central",
-            "desc": "Central e Signal a confronto: entrambe cifrate e senza pubblicità. Central aggiunge SOS, check-in, Viaggia sicuro e zone sicure, senza numero di telefono.",
+            "title": "Alternativa a Signal con SOS e senza numero di telefono | Central",
+            "desc": "Central e Signal a confronto: entrambe cifrate e senza pubblicità. Central aggiunge SOS e Viaggia sicuro e non chiede il numero. Gratis su iPhone e Android.",
             "eyebrow": "Central e Signal",
             "h1": "Un'alternativa a Signal che <em>pensa anche alla tua sicurezza</em>",
             "lead": "Signal è il riferimento per la privacy dei messaggi. Central parte da una chat cifrata e aggiunge gli strumenti per chiedere aiuto e sapere che chi ami è arrivato. Ecco dove ciascuna è più forte.",
@@ -334,8 +335,8 @@ PAGES += [
         "en": {
             "path": "/en/signal-alternative.html",
             "nav": "Signal alternative",
-            "title": "A Signal alternative with SOS and Safe Trip | Central",
-            "desc": "Central and Signal compared: both encrypted, both ad-free. Central adds SOS, check-in, Safe Trip and safe zones, with no phone number needed.",
+            "title": "Signal alternative with SOS and no phone number needed | Central",
+            "desc": "Central and Signal compared: both encrypted, both ad-free. Central adds SOS and Safe Trip and needs no phone number. Free on iPhone and Android.",
             "eyebrow": "Central vs Signal",
             "h1": "A Signal alternative that <em>also keeps you safe</em>",
             "lead": "Signal is the benchmark for message privacy. Central starts from an encrypted chat and adds the tools to ask for help and to know your loved ones got home. Here is where each one is stronger.",
@@ -454,9 +455,9 @@ def store_row(lang: str, extra: str = "", qr: bool = True) -> str:
 # quelle che non esistono in una lingua si saltano.
 RELATED = {
     "funzionalita": ["sos", "zone", "famiglia", "vs-life360"],
-    "sos": ["zone", "famiglia", "contatti-emergenza", "cosa-dire-112"],
+    "sos": ["zone", "rientro-sera", "contatti-emergenza", "cosa-dire-112"],
     "chat": ["vs-whatsapp", "vs-signal", "chat-domande", "funzionalita"],
-    "famiglia": ["zone", "sos", "vs-life360", "anziano-solo"],
+    "famiglia": ["zone", "rientro-sera", "vs-life360", "anziano-solo"],
     "zone": ["vs-life360", "famiglia", "posizione-sicura", "sos"],
     "city": ["funzionalita", "famiglia", "mappa-condivisa", "chat"],
     "faq": ["funzionalita", "sos", "zone", "vs-life360"],
