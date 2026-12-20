@@ -114,14 +114,14 @@
   "key": "rientro-sera",
   "kind": "article",
   "pubblicato": "2026-11-24",
-  "aggiornato": "2026-11-24",
+  "aggiornato": "2026-12-20",
   "it": {
    "path": "/guide/tornare-a-casa-da-soli-la-sera.html",
    "nav": "Tornare a casa da soli la sera",
-   "title": "Tornare a casa da soli la sera: consigli pratici e strumenti utili",
-   "desc": "Consigli concreti per rientrare da soli la sera: pianificare il percorso, avvisare qualcuno, preparare il telefono e condividere la posizione solo per il tragitto.",
+   "title": "Tornare a casa da soli la sera: 10 consigli e le app che avvisano",
+   "desc": "Come tornare a casa sicuri la sera: 10 consigli pratici, cosa fare se qualcuno ti segue e le app che avvisano chi ti aspetta se non arrivi (iPhone e Android).",
    "eyebrow": "Guida · Sicurezza personale",
-   "h1": "Tornare a casa da soli la sera: <em>prepararsi bene</em>",
+   "h1": "Tornare a casa da soli la sera: <em>10 consigli e le app giuste</em>",
    "lead": "La maggior parte dei rientri va benissimo. Qualche abitudine semplice, però, rende più tranquillo chi torna e chi aspetta.",
    "img": "/assets/funzioni/viaggio.webp",
    "img_alt": "Viaggia sicuro di Central: tragitto verso casa con orario di arrivo"
@@ -129,14 +129,15 @@
   "en": {
    "path": "/en/guides/walking-home-alone-at-night.html",
    "nav": "Getting home alone at night",
-   "title": "Getting home alone at night: practical tips and useful tools",
-   "desc": "Practical tips for getting home alone at night: plan your route, tell someone, prepare your phone and share your location only for the journey.",
+   "title": "Walking home alone at night: 10 safety tips and apps that help",
+   "desc": "How to get home safely at night: 10 practical tips, what to do if someone follows you, and apps that alert the person waiting if you don't arrive (iPhone and Android).",
    "eyebrow": "Guide · Personal safety",
-   "h1": "Getting home alone at night: <em>be prepared</em>",
+   "h1": "Walking home alone at night: <em>10 safety tips and the right apps</em>",
    "lead": "Most journeys home go perfectly well. A few simple habits make both the person travelling and the person waiting more relaxed.",
    "img": "/assets/funzioni/viaggio.webp",
    "img_alt": "Central Safe Trip: journey home with arrival time"
-  }
+  },
+  "faq": true
  },
  {
   "key": "chat-domande",
