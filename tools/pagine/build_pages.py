@@ -82,7 +82,7 @@ PAGES = [
         "it": {
             "path": "/app-sos-emergenza.html",
             "nav": "App SOS per le emergenze",
-            "title": "App SOS per emergenze: il pulsante SOS di Central per iPhone e Android",
+            "title": "App SOS gratuita per iPhone e Android: il pulsante SOS di Central",
             "desc": "L'SOS di Central invia posizione, batteria e un video di 30 secondi ai contatti di emergenza. Come attivarlo su iPhone e Android e quanti contatti puoi avere.",
             "eyebrow": "SOS ed emergenze",
             "h1": "L'SOS di Central: <em>come funziona</em> e quando usarlo",
@@ -93,7 +93,7 @@ PAGES = [
         "en": {
             "path": "/en/sos-emergency-app.html",
             "nav": "SOS emergency app",
-            "title": "SOS emergency app: Central's panic button for iPhone and Android",
+            "title": "Free SOS app for Android and iPhone: Central's panic button",
             "desc": "Central's SOS sends location, battery and a 30-second video to your emergency contacts. How to trigger it on iPhone and Android and how many contacts you can add.",
             "eyebrow": "SOS and emergencies",
             "h1": "Central's SOS: <em>how it works</em> and when to use it",
