@@ -682,4 +682,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/central-vs-life360.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/central-vs-life360.html"/>
   </url>
+  <url>
+    <loc>https://getcentral.net/guide/correre-bici-montagna-da-soli.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/guide/correre-bici-montagna-da-soli.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/guides/running-cycling-hiking-alone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/guide/correre-bici-montagna-da-soli.html"/>
+  </url>
+  <url>
+    <loc>https://getcentral.net/en/guides/running-cycling-hiking-alone.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://getcentral.net/guide/correre-bici-montagna-da-soli.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getcentral.net/en/guides/running-cycling-hiking-alone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getcentral.net/guide/correre-bici-montagna-da-soli.html"/>
+  </url>
 </urlset>
