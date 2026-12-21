@@ -307,5 +307,33 @@
    "img": "/assets/funzioni/mappe.webp",
    "img_alt": "Shared group map with a meetup and its participants"
   }
+ },
+ {
+  "key": "sport-da-soli",
+  "kind": "article",
+  "pubblicato": "2026-12-21",
+  "aggiornato": "2026-12-21",
+  "it": {
+   "path": "/guide/correre-bici-montagna-da-soli.html",
+   "nav": "Correre, pedalare o camminare da soli in sicurezza",
+   "title": "Correre, andare in bici o in montagna da soli: come far sapere che sei arrivato",
+   "desc": "Cosa lasciare detto prima di uscire da soli a correre, in bici o in montagna, cosa fare durante l'uscita e perché il controllo dell'orario di rientro non dovrebbe dipendere solo dal tuo telefono.",
+   "eyebrow": "Guida · Sport",
+   "h1": "Correre, pedalare o camminare da soli: <em>far sapere che sei arrivato</em>",
+   "lead": "Un allenamento da soli è libertà, ma se succede qualcosa nessuno lo sa. Ecco cosa preparare prima di uscire e come avvisare le persone di fiducia anche se il telefono si spegne.",
+   "img": "/assets/funzioni/viaggio.webp",
+   "img_alt": "Viaggia sicuro in Central"
+  },
+  "en": {
+   "path": "/en/guides/running-cycling-hiking-alone.html",
+   "nav": "Running, cycling or hiking alone safely",
+   "title": "Running, cycling or hiking alone: how to let someone know you got back",
+   "desc": "What to tell someone before you go out alone running, cycling or hiking, what to do while you're out, and why the return-time check should not depend only on your phone.",
+   "eyebrow": "Guide · Sport",
+   "h1": "Running, cycling or hiking alone: <em>letting someone know you made it</em>",
+   "lead": "Training alone is freedom, but if something happens nobody knows. Here is what to prepare before you leave and how to alert your trusted people even if your phone dies.",
+   "img": "/assets/funzioni/viaggio.webp",
+   "img_alt": "Safe Trip in Central"
+  }
  }
 ]
