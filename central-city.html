@@ -213,6 +213,15 @@
  ]
 }
 </script>
+<style>
+.beta3d{display:flex;align-items:center;gap:20px;margin-top:24px;padding:12px 24px 12px 12px;border-radius:22px;background:linear-gradient(135deg,var(--coral-600),var(--coral-700));color:#fff;box-shadow:0 14px 30px -12px rgba(184,58,18,.6);transition:transform .15s}
+.beta3d:hover{transform:translateY(-2px)}
+.beta3d img{width:168px;height:84px;object-fit:cover;border-radius:14px;flex:none}
+.beta3d strong{flex:1;font-size:22px;line-height:1.25;font-weight:700}
+.beta3d span{flex:none;padding:11px 20px;border-radius:999px;background:#fff;color:var(--coral-700);font-weight:700;font-size:15.5px}
+@media (max-width:640px){.beta3d{gap:14px;margin-top:16px;padding:10px 14px 10px 10px}.beta3d img{width:92px;height:76px}.beta3d strong{font-size:17px}.beta3d span{display:none}}
+@media (prefers-reduced-motion:reduce){.beta3d:hover{transform:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -240,6 +249,9 @@
 </header>
 
 <main id="contenuto">
+<div class="wrap">
+  <a class="beta3d" href="/gioca/"><img src="/gioca/riquadro.webp" width="480" height="240" alt=""><strong>Central City BETA: prova la nuova versione in 3D</strong><span aria-hidden="true">Gioca ora</span></a>
+</div>
 <section class="hero guide-hero">
   <div class="wrap">
     <div>
@@ -257,7 +269,7 @@
       </div>
       </div>
       <p class="store-free">Gratis su iPhone e Android, senza numero di telefono.</p>
-      <p class="updated">Aggiornato il <time datetime="2026-12-20">20 dicembre 2026</time></p>
+      <p class="updated">Aggiornato il <time datetime="2026-12-24">24 dicembre 2026</time></p>
     </div>
     <div class="hero-visual">
       <img src="/assets/funzioni/city.webp" width="480" height="960" alt="Central City: la città isometrica con le case degli amici e il joystick" fetchpriority="high">
