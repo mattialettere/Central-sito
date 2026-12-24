@@ -182,7 +182,7 @@ PAGES = [
     },
     {
         "key": "city",
-        "aggiornato": "2026-12-20", "faq": True,
+        "aggiornato": "2026-12-24", "faq": True, "css": "/assets/city-beta.css?v=1",
         "it": {
             "path": "/central-city.html",
             "nav": "Central City",
@@ -647,6 +647,10 @@ def render(page: dict, lang: str) -> str:
     t = T[lang]
     url = SITE + p["path"]
     body = (CONTENUTI / lang / f"{page['key']}.html").read_text(encoding="utf-8")
+    # Blocco facoltativo in cima alla pagina, prima del titolo (contenuti/<lingua>/<key>.sopra.html).
+    f_sopra = CONTENUTI / lang / f"{page['key']}.sopra.html"
+    sopra = f_sopra.read_text(encoding="utf-8") if f_sopra.exists() else ""
+    css_extra = f'<link rel="stylesheet" href="{page["css"]}">\n' if page.get("css") else ""
     e = html.escape
     nav = "\n".join(
         f'      <a href="{href}"{" aria-current=\"page\"" if href == p["path"] else ""}>{label}</a>'
@@ -708,7 +712,7 @@ def render(page: dict, lang: str) -> str:
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/lang.css">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+{css_extra}<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -737,7 +741,7 @@ def render(page: dict, lang: str) -> str:
 </header>
 
 <main id="contenuto">
-<section class="hero guide-hero">
+{sopra}<section class="hero guide-hero">
   <div class="wrap">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="{t["home"]}">{t["crumb_home"]}</a> <span aria-hidden="true">›</span> {crumbs_mid}<span aria-current="page">{p["nav"]}</span></nav>
