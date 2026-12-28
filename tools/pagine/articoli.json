@@ -336,5 +336,33 @@
    "img": "/assets/funzioni/viaggio.webp",
    "img_alt": "Safe Trip in Central"
   }
+ },
+ {
+  "key": "chat-senza-numero",
+  "kind": "article",
+  "pubblicato": "2026-12-28",
+  "aggiornato": "2026-12-28",
+  "it": {
+   "path": "/guide/chat-senza-numero-di-telefono.html",
+   "nav": "Chat senza numero di telefono",
+   "title": "Chat senza numero di telefono: perché conta e quali app lo permettono",
+   "desc": "Perché il numero di telefono è un dato delicato, cosa chiedono WhatsApp, Telegram, Signal e Threema per registrarsi e cosa controllare in una chat che si usa senza numero.",
+   "eyebrow": "Guida · Privacy",
+   "h1": "Chat senza numero di telefono: <em>perché conta e come scegliere</em>",
+   "lead": "Il numero di telefono ti identifica per anni e apre la porta ad altri contatti. Ecco cosa chiedono le app più diffuse e come usare una chat cifrata senza darlo.",
+   "img": "/assets/funzioni/privacy.webp",
+   "img_alt": "Impostazioni di privacy in Central"
+  },
+  "en": {
+   "path": "/en/guides/chat-without-phone-number.html",
+   "nav": "Chat without a phone number",
+   "title": "Chat apps without a phone number: why it matters and which apps allow it",
+   "desc": "Why your phone number is sensitive, what WhatsApp, Telegram, Signal and Threema ask for at sign-up, and what to check in a chat app you can use without a number.",
+   "eyebrow": "Guide · Privacy",
+   "h1": "Chat without a phone number: <em>why it matters and how to choose</em>",
+   "lead": "Your phone number identifies you for years and opens the door to other contact. Here is what the most popular apps ask for and how to use an encrypted chat without giving it.",
+   "img": "/assets/funzioni/privacy.webp",
+   "img_alt": "Privacy settings in Central"
+  }
  }
 ]

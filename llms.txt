@@ -1,6 +1,6 @@
 # Central
 
-> Central ("Central: chat e sicurezza") is a free mobile app for iPhone and Android, made in Italy, that combines end-to-end encrypted chat with personal and family safety tools: SOS, daily check-in, Safe Trip and safe zones. No ads. It is positioned as a private, European alternative to continuous location-tracking apps such as Life360: location is shared only during a trip, when leaving an agreed zone, or in an SOS.
+> Central ("Central: chat e sicurezza") is a free mobile app for iPhone and Android, made in Italy, that combines end-to-end encrypted chat, chat apps without a phone number with personal and family safety tools: SOS, daily check-in, Safe Trip and safe zones. No ads. It is positioned as a private, European alternative to continuous location-tracking apps such as Life360: location is shared only during a trip, when leaving an agreed zone, or in an SOS.
 
 Key facts (verified against the app, November 2026):
 
